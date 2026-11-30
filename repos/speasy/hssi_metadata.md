@@ -4,7 +4,7 @@
 **Repository:** https://github.com/SciQLop/speasy
 **Source Revision:** 7a6281ff044a28a660a71f81e49581fe71baefe4 (2026-07-22 09:22:42 +0200, branch `main`)
 **Extraction Date:** 2026-07-24
-**Validation Date:** 2026-11-02
+**Validation Date:** 2026-11-30
 **Validation Status:** PASS
 
 **Seeds this record was built from:**
@@ -13,7 +13,9 @@
 
 **Release v1.9.1:** Sections brought forward to the v1.9.1 release (2026-10-06) name the revision their new evidence was read at. Capabilities were read at the `v1.9.1` tag commit `bb0ab30525ef33e5d22ad63a68e4afea14b4f8c0` (short `bb0ab30`), an ancestor of `main`. Development activity, and capabilities that `main` has but v1.9.1 does not ship, were read at `main` head `b76618e8914f8cd4c0ec5310340ea262d32009dc` (short `b76618e8`, 2026-10-28). Evidence cited without a revision, or at `7a6281ff`, was read at the Source Revision above.
 
-**Release state — what a value may rest on.** A value rests on what the newest release ships, not on unreleased code on `main` (the maintainer's rule for release updates, applied to this record on 2026-10-29 as to SciQLop and irispy). The record was first written the other way: at the Source Revision `main` held capabilities that the v1.7.1 release (2025-12-18) lacked — the `speasy/core/hapi/` HAPI server client, the HAPI binary codec, the ISTP netCDF codec and the `cdpp3dview` data provider — and the values resting on them carried the tag `[main-branch, unreleased as of v1.7.1]`. All four shipped in v1.8.0 (2026-08-31) and are present at `bb0ab30`, so those values are release-backed and each tag has been replaced by the release that shipped the capability. Capabilities `main` has gained since v1.9.1 — a `hapi` provider serving the whole official HAPI server registry, FTP access for direct archives, and a `speasy` command-line tool — support no value; they are recorded under the fields they bear on (Fields 4, 16, 17, 18 and 19) as notes for the next release update. Already released in v1.7.1, and unaffected: the HAPI **CSV** codec, the ISTP CDF codec, CSA-over-TAP, the bundled `cda.yaml` archive definitions, UiowaEphTool, SSCWeb coordinate systems, signal filtering/resampling, line + colormap plotting, WASM/Pyodide support.
+**Release v1.10.0:** Sections brought forward to the v1.10.0 release (2026-11-26) name the revision their new evidence was read at. Capabilities were read at the `v1.10.0` tag commit `0a9f379cbdb6cb1c4ac39f37308ef37799721cf5` (short `0a9f379`), an ancestor of `main`. Development activity was read at `main` head `fbbf5c22f388c5031f97b0f3b6f0746998c9e857` (short `fbbf5c2`, 2026-11-29); the four commits it holds after the tag correct `CITATION.cff`'s DOI and the display type of HAPI spectra and REIMEI counts, and add no capability.
+
+**Release state — what a value may rest on.** A value rests on what the newest release ships, not on unreleased code on `main` (the maintainer's rule for release updates, applied to this record on 2026-10-29 as to SciQLop and irispy). The record was first written the other way: at the Source Revision `main` held capabilities that the v1.7.1 release (2025-12-18) lacked — the `speasy/core/hapi/` HAPI server client, the HAPI binary codec, the ISTP netCDF codec and the `cdpp3dview` data provider — and the values resting on them carried the tag `[main-branch, unreleased as of v1.7.1]`. All four shipped in v1.8.0 (2026-08-31) and are present at `bb0ab30`, so those values are release-backed and each tag has been replaced by the release that shipped the capability. A `hapi` provider serving the whole official HAPI server registry, FTP access for direct archives and a `speasy` command-line tool were on `main` only when the record was brought forward to v1.9.1; all three shipped in v1.10.0 (2026-11-26) and are present at `0a9f379`, so the values resting on them (Fields 4, 17 and 18) are release-backed. Already released in v1.7.1, and unaffected: the HAPI **CSV** codec, the ISTP CDF codec, CSA-over-TAP, the bundled `cda.yaml` archive definitions, UiowaEphTool, SSCWeb coordinate systems, signal filtering/resampling, line + colormap plotting, WASM/Pyodide support.
 
 ---
 
@@ -30,20 +32,20 @@ HSSI does not expose the original submitter through the view API. The Speasy wor
 ### 2. Persistent Identifier (RECOMMENDED)
 - **Value:** `https://doi.org/10.5281/zenodo.4118780`
 
-**Source:** From existing HSSI record. Re-verified against the Zenodo API (`records/17978034` -> `"conceptdoi": "10.5281/zenodo.4118780"`), the DataCite API, and `CITATION.cff`/README badge. This is the correct concept (all-versions) DOI. Re-checked for v1.9.1 (2026-10-29): the v1.9.1 deposit `records/23186600` carries the same `conceptdoi`, DataCite's concept record presents `version` `v1.9.1`, and the README badge at `bb0ab30` still points at `10.5281/zenodo.4118780`. The `doi:` in `CITATION.cff` is a version DOI (Field 12), not this value.
+**Source:** From existing HSSI record. Re-verified against the Zenodo API (`records/17978034` -> `"conceptdoi": "10.5281/zenodo.4118780"`), the DataCite API, and `CITATION.cff`/README badge. This is the correct concept (all-versions) DOI. Re-checked for v1.9.1 (2026-10-29): the v1.9.1 deposit `records/23186600` carries the same `conceptdoi`, DataCite's concept record presents `version` `v1.9.1`, and the README badge at `bb0ab30` still points at `10.5281/zenodo.4118780`. Re-checked for v1.10.0 (2026-11-30): the v1.10.0 deposit `records/24570208` carries the same `conceptdoi`, DataCite's concept record presents `version` `v1.10.0` and lists the deposit under `HasVersion`, and the README badge at `0a9f379` still points at `10.5281/zenodo.4118780`. The `doi:` in `CITATION.cff` is a version DOI (Field 12), not this value.
 
 ---
 
 ### 3. Code Repository (MANDATORY)
 - **Value:** `https://github.com/SciQLop/speasy`
 
-**Source:** From existing HSSI record. Re-verified: repo is live, not archived, default branch `main`, last push 2026-07-22 (GitHub API). Also matches `CITATION.cff` `url:`, `pyproject.toml` `[project.urls] homepage`, and Zenodo `metadata.custom["code:codeRepository"]`. Re-verified 2026-10-29: live, not archived, default branch `main`, last push 2026-10-28.
+**Source:** From existing HSSI record. Re-verified: repo is live, not archived, default branch `main`, last push 2026-07-22 (GitHub API). Also matches `CITATION.cff` `url:`, `pyproject.toml` `[project.urls] homepage`, and Zenodo `metadata.custom["code:codeRepository"]`. Re-verified 2026-10-29: live, not archived, default branch `main`, last push 2026-10-28. Re-verified 2026-11-30: live, not archived, default branch `main`, last push 2026-11-29.
 
 ---
 
 ### 4. Software Functionality (RECOMMENDED)
 
-**Values — 16 total:**
+**Values — 18 total:**
 
 *Formatting note:* HSSI stores/displays these with a space after the colon (e.g. `Data Processing and Analysis: Analysis`). Below they are written in the canonical form from the HSSI field definitions (no space). This is a display/storage normalization, **not** a value change — none of these values should be diffed on the colon-space.
 
@@ -59,7 +61,7 @@ HSSI does not expose the original submitter through the view API. The Speasy wor
 9. `Data Visualization:2D Graphics`
 10. `Data Visualization:Line Plots`
 
-**From repository evidence — 6:**
+**From repository evidence — 8:**
 
 11. `Coordinate Transforms`
     **Reason: REQUIRED PARENT.** HSSI held `Coordinate Transforms: Mission-Specific` without its parent category until an earlier refresh added the parent. Every subcategory must have its parent listed.
@@ -79,11 +81,16 @@ HSSI does not expose the original submitter through the view API. The Speasy wor
 16. `Data Visualization:Spectrogram`
     Evidence (released): `speasy/plotting/__init__.py` defines `PlotType.SPECTRO` and `_infer_plot_type()` auto-selects `colormap()` when `meta["DISPLAY_TYPE"] == "spectrogram"`; `speasy/plotting/mpl_backend/__init__.py::colormap` renders `pcolormesh` with `LogNorm` + colorbar. `docs/examples/CDAWeb.ipynb` calls `mms1_dis_energyspectr_omni_fast.plot["matplotlib"].colormap(cmap='viridis')`; `docs/examples/CompleteDemo.ipynb` has a "CSA spectrogram example"; `tests/test_speasy_variable.py` builds `DISPLAY_TYPE: "spectrogram"` variables and asserts they are plottable; `tests/test_amda_parameter.py::test_parameter_colormap_lot`.
 
+17. `Data Processing and Analysis:3D Particle Distribution Processing`
+    Evidence (released in v1.10.0, read at `0a9f379`): `speasy/signal/reduction.py` adds what numpy cannot do along the axes of a particle distribution — `dimension` finds an axis by name (`phi`, `theta`, `energy`), `sel` selects by value along it, per record on a record-varying axis such as MMS energies, and `integrate` sums value times bin width, with the widths taken from the axis' ISTP `DELTA_PLUS_VAR`/`DELTA_MINUS_VAR`, which axes keep since v1.10.0 as `VariableAxis.delta_plus`/`delta_minus`; numpy reductions on a `SpeasyVariable` keep the remaining axes, so a mean over a 3D distribution's angle axes returns an energy–time variable. `speasy quicklook` applies a template's `reduce` operations (`isel`, `sel`, `sum`, `mean`, `integrate`) through `speasy/plotting/sciqlop_template.py::apply_operations`, "so a 3D particle distribution plots as an energy spectrogram" (`docs/user/cli.rst`). `docs/user/reducing_axes.rst` is built on the MMS FPI ion distribution `mms1_dis_dist_fast` (values: time, phi, theta, energy), and `tests/test_reduction_omni_live.py` checks that omni spectra built this way from MMS FPI and Cluster CIS 3D distributions give back the missions' own. This row was rejected until v1.10.0, because the distribution math was then user NumPy code in `docs/examples/alfvenic.ipynb`.
+
+18. `Data Processing and Analysis:Energy Spectra`
+    Evidence (released in v1.10.0, read at `0a9f379`): the same tools compute energy spectra from particle distributions — `sel(dist, "energy", [1e3, 1e4])` selects energy channels, `integrate(..., "energy")` integrates over them, and an average over a distribution's angle axes gives its omni-directional energy spectrum, which `speasy quicklook` draws as an energy spectrogram from a template's `reduce` key and which `tests/test_reduction_omni_live.py` compares with the MMS FPI and Cluster CIS omni spectra. This row was rejected until v1.10.0, when Speasy retrieved energy-spectra products (`mms1_des_energyspectr_omni_fast`, `PSP_ISOIS-EPILO_L2-PE/Electron_Counts_ChanE`, `STA_L1_HET/Proton_Flux`) and handled their energy axes but computed no spectrum.
+
 **Note — considered and deliberately NOT added:**
 - `Data Processing and Analysis:Spectrogram` — Speasy performs no FFT/STFT/wavelet computation; it retrieves pre-computed spectrogram products. Only the *display* side applies.
-- `Data Processing and Analysis:Energy Spectra` — energy-spectra products (`mms1_des_energyspectr_omni_fast`, `PSP_ISOIS-EPILO_L2-PE/Electron_Counts_ChanE`, `STA_L1_HET/Proton_Flux`) are retrieved and their energy axes/bins handled, but no spectra are computed.
-- `Data Processing and Analysis:Plasma Moments` — FPI/CIS moment products are retrieved, not computed.
-- `Data Processing and Analysis:3D Particle Distribution Processing` — `docs/examples/alfvenic.ipynb` retrieves PAS VDF data, but the distribution math is user NumPy code in the notebook, not Speasy API.
+- `Data Processing and Analysis:Plasma Moments` — FPI/CIS moment products are retrieved, not computed. The v1.10.0 reduction tools (items 17 and 18) compute no moment either: the line `density = integrate(np.nanmean(d, ...), "energy")` in the `speasy/signal/reduction.py` docstring illustrates `integrate`, and a density moment needs the velocity-space weighting the user would have to supply.
+- `Data Processing and Analysis:2D Slices` / `Data Visualization:2D Slices` — v1.10.0's indexing along any dimension and `sel` drop or narrow one axis of a variable; nothing cuts a plane through velocity space or a volume.
 - `Data Visualization:3D Graphics` / `Data Visualization:Orbit Plots` — `docs/examples/SSCWeb.ipynb` builds 3D orbit figures with raw `ax.plot_surface`/`ax.plot`; Speasy's own plotting API offers only `line()` and `colormap()`.
 - `Mission-related:*` (incl. `:Inventory`, `:Distribution/Access`) — Speasy builds mission inventories (`DataProvider.build_inventory/update_inventory`), but it is general-purpose community software, not part of any mission's ground system or pipeline.
 - `Servers and Environments:*` — Speasy is a *client* of the SciQLOP proxy/cache server (`speasy/core/proxy/`), not a server; no Dockerfile or container definition in the repo.
@@ -98,26 +105,35 @@ HSSI does not expose the original submitter through the view API. The Speasy wor
 - colormaps of CDAWeb `map_image`/`map_movie` products over their latitude/longitude grids, log scales and axis labels taken from ISTP attributes (`speasy/plotting/istp_hints.py`) and fill values masked before plotting (`speasy/plotting/__init__.py`) → `Data Visualization:2D Graphics`, `:Spectrogram` and `:Line Plots`;
 - the v1.9.1 fixes to `clamp_with_nan()` and `sanitized()` → `Data Processing and Analysis:Data Reduction`.
 
-`Data Visualization:Movies` was considered for the `map_movie` display type and rejected: `colormap()` draws a single time step (its `time_index` argument) and writes no animation.
+`Data Visualization:Movies` was considered for the `map_movie` display type and rejected: `colormap()` draws a single time step (its `time_index` argument) and writes no animation. `speasy quicklook` (v1.10.0) writes one still image per day, month or year, not an animation either.
 
-*Note for the next release update:* `main` at `b76618e8` (2026-10-28) adds a `speasy` command-line tool (`speasy/cli/`, from commit `b87cb5b`, 2026-10-16): `get` with `--output` to a `.cdf`, `.csv` or `.nc` file, `cache warm`, `archive validate`, `providers`, `config`, and `quicklook`, which renders a SciQLop plot template as one image per time window. None of it is in v1.9.1, and it would fall under rows already listed (`Data Processing and Analysis:File Format Conversion`, `:Data Access and Retrieval`, `Data Visualization:Line Plots`).
+**Checked against v1.10.0 (`0a9f379`).** Besides items 17 and 18, the 1.10.0 capabilities fall under rows already listed, and the code named above as evidence for every stored row is still present:
+- the `speasy` command (`speasy/cli/`, an entry point under `[project.scripts]` in `pyproject.toml`): `get` with `--output` to a `.cdf`, `.csv` or `.nc` file → `Data Processing and Analysis:File Format Conversion`; `cache warm`, `index` and `providers` → `:Data Access and Retrieval`; `quicklook`, one figure per day, month or year from a SciQLop plot template → `Data Visualization:Line Plots`, `:Spectrogram` and `:2D Graphics`. It was on `main` only (commit `b87cb5b`) when the record was brought forward to v1.9.1, and falls under the rows the record then named for it;
+- the `hapi` provider for every server of the official HAPI registry, FTP access for direct archives, the persistent `speasy.DataIndex`, the CEF codec and the 1081 CSA datasets served only as CEF, REIMEI Level-2 counts from JAXA DARTS, and `get_data(..., force_refresh=True)` → `Data Processing and Analysis:Data Access and Retrieval`;
+- virtual products (`speasy.virtual_products.register_virtual_product`) and virtual expressions (Python operators on inventory products, aligned with `resample` or `interpolate`) → `Data Processing and Analysis:Processing` and `:Analysis`;
+- CDAWeb virtual variables computed from the data files (`speasy/data_providers/cda/_virtual.py`) and bucketed CDAWeb waveforms served as flat time series (`speasy/data_providers/cda/_patches/`) → `Data Processing and Analysis:Processing` and `:Time Series Analysis`;
+- the xarray converters (`SpeasyVariable.to_dataarray()`/`from_dataarray()`) return in-memory objects and write no file, so they add nothing to `:File Format Conversion` (Field 30 records them).
 
 ---
 
 ### 5. Related Region (RECOMMENDED)
 
-**Values — 3:**
+**Values — 5:**
 1. `Earth Magnetosphere`
 2. `Interplanetary Space`
 3. `Planetary Magnetospheres`
+4. `Earth Atmosphere`
+5. `Earth Auroral Subregion`
 
 **Source:** From existing HSSI record. Re-verified against the current repo: Earth Magnetosphere (MMS, Cluster, THEMIS, Arase, Wind/ACE upstream of the bow shock, SSCWeb GSE/GSM/SM trajectories); Interplanetary Space (ACE/Wind/OMNI solar wind, Solar Orbiter, PSP, STEREO); Planetary Magnetospheres (MAVEN STATIC at Mars, Juno JEDI at Jupiter, UiowaEphTool Jupiter/Saturn/moon frames, IMPEx common provider in `speasy/core/impex/`).
 
 **Considered and not selected — `Solar Environment`:** Speasy's dynamic inventory reaches solar-mission datasets through CDAWeb/AMDA, `docs/examples/*.ipynb` and `tests/test_cdpp3dview.py` reference SOHO/SDO/STEREO, and the developers' own EPSC-DPS 2025 abstract frames the tool as serving "planetary and heliospheric" data. However the repository contains **no solar-atmosphere-specific support**, and the inner-heliosphere in-situ data (PSP/SOLO/STEREO SEP and magnetic field) is already covered by Interplanetary Space. The region is therefore omitted, per "prefer evidence over speculation"; it would become correct only if the repository gained solar-atmosphere-specific support, which it does not have at the source revision above.
 
-**Note — `Earth Atmosphere` considered and dropped:** no ionosphere/thermosphere-specific products, models, or tests in the repo.
+**`Earth Auroral Subregion`, with its coarse row `Earth Atmosphere` — added for v1.10.0 (rules 4 and 5).** v1.10.0 ships a loader and a codec written for REIMEI (INDEX), a JAXA satellite whose instruments observed the aurora: `speasy/data/archive/reimei.yaml` and the `reimei/l2` codec (`speasy/core/codecs/bundled_codecs/reimei.py`) read the Level-2 counts of its Electron and Ion Spectrum Analyzers, the auroral electrons and ions it measured (read at `0a9f379`; the DARTS dataset page lists its Multi-Spectral Auroral Imaging Camera beside the two analyzers, and the keywords "Aurora" and "Geospace"). That is auroral-region data handling, of the kind the stored rows rest on for the other regions, and rule 5 adds `Earth Atmosphere`, the coarse row that contains `Earth Auroral Subregion`. HSSI listed neither until the v1.10.0 update: before it the repository held no ionosphere-, thermosphere- or aurora-specific product, model or test, and `Earth Atmosphere` was dropped for that reason. `Earth Ionosphere` and `Earth Thermosphere` stay unselected: REIMEI's analyzers measure precipitating auroral particles, and no code handles ionospheric or thermospheric quantities as such.
 
 **Checked against v1.9.1 (`bb0ab30`).** The 1.8.x and 1.9.x releases add no region-specific code: the 3DView provider, the HAPI client and the plotting changes behave the same whatever region the data describe, so the three rows stand, and `Solar Environment` and `Earth Atmosphere` stay unselected for the reasons above. On `main` (`b76618e8`, not in v1.9.1) the `hapi` provider reaches every server of the official HAPI registry, LISIRD, Helioviewer, INTERMAGNET and VirES for Swarm among them; that is generic access to whatever those servers hold, not region-specific support (rules 3 and 7), so it would not change this field either.
+
+**Checked against v1.10.0 (`0a9f379`).** Apart from REIMEI (above), the 1.10.0 additions behave the same whatever region the data describe, so they add no row (rules 2 and 7): the `hapi` provider reaches every server of the HAPI registry (VirES for Swarm, INTERMAGNET, LISIRD and Helioviewer among them), the CDAWeb correction table repairs how the archive-wide CDAWeb client reads several missions' bucketed waveform products (see Field 31), and the axis reduction, data index, virtual products and command line are region-independent. `Solar Environment` stays unselected for the reason above.
 
 ---
 
@@ -186,6 +202,8 @@ HSSI does not expose the original submitter through the view API. The Speasy wor
 
 **Checked against v1.9.1 (`bb0ab30`).** The author sources are unchanged: `CITATION.cff` changed only its `version`, `doi` and `date-released`; `AUTHORS.rst` and the `pyproject.toml` `authors`/`maintainers` are as before; and the Zenodo v1.9.1 deposit (`10.5281/zenodo.23186600`) lists the same six creators and no contributors. Two people who committed to the 1.8 and 1.9 releases are not authors, because no author source names them (rule 5): Richard Hitier (`@RichardHitier`, 146 commits between v1.7.1 and v1.9.1, who wrote the 3DView provider, the HAPI codecs and client, and the netCDF codec) and `@Beforerr` (three commits, fixes in 1.9.0 and 1.9.1). Commit volume is not authorship; a later refresh adds either one if `CITATION.cff`, `AUTHORS.rst` or a Zenodo deposit comes to credit them.
 
+**Checked against v1.10.0 (`0a9f379`).** The author sources are unchanged again: `CITATION.cff` changed only its `version`, `doi` and `date-released`; `AUTHORS.rst` and the `pyproject.toml` `authors`/`maintainers` are as before; and the Zenodo v1.10.0 deposit (`10.5281/zenodo.24570208`) lists the same six creators and no contributors. Richard Hitier (67 more commits between v1.9.1 and v1.10.0) and `@Beforerr` (one) are still credited by no author source (rule 5).
+
 ---
 
 ### 7. Software Name (MANDATORY)
@@ -202,11 +220,13 @@ Submitted editorial wording, preserved verbatim:
 
 **Source:** From existing HSSI record. Still factually current: the README and `docs/index.rst` at the extraction revision continue to claim "over 70 space missions and 65,000 products", and the PyHC registry description is the same opening sentence. **No rewording proposed** — the description is submitted editorial content and is preserved verbatim.
 
-**Correction to an earlier source note:** the grammar artifacts "nowaday" and "one of the major bottleneck" are **not** inherited from the current upstream text. They are legacy phrasing specific to the previously submitted HSSI description. The upstream README was grammatically corrected in commit `6caade95bbc325a99e29ccca04d8a2740d6add8c` ("Pick readme improvments from @nicolasaunai", 2023-10-30) and now reads "...considering the diverse array of missions and instruments available nowadays, it proves to be one of the major bottlenecks..." (`README.md:18-24`, `docs/index.rst:66-69`). The PyHC registry description reproduces only the first sentence and never contained the "bottleneck" clause at all.
+**Correction to an earlier source note:** the grammar artifacts "nowaday" and "one of the major bottleneck" are **not** inherited from the current upstream text. They are legacy phrasing specific to the previously submitted HSSI description. The upstream README was grammatically corrected in commit `6caade95bbc325a99e29ccca04d8a2740d6add8c` ("Pick readme improvments from @nicolasaunai", 2023-10-30) and, at the Source Revision, read "...considering the diverse array of missions and instruments available nowadays, it proves to be one of the major bottlenecks..." (`README.md:18-24`, `docs/index.rst:66-69`). The PyHC registry description reproduces only the first sentence and never contained the "bottleneck" clause at all.
 
 **Considered and not selected:** replacing the submitted description with the current, grammatically corrected upstream README wording. The submitted value is factually accurate, so this was a question of editorial currency rather than a correctness fix, and the submitted wording is kept verbatim. A future agent should not re-propose the swap on grammar grounds alone.
 
 **Re-checked at v1.9.1 (`bb0ab30`):** the README lead and `docs/index.rst` still claim "over 70 space missions and 65,000 products", and the description names no capability the code lacks, so it is kept (rule 6).
+
+**Re-checked at v1.10.0 (`0a9f379`):** the README was rewritten as a landing page, and neither it nor `docs/index.rst` repeats the "over 70 space missions and 65,000 products" sentence, or the paragraph the correction above quotes; the claim stays in the project's overview figure, `docs/_static/overview.svg` ("70+ missions · 65 000+ products"), which both pages display. The description names no capability the code lacks, so it is kept (rule 6).
 
 ---
 
@@ -215,7 +235,7 @@ Submitted editorial wording, preserved verbatim:
 
 > Space Physics made easy! A simple Python package to deal with main Space Physics WebServices (CDA, SSC, AMDA, CSA) providing easy access to over 70 space missions and 65,000 products.
 
-**Source:** From existing HSSI record (183 characters — within the 200-character limit). The prior `hssi_metadata.md` had "made EASY!" (matching the README H1 "Space Physics made EASY"); live HSSI is authoritative for this scalar editorial field, so the submitted lowercase "easy!" is kept. Not a proposed change. Re-checked at v1.9.1 (`bb0ab30`): every claim is still supported, and the `pyproject.toml` `description` still reads "A simple Python package to deal with main Space Physics WebServices (CDA, CSA, AMDA and SSC)."
+**Source:** From existing HSSI record (183 characters — within the 200-character limit). The prior `hssi_metadata.md` had "made EASY!" (matching the README H1 "Space Physics made EASY"); live HSSI is authoritative for this scalar editorial field, so the submitted lowercase "easy!" is kept. Not a proposed change. Re-checked at v1.10.0 (`0a9f379`): CDA, SSC, AMDA and CSA are still Speasy's web-service providers (beside 3DView, the U. Iowa ephemeris tool and, since v1.10.0, HAPI servers), the `pyproject.toml` `description` is unchanged, and the mission and product counts stand in the overview figure (Field 8). Re-checked at v1.9.1 (`bb0ab30`): every claim is still supported, and the `pyproject.toml` `description` still reads "A simple Python package to deal with main Space Physics WebServices (CDA, CSA, AMDA and SSC)."
 
 ---
 
@@ -236,28 +256,263 @@ Submitted editorial wording, preserved verbatim:
 
 ### 12. Version (RECOMMENDED)
 
-- **Version Number:** `v1.9.1`
-- **Version Date:** `2026-10-06`
-- **Version PID:** `https://doi.org/10.5281/zenodo.23186600`
+- **Version Number:** `v1.10.0`
+- **Version Date:** `2026-11-26`
+- **Version PID:** `https://doi.org/10.5281/zenodo.24570208`
 - **Version Description:**
 
 ```markdown
+### New features
+
+* numpy reductions on a `SpeasyVariable` take negative axes and tuples of axes, refuse `keepdims=True` with a clear
+  message, and keep the column names when dimension 1 stays.
+* Indexing works along any dimension: `var[:, :, 3]` drops the axis, `var[:, :, 1:3]` keeps part of it, with the
+  axis values and bin widths cut to match (record-varying axes per record). A variable without column names, such as
+  what `sel` and `integrate` return, takes positions and numpy's `column_i` names: `var[:, 0]`.
+* `speasy.signal.reduction` adds what numpy can't do along an axis: `dimension` (find an axis by name, or part of
+  one), `sel` (select by value, as in xarray, open-ended ranges included) and `integrate` (value times bin width)
+  (docs: "Selecting and reducing axes").
+* `speasy quicklook` applies a product's `reduce` key from the SciQLop template before plotting: a list of
+  operations (`isel`, `sel`, `sum`, `mean`, `integrate`) along named axes,
+  `[{"op": "mean", "axis": "phi"}, ...]`, so a 3D particle distribution can be drawn as an energy spectrogram.
+  The key is checked when the template is loaded. `speasy.plotting.sciqlop_template.apply_operations` and
+  `OPERATIONS` are public, for SciQLop.
+* ISTP axes keep their bin widths: `VariableAxis.delta_plus` / `delta_minus` come from the axis' DELTA_PLUS_VAR /
+  DELTA_MINUS_VAR, or from DELTA_PLUS / DELTA_MINUS holding the values (Cluster). A side the file doesn't give stays
+  None, and `integrate` then asks for edges, as ISTP defines the two only as a pair. Data cached before has none, and
+  `integrate` then takes the widths from the midpoints between the axis values.
+* The time axis keeps the Epoch's measurement periods too: `VariableTimeAxis.delta_plus` / `delta_minus` are
+  durations (timedelta64[ns], one per record), read in the delta's own UNITS, else in the Epoch's unit. MMS FPI fast
+  gives +4.5 s / -0 s, Cluster CIS 3D distributions +duration / -0 s.
+* `speasy.core.exceptions` holds Speasy's public exceptions, all derived from `SpeasyError`. An unknown product
+  id now raises `UnknownProduct` (or `UnknownProvider`, `UnknownDataset`, `UnknownParameter`,
+  `UnknownVirtualProduct`), still a `ValueError`, from every provider. The existing exceptions keep their old
+  import paths and built-in bases. An unknown CSA dataset used to raise a bare `KeyError`.
+* A CEF (Cluster Exchange Format) codec, built on [CEFast](https://github.com/SciQLop/CEFast):
+  `get_codec("cef")` reads CEF 2.0 files, with their support axes (`DEPEND_i`), column names (`LABEL_i` or
+  `REPRESENTATION_i`), units and fill values. CEF attributes are also given their ISTP names (`DISPLAY_TYPE`,
+  `VAR_TYPE`, `SI_conversion`), so plots work as for CDF files.
+* CSA: the 1081 datasets the archive only serves as CEF are now listed and readable (auxiliary data, magnetic
+  footprints, L-star, MAARBLE wave products…).
+* CSA: data is downloaded as CEF by default, about twice as fast as CDF, which CSA converts on each request.
+  `spz.config.csa.output_format` or `output_format="CDF_ISTP"` on a request switches back to CDF for the datasets
+  CSA serves as CDF. Each format keeps its own cache entries: data cached from CDF before is downloaded again as CEF.
+  CSA requests skip proxies older than 0.27.0, whose speasy can't take the format.
+* `get_data(..., force_refresh=True)` downloads the data again even when the cache is up to date,
+  and stores the result in the cache. It works with every provider, and always bypasses the proxy
+  server.
+* `speasy.DataIndex(path)`, a persistent data index (#122): a folder that keeps exactly the data a
+  study used, never expires, and works offline. `DataIndex.get_data` downloads only what the index
+  doesn't hold yet; `refresh=True` and `update_all_data()` download it again on request.
+  `export_data` and `import_data` hand an index to someone else as a single tar. It stores whatever
+  `speasy.get_data` gives (time series, datasets, timetables, catalogs), and `DataIndex.get_data`
+  takes the same arguments. Inside a `with spz.DataIndex(path):` block, plain `spz.get_data` goes through the index,
+  so existing code becomes reproducible unchanged; it is back to normal when the block ends. The `speasy index`
+  command fills (`fill`, with the same ranges as `cache warm`), inspects, exports and imports one.
+* `numcodecs` is now a dependency (except under Pyodide), so data from the community cache server
+  always comes `blosc` compressed. The `blosc` extra is kept, empty, so `speasy[blosc]` still
+  installs. `speasy.core.proxy.blosc_arrays` encodes numpy arrays in that same format, the inverse of
+  `unblosc_arrays`.
+* CDAWeb parameters in the inventory carry their `DEPEND_0`, the name of their time variable, so
+  parameters sharing a time axis can be told apart from the inventory alone.
+* Direct archives (and `speasy.core.any_files`) can read files from FTP servers: use an `ftp://`
+  URL in `url_pattern` or `master_file`. Folder listing (`use_file_list`, `random` splits) and
+  the file cache work as for HTTP.
+* `DataProvider.request_options(**kwargs)`, a classmethod, gives the `get_data` options that change
+  the returned data, with their defaults filled in: the coordinate system for SSCWeb, the frame and
+  sampling for CDPP 3DView, and the output format, restricted period and template inputs for AMDA. It
+  works without starting the provider. `speasy.core.dataprovider.provider_class(name)` gives the
+  class registered under a provider name or alias.
+* CDAWeb waveform datasets stored as buckets (PSP FIELDS burst, SolO RPW TDS and LFR, Van Allen Probes
+  EMFISIS, TRACERS TS1/TS2 MSC, Voyager PWS) are served as flat time series with one timestamp per sample.
+  SolO RPW LFR variables are split per sampling rate (`<variable>_F0`, `_F1`, `_F2`), and the SolO RPW
+  waveform datasets missing from CDAWeb's inventory are added to it.
+* Virtual products: `speasy.virtual_products.register_virtual_product("virtual/<path>", function)`, or used as a
+  decorator, serves a local function as a product, through `spz.get_data` and the inventory tree, with optional
+  `meta` and `labels` (docs: "Virtual products"). Packages ship them through a `speasy.virtual_products` entry
+  point; `.py` files in the user's `virtual_products` folder, and in `core.user_vp_extra_dirs`, are loaded by
+  `import speasy`, a broken one is skipped with a warning naming the file. A product that requests itself, at any
+  time range, is refused.
+* Virtual expressions: Python operators on inventory products (`+ - * / **`, negation, `abs`) build an expression,
+  such as `10 * B / N`, without downloading anything. It is computed by calling it with a time range, or registered
+  as a virtual product. Products on different time axes raise `TimeAxisMismatch` unless aligned with
+  `speasy.virtual_products.resample` (one regular grid) or `interpolate` (the time axis of a reference product).
+  Fill values and values outside VALIDMIN/VALIDMAX become NaN first, and UNITS are kept when the operation preserves
+  them (docs: "Virtual expressions").
+* A `speasy` command, runnable with `uvx speasy`: `get` (to a `.cdf`, `.csv` or `.nc` file),
+  `config show/set/reset/add/remove` (with the source of each value, passwords masked, bad values refused),
+  `providers list/enable/disable`, `archive validate/dirs`, `cache info`, `cache warm` (prefetch products on
+  time ranges given on the command line, in a file, or by the events of a timetable or catalog), `index` (see
+  `DataIndex` above) and `quicklook` (one image per day, month or year from a SciQLop plot template) (docs:
+  "Command line"). The config helpers it uses are in `speasy.config` for Python use.
+* `speasy.data_providers.generic_archive.validate_inventory_file(file, start_time, stop_time)` checks a direct-archive
+  YAML file: unknown keys (with a "did you mean"), missing or invalid values, and optionally one fetch per dataset.
+  A broken file or dataset no longer shows up as an empty folder, or disables the whole archive provider: it costs only
+  itself, with a warning saying why.
+* A `hapi` provider serves every server of the official HAPI registry (the 15 servers of
+  https://github.com/hapi-server/servers): `spz.get_data("hapi/<server>/<dataset>/<parameter>", start, stop)` and
+  `spz.inventories.tree.hapi.<server>`. A server's catalog and each dataset's details load on first access, the
+  path shown by the tree works as a product string, and requests are split on each server's maximum duration. The
+  `[HAPI]` config section disables servers (CDAWeb, AMDA, CSA and SSCWeb are always left to their native providers)
+  and adds others. With speasy-proxy 0.27.0 or later, the tree and the data come through the proxy (docs: "HAPI
+  servers").
+* `SpeasyVariable.to_dataarray()` / `SpeasyVariable.from_dataarray()` and `Dataset.from_xarray()` convert to and
+  from xarray: dims and coords are named after the axes, record-varying axes become time-dependent coords, columns a
+  coordinate, and ISTP UNITS, FILLVAL, VALIDMIN, VALIDMAX the CF attributes. xarray is the optional `speasy[xarray]`
+  extra.
+* `SpeasyVariable.with_labels()` and `with_meta()` give a new variable sharing the data, with other column names or
+  metadata. `from_dataframe` accepts any `DatetimeIndex`, timezone-aware or not, and pandas 3's microsecond ones.
+* `var[rows, columns]` selects both at once, columns by name, position, slice or list. `//`, `%` and `divmod`
+  work on variables like numpy's `floor_divide` and `mod`; `-v`, `+v` and `abs(v)` work too, and so does
+  `variable + datetime.timedelta`. `"2018-01-02" in event` checks a single time. `interpolate(ref, [a, None])`
+  keeps the `None` that `get_data` gives for a failed product. `get_data` warns when a product's time axis is not
+  sorted.
+* CDAWeb: the virtual variables `arr_slice`, `alternate_view` (and its `flip_vert` variant) and `clone` are
+  computed from the data files, as CDAWeb computes them, checked against its web service on every dataset using them.
+  Those products (FAST ESA energy spectra, IMAGE EUV, RBSP REPT...) no longer go to the web service. FAST files named
+  with their orbit number (`%q`) are found in the archive.
+* REIMEI ESA and ISA Level-2 counts from JAXA DARTS, under `archive/darts/REIMEI`, read with a new `reimei/l2`
+  codec. Direct archives get `list_next_folder` for archives that file data in the next period's folder.
+* `speasy.core.codecs.has_codec(name)` tells whether a codec is available.
+
+### Behavior changes
+
+* CDAWeb data read from the archive takes its UNITS, SI_CONVERSION, FILLVAL, VALIDMIN and VALIDMAX from the data file
+  that holds the values, through pyistp 0.9.3; the master CDF still gives the other attributes. Where the two disagree,
+  these attributes change: MMS FPI fast `Epoch_plus_var` used to read as 4.5 ms, it is 4.5 s.
+* `get_codec` raises a `ValueError` listing the registered codecs for an unknown name, instead of returning
+  `None`.
+* `merge()` refuses variables whose samples differ in shape; it used to broadcast a 1-column variable into every
+  column. numpy's joining functions (`np.concatenate`, `vstack`, `hstack`...) on variables raise a `TypeError`
+  pointing to `merge()`.
+* SSCWeb raises with SSCWeb's reason when it rejects a request (a bad `coordinate_system`), instead of returning
+  `None` after three retries.
+* CSA: a range without data gives `None`; other HTTP errors raise an `IOError` that points at an outage.
+* AMDA: rejected credentials raise `InvalidCredentials`, saying how to fix them, instead of disabling the whole
+  provider; public products keep working.
+* A request whose start is after its stop says to swap them, from `spz.get_data` and from every provider.
+* A bad value in the config file or the environment falls back to the default with a warning saying how to fix it, and
+  `speasy config set` refuses one. Boolean entries take only true or false (`maybe` used to mean false). A cache or
+  index folder that can't be created disables it with a warning instead of failing `import speasy`.
+* A direct-archive split rule Speasy doesn't know raises instead of returning `None`.
+
 ### Bug fixes
 
-* `SpeasyVariable.clamp_with_nan()` works on multi-component variables (e.g. `amda/imf`) instead of
-  raising `IndexError`, and clamps each value on its own. A per-component `VALIDMIN`/`VALIDMAX` is
-  applied per column, and an explicit `valid_min=0` or `valid_max=0` is no longer ignored.
-* `SpeasyVariable.sanitized()` no longer ignores an explicit `valid_min=0` or `valid_max=0`, accepts
-  per-component bounds as arrays, and filters with a single bound when only `VALIDMIN` or `VALIDMAX` is set.
+* CDAWeb patched datasets (PSP FIELDS TDS waveforms among them) no longer crash on a file holding more time records
+  than data records, or the reverse: the records present in both are kept, with a warning naming the file.
+* Picking columns of a spectrogram whose axis varies with time, such as `var[:, 1:3]`, cut the axis' records instead
+  of its columns and failed.
+* The name of a numpy result showed `<built-in function input>` for each plain argument:
+  `np.power(b, 2)` was named `power(b, <built-in function input>)`. It is now `power(b, 2)`.
+* Slicing a variable by time:
+
+  * `var["2016-06-03":"2016-06-04"]` silently returned the whole variable; strings now work, like in `get_data`;
+  * a naive `datetime` was read in the computer's local time zone, so in Paris `var[datetime(2016, 6, 3):]`
+    started at 22:00 the day before. Naive datetimes are UTC, like everywhere else in Speasy;
+  * any other kind of bound raises `TypeError` instead of being ignored.
+* CDPP 3DView: when its list of coordinate frames could not be fetched, `get_data` silently replaced
+  the requested frame by `J2000`. With 3DView down but the proxy or the local cache still serving
+  data, a `GSE` request could return `J2000` positions. The requested frame is now always kept.
+* The HAPI writers (`hapi/csv`, `hapi/binary`) write headers that validate against the HAPI 3.2 schema:
+
+  * a fill value is written as one number (`"-1e+31"`, `"NaN"`), not as an array (`"[-1e+31]"`);
+    a fill value no double can hold is dropped instead of aborting the write;
+  * `startDate`/`stopDate` are always written. They default to the span of the records, and new
+    `start_date`/`stop_date` arguments to `save_variables` set the dataset's full range;
+  * an empty variable is written as a "no data" (1201) response, which needs `start_date`/`stop_date`
+    (or `with_headers=False`), instead of raising `IndexError`;
+  * timestamps keep their microseconds or nanoseconds instead of being cut to milliseconds;
+  * 64-bit integers too large for HAPI's 32-bit integers are written as doubles instead of wrapping around;
+  * `hapi/csv` writes missing values as `NaN` instead of an empty field;
+  * single-column variables are written as scalars, without the ambiguous `"size": [1]`;
+  * empty units become `null`, bin units default to `"dimensionless"`, and blank labels are left out;
+    per-element units are written as one string when they all agree, as an array when they match a
+    1-D size, and are dropped otherwise, instead of crashing;
+  * `vectorComponents` are only written in a shape HAPI accepts for the parameter;
+  * dimensions bins can't describe get `"centers": null`: ISTP vector components (text labels), so
+    CDAWeb vectors can be written at all, and coordinate grids spanning several dimensions;
+  * a time-varying axis spanning several dimensions is written with its full `size` instead of a
+    header that disagrees with its data;
+  * bins follow the order of the array's dimensions, and the reader keeps a dimension without
+    centers as an index axis so the following axes stay on their own dimension;
+  * `hapi/csv` can write arrays with more than one dimension besides time;
+  * `hapi/csv` can read back a header-only "no data" file;
+  * bin centers containing NaN or infinity are written as `null` instead of invalid JSON;
+  * the HAPI readers accept bins given only by their `ranges`, centered on each range.
+* CDAWeb with the default `BEST` (or `FILE`) access method passed on no cache option:
+  `prefer_cache`, `disable_cache` and `disable_proxy` were ignored, whether the data came from
+  the archive or from the web service fallback. `prefer_cache=True` now reaches the archive.
+* Direct archives (CDAWeb's archive path included) honour `prefer_cache` for their folder listings
+  too: once the 12 h listing cache had expired, every request listed the folders again, which fails
+  offline. With an expired cache, a cached CDAWeb request now makes no network request at all, where
+  it made one listing plus a `HEAD` request per file.
+* CSA works behind an HTTP proxy (`HTTP_PROXY`). It used to be disabled there because of an astroquery
+  bug (astropy/astroquery#3228). Its inventory is now fetched with speasy's own small TAP client
+  (`speasy.core.tap`), so `astroquery` is no longer a dependency, along with the 14 packages only it
+  pulled in. In the CSA inventory, empty fields are now `None` instead of `''`.
+* CDAWeb: cached data reaching past the end of a dataset's coverage was kept for 7 days, hiding data appended since.
+  It is now kept for one hour, as AMDA's already was. Concurrent requests for the same uncached range of CDAWeb or
+  CDPP 3DView are downloaded once instead of once per caller (#371).
+* An empty fetch kept its cache locks, so any other thread or process asking for the same range waited 10 minutes.
+* A failed cache write (a full disk) threw away the data just downloaded; it now warns and returns it.
+* CDAWeb datasets whose master drops DEPEND_0 on record-varying support data (SOLO_L2_SWA-EAS-PAD-DEF) failed their
+  shape check; such axes are time dependent (#399).
+* CDAWeb: variables a master lists but a data file lacks (MMS EPD-EIS) load as no data instead of raising
+  `KeyError`. Axes that don't fit the data (GOES12_EPHEMERIS_SSC, RBSPICE TOFXEH) are dropped, as CDAWeb does, instead
+  of failing the request.
+* The archive no longer lists the variables CDAWeb masters declare virtual and only its web service computes: about 40
+  CDAWeb products that always returned `None`. A file whose name holds no valid date (Voyager 2 on May 32nd 1984) is
+  skipped with a warning instead of failing the request.
+* netCDF files: numeric attributes stay numbers, so FILLVAL masking works and `clamp_with_nan` no longer crashes on
+  VALIDMIN / VALIDMAX.
+* AMDA: `get_data` works on parameter components such as `amda/imf(1)`, listed in the tree but refused as unknown.
+  The user's timetables, catalogs, derived and private parameters are cached per user: after switching accounts, the
+  previous user's lists were served for up to 15 minutes. A request AMDA reports as done but whose result file is
+  missing says it is a server-side problem, and failed requests log their reason as warnings.
+* CDPP 3DView errors quote the server's answer, not only the HTTP status.
+* CSA: a wrong product id gives a clear error instead of a bare `assert`.
+* A proxy answer other than 200 (unknown product, server errors) looked like "no data", so the source was never asked.
+  It now falls back to the source with one warning. A failing proxy request no longer prints the raw exception.
+* uiowaephtool: Hyperion trajectories returned `None` (the server's code is `hype`); rows past a body's ephemeris
+  coverage held 1970 timestamps and junk values, they are dropped; Methone, Anthe, Pallene, Telesto and Helene end in
+  2050, not 2094.
+* User codec files failed with `NameError` when a function used a name defined in the same file.
+* The cache is closed at interpreter exit, so an embedding host (Julia's PythonCall) no longer leaks its database.
+* `SpeasyVariable`:
+
+  * `v[0]` and `v[-1]` select one row, as documented; an unknown column raises a `KeyError` listing the columns;
+  * numpy functions taking lists of variables recursed forever;
+  * `np.add(v, 1, out=w)` returns `w`, `np.add(v, 1, where=mask)` no longer crashes, and `np.cumsum`,
+    `np.sort` and `np.gradient` along time keep the time axis;
+  * `np.asarray(v)` gives the values;
+  * `to_dataframe()` / `from_dataframe()` keep the name and metadata;
+  * `unit_applied()` on a variable without UNITS gives dimensionless values instead of raising;
+  * `replace_fillval_by_nan()` and `clamp_with_nan()` on integer data say to pass `convert_to_float=True`
+    instead of numpy's "cannot convert float NaN to integer";
+  * `repr()` and `str()` are readable outside IPython.
+* `resample`, `interpolate` and the filters give an empty result for an empty variable, and refuse values with 3 or
+  more dimensions with a clear error.
+* Plotting: spectrograms without DISPLAY_TYPE (CSA) are drawn as colormaps instead of lines, and values with 3 or more
+  dimensions say how to reduce them. `plot.colormap()` on a vector points to `plot.line()`, and plotting a
+  spectrogram on a given Axes no longer leaks a pyplot figure.
+* `Catalog.append()` names the item it refuses and its type.
+* Codecs:
+
+  * `hapi/csv` keeps the full float64 precision (it wrote 7 digits);
+  * the HAPI readers take the bytes `save_variables` returns, and read labels back as column names;
+  * the CDF and netCDF writers keep column names and default VAR_TYPE to `data`, so a round trip gives the variable
+    back; they no longer add DEPEND_* entries to the variable's own metadata;
+  * two variables whose time axes share a name but not their values are saved, where the CDF writer raised and the
+    netCDF writer gave the second one the first one's timestamps.
 ```
 
-**Version Number** (rule 3). HSSI held `v1.7.1` (2025-12-18, PID `10.5281/zenodo.17978034`) until this update, and `v1.6.1` before that; each was superseded by a newer release. Nine releases followed v1.7.1: v1.8.0 (2026-08-31), v1.8.1 to v1.8.6 (2026-09-02 to 2026-10-01), v1.9.0 (2026-10-03) and v1.9.1 (2026-10-06). Each has a `v`-prefixed tag on `main`'s own lineage (`git merge-base --is-ancestor <tag> b76618e8` holds for all nine), a GitHub release that is neither a draft nor a pre-release, and a PyPI wheel and sdist that are not yanked. `v1.9.1` is the newest: its tag points at `bb0ab30`, where `CITATION.cff` has `version: 1.9.1`, and on 2026-10-29 GitHub's newest release and PyPI's `info.version` were both 1.9.1. The tags `v1.10.0.dev0` (2026-10-04) and `v1.9.2.dev0` (2026-10-06) open development cycles: they are PEP 440 pre-releases with no GitHub release and no PyPI upload, and never count (rule 2). Since v1.8.0 the version is derived from git tags (`uv-dynamic-versioning`); the `VERSION` file and the static `pyproject.toml` `version` are gone, so the tag is the version's only source in the tree. The `v` prefix follows the form this entry already used and the tag's own form; PyPI writes `1.9.1`.
+**Version Number** (rule 3). HSSI held `v1.9.1` (2026-10-06, PID `10.5281/zenodo.23186600`) until this update, `v1.7.1` (2025-12-18, PID `10.5281/zenodo.17978034`) before that and `v1.6.1` before that; each was superseded by a newer release. `v1.10.0` is the release that followed v1.9.1: its tag points at `0a9f379`, on `main`'s own lineage (`git merge-base --is-ancestor v1.10.0 fbbf5c22` holds), where `CITATION.cff` has `version: 1.10.0`; its GitHub release is neither a draft nor a pre-release, and its PyPI wheel and sdist are not yanked. On 2026-11-30 GitHub's newest release and PyPI's `info.version` were both 1.10.0. The tags `v1.10.0.dev0` (`2b97fee`, 2026-10-04), `v1.9.2.dev0` (`aaae574`, 2026-10-06), and `v1.10.1.dev0` and `v1.11.0.dev0` (both on `a2bd5c0`, 2026-11-26) open development cycles: they are PEP 440 pre-releases with no GitHub release and no PyPI upload, and never count (rule 2). Since v1.8.0 the version is derived from git tags (`uv-dynamic-versioning`); there is no `VERSION` file and no static `pyproject.toml` `version`, so the tag is the version's only source in the tree. The `v` prefix follows the form this entry already used and the tag's own form; PyPI writes `1.10.0`.
 
-**Version Date** (rule 7). The GitHub release `v1.9.1` was published 2026-10-06T11:13:59Z. The tagged commit (2026-10-06 10:44:36 +0200), the PyPI upload (2026-10-06T11:14:20Z), the Zenodo deposit (created 2026-10-06T11:14:08Z), `CITATION.cff` `date-released: 2026-10-06` and the `HISTORY.rst` heading `1.9.1 (2026-10-06)` all agree.
+**Version Date** (rule 7). The GitHub release `v1.10.0` was published 2026-11-26T19:59:49Z. The tagged commit (2026-11-26 17:48:17 +0100), the PyPI upload (2026-11-26T20:00:10Z), the Zenodo deposit (created 2026-11-26T19:59:58Z), `CITATION.cff` `date-released: 2026-11-26` and the `HISTORY.rst` heading `1.10.0 (2026-11-26)` all agree.
 
-**Version PID** (rule 17). `10.5281/zenodo.23186600` is the v1.9.1 GitHub-integration deposit: its Zenodo `metadata.version` and DataCite `version` are `v1.9.1`, it carries `IsSupplementTo https://github.com/SciQLop/speasy/tree/v1.9.1` and `IsVersionOf 10.5281/zenodo.4118780`, and the DOI resolves. **Trap:** `CITATION.cff` at the tag commit `bb0ab30` gives `doi: 10.5281/zenodo.23127741`, which is the **v1.9.0** deposit; the tag was cut before the v1.9.1 deposit existed, and commit `aaae574` (2026-10-06, the `v1.9.2.dev0` tag commit) corrected the file to `10.5281/zenodo.23186600`. The v1.9.0 DOI is never this release's PID.
+**Version PID** (rule 17). `10.5281/zenodo.24570208` is the v1.10.0 GitHub-integration deposit: its Zenodo `metadata.version` and DataCite `version` are `v1.10.0`, it carries `IsSupplementTo https://github.com/SciQLop/speasy/tree/v1.10.0` and `IsVersionOf 10.5281/zenodo.4118780`, the concept DOI lists it under `HasVersion`, and the DOI resolves. **Trap, as at v1.9.1:** `CITATION.cff` at the tag commit `0a9f379` gives `doi: 10.5281/zenodo.23186600`, which is the **v1.9.1** deposit; the tag was cut before the v1.10.0 deposit existed, and commit `a2bd5c0` (2026-11-26, the commit the `v1.10.1.dev0` and `v1.11.0.dev0` tags point at) corrected the file to `10.5281/zenodo.24570208`. The v1.9.1 DOI is never this release's PID.
 
-**Version Description** (rules 10 and 13–16). Derived afresh for v1.9.1; the v1.7.1 and v1.7.0 changelog HSSI held is not carried over. The GitHub release name is only the tag (`v1.9.1`), so the text comes from the release body, which `HISTORY.rst` (`1.9.1 (2026-10-06)`) and the Zenodo deposit's description repeat. The body's curated `### Bug fixes` section is kept verbatim, line breaks included. Its two trailing auto-generated pull-request items are trimmed whole: "A zero-lifetime cache entry is expired immediately" (pull request #397) fixed a strict comparison that made a cache test flaky on Windows CI (commit `25c6bb1`), test housekeeping no user meets (rule 14), and "Fix clamp_with_nan on multi-component variables" (pull request #396) restates the first bullet.
+**Version Description** (rules 10 and 13–16). Derived afresh for v1.10.0; the v1.9.1 description HSSI held is not carried over. The GitHub release name is only the tag (`v1.10.0`), so the text comes from the release body, which `HISTORY.rst` (`1.10.0 (2026-11-26)`, in reStructuredText) and the Zenodo deposit's description repeat. Its `### New features`, `### Behavior changes` and `### Bug fixes` sections are kept verbatim, line breaks and nested bullets included: every item in them states new or changed functionality or API, or a bug a user could hit (rule 14). The closing `### Dependencies` section is trimmed whole (rule 14: dependency pins and packaging) — its version floors (pyistp 0.9.3, pycdfpp 0.17.0, pysciqlop-cache 0.4.2), its new dependencies (cefast, cyclopts, msgspec, numcodecs), and the removal of astroquery with the optional `xarray` extra; what those changes mean for a user is already stated by kept items (the CEF codec, the `speasy` command, the data index, `blosc`-compressed data from the community cache server, CSA's own TAP client, and the xarray conversion with its `speasy[xarray]` extra).
 
 **Earlier discrepancy, kept for the record:** `HISTORY.rst` heads the v1.7.1 section `1.7.1 (2025-12-25)`, contradicted by the GitHub release, Zenodo, DataCite, `CITATION.cff` and the tag (all 2025-12-18); the v1.7.1 row used 2025-12-18.
 
@@ -281,6 +536,8 @@ Submitted editorial wording, preserved verbatim:
 **Closest available items, and why neither is a reference publication:** the developers' EPSC-DPS 2025 abstract *"SciQLop & Speasy: Open-Source Tools for Unified Planetary and Heliospheric Data Analysis"* (`https://doi.org/10.5194/epsc-dps2025-1422`) is a meeting abstract, which is not an eligible publication for Field 14 or Field 27; HSSI listed it in Field 27 until the v1.9.1 update removed it (see Field 27). The developers' DASH 2026 poster *"The SciQLop ecosystem: a layered open-source stack for in-situ heliophysics data"* (`https://doi.org/10.5281/zenodo.23169249`) presents Speasy as one layer of the SciQLop stack and is recorded in Field 27 under rule 3; the project designates neither it nor any paper as the work to cite.
 
 **Re-checked at v1.9.1 (`bb0ab30`):** `CITATION.cff` still has no `preferred-citation` and asks users to cite the software DOI, and the README and `docs/index.rst` cite only the concept DOI. The 2026-10-29 literature search (Field 27) found no paper describing Speasy: ADS `title:"speasy"` returns six Zenodo software records and the EPSC-DPS abstract, and `abs:"speasy"` adds only meeting abstracts. Field 14 therefore stays empty.
+
+**Re-checked at v1.10.0 (`0a9f379`):** `CITATION.cff` still has no `preferred-citation`, and the rewritten README's "Citing Speasy" section asks users to cite the software through `CITATION.cff` and the Zenodo concept DOI. The 2026-11-30 literature search (Field 27) found no paper describing Speasy, so Field 14 stays empty.
 
 ---
 
@@ -330,7 +587,16 @@ Submitted editorial wording, preserved verbatim:
 |---|---|
 | `3dview` | The CDPP 3DView geometry service, for which Speasy ships a dedicated provider (`speasy/data_providers/cdpp3dview/`), released in v1.8.0 and enabled by default since then; documented at `docs/user/cdpp3dview/cdpp3dview.rst` and listed in `docs/user/data_providers.rst` at `bb0ab30`. It is the service Speasy is a client for (rule 10), as the stored `amda`, `cdaweb`, `csa` and `sscweb` are, and it restates no other field: 3DView has no Data Sources row and is carried by `Other` in Field 17. No keyword row existed for it in any case, separator or plural variant (`cdpp` is the organization), so the term is minted lower-case (rule 12). |
 
+**Added for v1.10.0 — 2:**
+
+| Keyword | Evidence |
+|---|---|
+| `cef` | CEF (Cluster Exchange Format), the Cluster Science Archive's file format, which v1.10.0 reads with a new codec (`speasy/core/codecs/bundled_codecs/cef.py`, built on CEFast) and uses by default for CSA downloads (`docs/user/csa/csa.rst` at `0a9f379`). A searcher holding CEF files would type it (rule 10), and Field 18 can carry the format only as `Other`, which names nothing. No row existed for `cef` or `cluster exchange format` in any case, separator or plural variant, so the term is minted lower-case (rule 12). |
+| `reimei` | REIMEI (INDEX), the JAXA auroral satellite whose Electron and Ion Spectrum Analyzer Level-2 counts v1.10.0 reads from DARTS with a dedicated loader and codec (`speasy/data/archive/reimei.yaml`, `speasy/core/codecs/bundled_codecs/reimei.py`). Fields 31 and 32 cannot carry the mission — the vocabulary has no REIMEI row (Field 31) — so rule 6 does not exclude it, and a searcher holding REIMEI data finds the software only through this keyword (rule 10). No row existed in any case, separator or plural variant; minted lower-case (rule 12). |
+
 **Checked against v1.9.1 (`bb0ab30`).** The project-declared keywords are unchanged: the `pyproject.toml` `keywords`, the GitHub topics, and the PyHC registry `keywords` (`_data/projects.yml`) read as described here on 2026-10-29. Considered and not added: `quicklook` and `command line`, for the `speasy` command-line tool only `main` has (an interface, not a domain term, and not in v1.9.1); and the names of HAPI registry servers that `main`'s `hapi` provider reaches (`intermagnet`, `lisird`, `vires`, `das2` and others), which are not in v1.9.1, are generic HAPI access the stored `hapi` already carries, and in the case of `vires` and `das2` would restate Field 17 rows (rule 6).
+
+**Checked against v1.10.0 (`0a9f379`).** The project-declared keywords are unchanged: the `pyproject.toml` `keywords`, the GitHub topics and the PyHC registry `keywords` (`_data/projects.yml`) read as described here on 2026-11-30, and the Zenodo v1.10.0 deposit declares none. Considered and not added: `quicklook` and `command line`, for the `speasy` command shipped in v1.10.0 (an interface, not a domain term); `xarray` (a dependency, carried by Field 30; rule 7); `ftp`, `vires` and `das2` (Field 17 rows; rule 6); `intermagnet` and `lisird` (generic HAPI access, which the stored `hapi` carries); `particle distributions`, `velocity distribution functions` and `spectra` (Field 4 now carries them; rule 6); `reproducibility`, for the data index (a research-practice term, not a science keyword); `jaxa` (an institution; rule 7); and `darts` (the archive, which serves Speasy only REIMEI data, and `reimei` carries that).
 
 **Note — considered and dropped:** `general`, `local`, `remote`, `web_service` (PyHC keywords, but too generic to function as science keywords; `Webservices` already covers the last), `python3` / `python-3` (duplicates of the existing `Python 3`), `data_container` (implementation detail), `wasm` / `pyodide` (runtime platform, not a science keyword), and the GitHub topics already represented by existing values (`amda`, `cdaweb`, `cnes`, `esa`, `nasa-api`, `plasma-physics`, `pnst`, `pyhc` (as `pyhc package`), `sciqlop`, `space-physics`, `space-plasma`, `sscweb`).
 
@@ -350,17 +616,25 @@ Submitted editorial wording, preserved verbatim:
 
 **From repository evidence — 3:**
 
-7. `TAP` — **released in v1.7.1.** `speasy/data_providers/csa/__init__.py` imports `from astroquery.utils.tap.core import TapPlus` (line 9) and builds the entire CSA inventory over IVOA TAP through `CSA = TapPlus(url=tapurl)` (line 108). Verified present at tag `v1.7.1`.
+7. `TAP` — **released in v1.7.1.** `speasy/data_providers/csa/__init__.py` imports `from astroquery.utils.tap.core import TapPlus` (line 9) and builds the entire CSA inventory over IVOA TAP through `CSA = TapPlus(url=tapurl)` (line 108). Verified present at tag `v1.7.1`. Since v1.10.0 the same queries go through Speasy's own TAP client, `speasy/core/tap.py` (`tap.query(tapurl, "SELECT * FROM csa.v_mission")` in `build_inventory`, `speasy/data_providers/csa/__init__.py` at `0a9f379`), and astroquery is no longer a dependency; the row stands.
 
 8. `HTTP/HTTPS Directories` — **released.** `speasy/core/any_files.py::list_files` scrapes `href="..."` entries out of remote directory index pages (`_HREF_REGEX`), with `os.listdir` for local paths; the Direct Archive module (`speasy/core/direct_archive_downloader/`, `speasy/data_providers/generic_archive/`) resolves `url_pattern` + `use_file_list` against HTTP(S) archive trees. Documented at `docs/user/direct_archive/direct_archive.rst`; exercised by `tests/test_direct_archive_downloader.py` and `tests/test_file_access.py`.
 
-9. `HAPI` — **released.** `speasy/core/hapi/{client,provider,parser,exceptions}.py` implements a full HAPI client (`capabilities`, `catalog`, `about`, `info`, `data` endpoints with HAPI status-code handling for codes 1201/1400-1499/1500+), tested against live servers in `tests/test_hapi.py` (AMDA `https://amda.irap.omp.eu/service`, CDAWeb, and `hapi-server.org/servers/TestData3.3`). The HAPI **CSV** codec has shipped since v1.5.0 ("Basic HAPI CSV codec", `HISTORY.rst`); the HAPI **binary** codec and the server client shipped in v1.8.0 ("Hapi binary codec", pull request #283; "Hapi REST provider", #285). Scope caveat, still true at `bb0ab30` (v1.9.1): the client is a public class, `speasy.core.hapi.HapiProvider`, not a `get_data` provider — `speasy/data_providers/__init__.py` imports only the amda, csa, cda, ssc, generic archive, uiowaephtool and cdpp3dview providers.
+9. `HAPI` — **released.** `speasy/core/hapi/{client,provider,parser,exceptions}.py` implements a full HAPI client (`capabilities`, `catalog`, `about`, `info`, `data` endpoints with HAPI status-code handling for codes 1201/1400-1499/1500+), tested against live servers in `tests/test_hapi.py` (AMDA `https://amda.irap.omp.eu/service`, CDAWeb, and `hapi-server.org/servers/TestData3.3`). The HAPI **CSV** codec has shipped since v1.5.0 ("Basic HAPI CSV codec", `HISTORY.rst`); the HAPI **binary** codec and the server client shipped in v1.8.0 ("Hapi binary codec", pull request #283; "Hapi REST provider", #285). Scope caveat, still true at `bb0ab30` (v1.9.1): the client is a public class, `speasy.core.hapi.HapiProvider`, not a `get_data` provider — `speasy/data_providers/__init__.py` imports only the amda, csa, cda, ssc, generic archive, uiowaephtool and cdpp3dview providers. Since v1.10.0 a `hapi` provider also serves HAPI servers through `get_data` (items 10, 12 and 13).
 
-**Note — considered and dropped:** `FTP/FTPS Directories` (no FTP support in v1.9.1: at `bb0ab30` `any_files.py` and `http.py` are HTTP(S)-only, and `speasy/` holds no `ftp://` or `ftplib`; see the note below), `S3/Cloud-aware` (no boto3/fsspec, no `s3://`), `das2`, `The Virtual Solar Observatory`, `VirES`, `WDC` (no code in v1.9.1 reaches them; see the note below). CSA, CDPP 3DView, the University of Iowa Cassini Ephemeris Tool, and YAML-described local/remote archives remain covered by the existing `Other`.
+**Added for v1.10.0 — 4** (read at `0a9f379`):
 
-**Note for the next release update** (read at `main` `b76618e8`, 2026-10-28; none of this is in v1.9.1, so no value here rests on it):
-- `speasy/core/ftp.py` (commit `2d8eca9`, 2026-09-25) lets direct archives and `speasy.core.any_files` read files from FTP servers through an `ftp://` `url_pattern` or `master_file`, with folder listing and the file cache working as for HTTP (the `Unreleased` section of `HISTORY.rst`). Once released, `FTP/FTPS Directories` passes rule 9.
-- `speasy/data_providers/hapi/` (commit `0a1ecbd`, 2026-10-13) is a `hapi` provider serving every server of the official HAPI registry from a bundled snapshot, `speasy/data/hapi/abouts.json`, and wires the HAPI client into `get_data` (`hapi/<server>/<dataset id>/<parameter name>`). The snapshot includes VirES for Swarm (`https://vires.services/hapi`), the World Data Centres at Edinburgh (`https://wdcapi.bgs.ac.uk/hapi`) and Kyoto (`https://wdc.kugi.kyoto-u.ac.jp/hapi`), and the das2 server at the University of Iowa (`https://planet.physics.uiowa.edu/das/das2Server/hapi`); `docs/user/hapi/hapi.rst` names VirES for Swarm and the Kyoto WDC and fetches the Kyoto Dst index as its example. Once released, `VirES`, `WDC` and `das2` pass rule 7 (the rows the client reaches), and the registry's other servers (CCMC ISWA, INTERMAGNET, UCalgary SRS, NESDIS, LISIRD, KNMI, Helioviewer) stay under `Other`. CDAWeb, AMDA, CSA and SSCWeb are never queried through it (`NATIVELY_SERVED` in `speasy/core/hapi/registry.py`).
+10. `das2` — the `hapi` provider (`speasy/data_providers/hapi/`, its `HapiWebservice` imported by `speasy/data_providers/__init__.py`) serves every server of the bundled snapshot of the official HAPI registry, `speasy/data/hapi/abouts.json`, through `spz.get_data("hapi/<server>/<dataset>/<parameter>", ...)`, and disables none by default (`[HAPI] disabled_servers` is empty in `speasy/config/__init__.py`). The snapshot includes the das2 server at the University of Iowa (`DAS2`, `https://planet.physics.uiowa.edu/das/das2Server/hapi`). Rule 7: the row the client reaches.
+
+11. `FTP/FTPS Directories` — `speasy/core/ftp.py` (`ftplib`, anonymous unless the URL carries credentials) lets direct archives and `speasy.core.any_files` read files and list folders from an `ftp://` `url_pattern` or `master_file`, with the file cache working as for HTTP; `docs/user/direct_archive/direct_archive.rst` documents it and `tests/test_ftp_files.py` exercises it. Rule 9, as for `HTTP/HTTPS Directories`: the user points the generic archive machinery at any FTP directory tree.
+
+12. `VirES` — the same provider reaches VirES for Swarm (`VirES-for-Swarm`, `https://vires.services/hapi`). Rule 7.
+
+13. `WDC` — the same provider reaches the World Data Centres for geomagnetism at Edinburgh (`WDC`, `https://wdcapi.bgs.ac.uk/hapi`) and Kyoto (`WDC-Kyoto-HAPI`, `https://wdc.kugi.kyoto-u.ac.jp/hapi`); the README's "Any HAPI server" example fetches the Kyoto Dst index (`hapi/wdc_kyoto_hapi/hour_dst/dstValue`). Rule 7.
+
+The registry's other servers — CCMC ISWA, INTERMAGNET, UCalgary Space Remote Sensing, the NESDIS Space Weather Portal, LISIRD, KNMI and Helioviewer — have no row and are covered by the stored `Other`; CDAWeb, AMDA, CSA and SSCWeb are never queried through it (`NATIVELY_SERVED` in `speasy/core/hapi/registry.py`). REIMEI Level-2 data, read since v1.10.0 from JAXA's DARTS archive, is a single mission's archive, carried by the stored `Observatory/Mission-specific` (rule 8); it adds no transport row (rule 9). The four rows above were the subject of this record's note for the v1.10.0 update, written when FTP access and the `hapi` provider were on `main` only; that note is settled by them.
+
+**Note — considered and dropped:** `S3/Cloud-aware` (no boto3/fsspec, no `s3://` at `0a9f379`), `The Virtual Solar Observatory.`, `GFZ` and `Madrigal` (no code reaches them at `0a9f379`, and the HAPI registry snapshot lists none of them). CSA, CDPP 3DView, the University of Iowa Cassini Ephemeris Tool, YAML-described local/remote archives and the HAPI servers named above remain covered by the existing `Other`. `FTP/FTPS Directories`, `das2`, `VirES` and `WDC` were dropped at v1.9.1 because no released code reached them; they are items 10–13.
 
 ---
 
@@ -374,9 +648,11 @@ Submitted editorial wording, preserved verbatim:
 
 6. `netCDF3/4` — **released in v1.8.0** ("Add new net_cdf4 codec", pull request #288); v1.8.0 also serves CDAWeb's netCDF datasets by direct file access (pull request #333). `speasy/core/codecs/bundled_codecs/istp/netcdf.py` (class `IstpNetCDF`) declares `supported_extensions = ["nc", "nc4"]` and `supported_mimetypes = ["application/x-netcdf", "application/netcdf"]`, and implements `load_variables` / `load_variable` / `list_variables`. Registered in `bundled_codecs/__init__.py` behind an optional `import netCDF4` (skipped on WASM, which has no netCDF4 wheel). Tested by `tests/test_netcdf_codec.py`, including a real CDAWeb-derived fixture `tests/resources/ac_h2s_mfi_cdaweb.nc`.
 
-**Note — considered and dropped:** `JSON` — `speasy.core.inventory.indexes.to_json`/`from_json` and the HAPI/CSA JSON payloads are inventory-metadata and wire-protocol handling, not science-data file I/O (inventories are persisted through the disk cache, not JSON files). `HDF5` — reached only indirectly as netCDF4's container; there is no `h5py` dependency and no HDF5 API. `FITS`, `IDL.sav`, `Zarr` — no support. The existing `Other` continues to cover HAPI CSV/binary and the YAML archive-description files (`speasy/data/archive/*.yaml`).
+**Added for v1.10.0 — 1:**
 
-*Note for the next release update:* the `speasy quicklook` command on `main` (`b76618e8`, not in v1.9.1) reads SciQLop plot templates written as JSON or YAML (`speasy/plotting/sciqlop_template.py::_read_document`). Once released, a user-supplied JSON template passes rule 4, which would add `JSON`; the YAML form falls under the existing `Other`.
+7. `JSON` — **released in v1.10.0.** `speasy quicklook` reads a user-supplied SciQLop plot template written as JSON or YAML: `speasy/plotting/sciqlop_template.py::_read_document` calls `json.load` on a `.json` file, and the command's help names the template file `(.json or .yaml)` (`speasy/cli/quicklook.py`, at `0a9f379`). A file the user supplies and the software parses counts even when it is configuration (rule 4); the YAML form falls under the existing `Other`. This settles the note this record carried for the v1.10.0 update, written when the command was on `main` only.
+
+**Note — considered and dropped:** JSON inventory and wire-protocol handling — `speasy.core.inventory.indexes.to_json`/`from_json` and the HAPI/CSA JSON payloads are inventory metadata and network responses, not files a user supplies (inventories are persisted through the disk cache); `JSON` was dropped on that ground until v1.10.0, and is item 7 for the SciQLop templates. `HDF5` — reached only indirectly as netCDF4's container; there is no `h5py` dependency and no HDF5 API. `FITS`, `IDL.sav`, `Zarr` — no support. The existing `Other` covers HAPI CSV/binary, the YAML archive-description files (`speasy/data/archive/*.yaml`) and, since v1.10.0, CEF 2.0 files (the `cef` codec, `speasy/core/codecs/bundled_codecs/cef.py`, built on CEFast; CSA downloads arrive as CEF by default), REIMEI Level-2 `.L2` files (the `reimei/l2` codec, `speasy/core/codecs/bundled_codecs/reimei.py`) and a data index exported by `DataIndex.export_data`, which `import_data` reads back (a tar archive, `speasy/data_index/_archive.py`).
 
 ---
 
@@ -394,7 +670,7 @@ Submitted editorial wording, preserved verbatim:
 
 **Note:** every Speasy codec implements the same `CodecInterface` contract with `save_variables(variables, file=None)` returning a buffer when `file is None`, so each listed output format is genuinely writable rather than read-only.
 
-*Note for the next release update:* `speasy quicklook` on `main` (`b76618e8`, not in v1.9.1) writes one figure per time window in any format matplotlib writes (`png` by default, `pdf`, `svg`); once released, those images fall under the existing `Other` (rule 7).
+**Checked against v1.10.0 (`0a9f379`).** `speasy get` with `--output` writes a product to `.cdf` (the ISTP CDF codec), `.csv` (`to_dataframe().to_csv`) or `.nc` (the netCDF codec) (`speasy/cli/data.py`), all rows already listed. `speasy quicklook`, on `main` only when the record was brought forward to v1.9.1, writes one figure per day, month or year in any format matplotlib writes (`png` by default, `pdf`, `svg`; `speasy/cli/quicklook.py`), and `DataIndex.export_data` writes a study's index as one tar file; both fall under the existing `Other` (rule 7). The xarray converters return in-memory objects whose save format is the caller's choice (rule 5), and the CEF and REIMEI codecs read only.
 
 ---
 
@@ -415,7 +691,7 @@ Submitted editorial wording, preserved verbatim:
 ### 21. CPU Architecture (RECOMMENDED)
 - **Value:** `CPU Independent`
 
-**Source:** From existing HSSI record. Re-verified: Speasy is pure Python (built with `flit_core.buildapi` until v1.8.0 and with `hatchling` since; no compiled extensions, no `platform_machine` environment markers; the v1.9.1 wheel on PyPI is `speasy-1.9.1-py3-none-any.whl`). CI additionally demonstrates execution on x86-64 (ubuntu-latest, windows-latest), Apple Silicon arm64 (macos-latest), and WebAssembly (Pyodide). Those specific values are deliberately **not** added: `CPU Independent` already subsumes them, and enumerating them would add redundancy without search value. All binary-wheel dependencies (`numpy`, `scipy`, `pandas`, `matplotlib`, `pycdfpp`, `netCDF4`) publish wheels for these platforms. `pycdfpp` has been a direct dependency since v1.8.5 (`pycdfpp>=0.15.0`).
+**Source:** From existing HSSI record. Re-verified: Speasy is pure Python (built with `flit_core.buildapi` until v1.8.0 and with `hatchling` since; no compiled extensions, no `platform_machine` environment markers; the v1.9.1 wheel on PyPI is `speasy-1.9.1-py3-none-any.whl`). CI additionally demonstrates execution on x86-64 (ubuntu-latest, windows-latest), Apple Silicon arm64 (macos-latest), and WebAssembly (Pyodide). Those specific values are deliberately **not** added: `CPU Independent` already subsumes them, and enumerating them would add redundancy without search value. All binary-wheel dependencies (`numpy`, `scipy`, `pandas`, `matplotlib`, `pycdfpp`, `netCDF4`) publish wheels for these platforms. `pycdfpp` has been a direct dependency since v1.8.5 (`pycdfpp>=0.15.0`). Re-checked at v1.10.0: the wheel is `speasy-1.10.0-py3-none-any.whl`, and the new compiled dependency `cefast` (0.2.2) publishes wheels for macOS and Linux on x86-64 and arm64, Windows on x86-64 and arm64, and Pyodide's wasm32.
 
 ---
 
@@ -434,6 +710,8 @@ Re-assessed against that live list: Speasy is deliberately phenomenon-agnostic �
 
 **Checked against v1.9.1 (`bb0ab30`):** the 1.8.x and 1.9.x releases add no phenomenon-specific code, so the verdicts above stand. The Kyoto Dst example in the documentation of `main`'s `hapi` provider (not in v1.9.1) retrieves an index, which is transport, not storm analysis (rules 5 and 6).
 
+**Checked against v1.10.0 (`0a9f379`):** the release adds no phenomenon-specific code either. The rewritten README's "Any HAPI server" example plots the Kyoto Dst index "during the May 2024 geomagnetic storm"; retrieving an index is transport, not storm analysis (rules 5 and 6), so `Geomagnetic Storms` stays excluded, and REIMEI's auroral particle data match no row of the vocabulary. `Solar Wind` stays the only value.
+
 ---
 
 ### 23. Development Status (RECOMMENDED)
@@ -441,8 +719,8 @@ Re-assessed against that live list: Speasy is deliberately phenomenon-agnostic �
 
 **Source:** Carried forward from the prior `hssi_metadata.md` and re-verified against the current repo. Per repostatus.org, "Active" = has reached a stable, usable state and is being actively developed:
 - `pyproject.toml` classifier `Development Status :: 5 - Production/Stable`.
-- Release cadence: v1.5.0 (2025-02-25), v1.5.1 (2025-02-25), v1.5.2 (2025-06-03), v1.6.0 and v1.6.1 (2025-09-05), v1.7.0 (2025-11-25), v1.7.1 (2025-12-18), v1.8.0 (2026-08-31), v1.8.1 (2026-09-02), v1.8.2 (2026-09-18), v1.8.3 (2026-09-24), v1.8.4 (2026-09-25), v1.8.5 (2026-09-28), v1.8.6 (2026-10-01), v1.9.0 (2026-10-03), v1.9.1 (2026-10-06).
-- Dated anchors, read 2026-10-29: last commit on the default branch `main` `b76618e8`, **2026-10-28**; last release v1.9.1, **2026-10-06**; GitHub `pushed_at = 2026-10-28T20:37:53Z`; `open_issues_count` 60 (GitHub counts open pull requests in it); Dependabot active. At the Source Revision they were `7a6281ff` (2026-07-22), v1.7.1 (2025-12-18) and 53.
+- Release cadence: v1.5.0 (2025-02-25), v1.5.1 (2025-02-25), v1.5.2 (2025-06-03), v1.6.0 and v1.6.1 (2025-09-05), v1.7.0 (2025-11-25), v1.7.1 (2025-12-18), v1.8.0 (2026-08-31), v1.8.1 (2026-09-02), v1.8.2 (2026-09-18), v1.8.3 (2026-09-24), v1.8.4 (2026-09-25), v1.8.5 (2026-09-28), v1.8.6 (2026-10-01), v1.9.0 (2026-10-03), v1.9.1 (2026-10-06), v1.10.0 (2026-11-26).
+- Dated anchors, read 2026-11-30: last commit on the default branch `main` `fbbf5c2`, **2026-11-29**; last release v1.10.0, **2026-11-26**; GitHub `pushed_at = 2026-11-29T19:56:41Z`; `open_issues_count` 45 (GitHub counts open pull requests in it); Dependabot active. At the v1.9.1 update (read 2026-10-29) they were `b76618e8` (2026-10-28), v1.9.1 (2026-10-06) and 60; at the Source Revision `7a6281ff` (2026-07-22), v1.7.1 (2025-12-18) and 53.
 - Maintained CI (3 operating systems x 5 Python versions, plus a separate WASM job, plus scheduled Monday/Wednesday runs) and maintained ReadTheDocs documentation.
 - PyHC registry ratings: software_maturity **Good**, testing **Good**, documentation **Good**, python3 **Good**, license **Good** (community: Partially met).
 - GitHub `archived = false`.
@@ -454,7 +732,7 @@ Not `Inactive` or `Unsupported` (development is ongoing), not `WIP` (there are s
 ### 24. Documentation (RECOMMENDED)
 - **Value:** `https://speasy.readthedocs.io/en/stable/`
 
-**Source:** From existing HSSI record — submitted value preserved. The URL resolves, and serves the project's stable documentation. The README's "Documentation and examples" section links to exactly this `/en/stable/` URL, and `.readthedocs.yaml` is present in the repo root. The PyHC registry lists the unversioned `https://speasy.readthedocs.io/`, and the prior `hssi_metadata.md` also used the unversioned form; the submitted `/en/stable/` form is more precise and is kept. The examples gallery `https://speasy.readthedocs.io/en/latest/examples/index.html` also resolves but is not added, since Field 24 takes a single URL. Re-verified 2026-10-29: the URL resolves (HTTP 200) and serves the documentation built from the v1.9.1 commit (its page title carries `+bb0ab30`); the README's "Documentation and examples" section still links it, and the PyHC registry still lists the unversioned `https://speasy.readthedocs.io/`.
+**Source:** From existing HSSI record — submitted value preserved. The URL resolves, and serves the project's stable documentation. At the Source Revision the README's "Documentation and examples" section linked to exactly this `/en/stable/` URL, and `.readthedocs.yaml` is present in the repo root. The PyHC registry lists the unversioned `https://speasy.readthedocs.io/`, and the prior `hssi_metadata.md` also used the unversioned form; the submitted `/en/stable/` form is more precise and is kept. The examples gallery `https://speasy.readthedocs.io/en/latest/examples/index.html` also resolves but is not added, since Field 24 takes a single URL. Re-verified 2026-10-29: the URL resolves (HTTP 200) and serves the documentation built from the v1.9.1 commit (its page title carries `+bb0ab30`); the README's "Documentation and examples" section still links it, and the PyHC registry still lists the unversioned `https://speasy.readthedocs.io/`. Re-verified 2026-11-30: the URL resolves (HTTP 200) and serves the documentation built from the v1.10.0 commit (Read the Docs' `stable` version is built from `0a9f379`); the rewritten README at `0a9f379` links the `/en/latest/` form instead, which also resolves, and rule 6 keeps the incumbent's choice between the two; the PyHC registry still lists the unversioned URL.
 
 ---
 
@@ -469,6 +747,7 @@ Not `Inactive` or `Unsupported` (development is ongoing), not `WIP` (there are s
 - Per the acronym-expansion guidance the preferred organization form would be the expanded `Centre de Données de la Physique des Plasmas` without the leading acronym. This is a **cosmetic** difference from the submitted value and is **not** proposed as a change.
 - Zenodo and DataCite `fundingReferences` are both empty, so no additional funder can be substantiated. CNES appears only as a GitHub topic/keyword (CDPP is CNES/CNRS-operated) and is **not** asserted as a funder.
 - Re-checked for v1.9.1 (2026-10-29): the Zenodo v1.9.1 deposit and DataCite's concept and v1.9.1 records carry no funding, the README Credits section at `bb0ab30` is unchanged, and the developers' DASH 2026 poster (Field 27) acknowledges no funder.
+- Re-checked for v1.10.0 (2026-11-30): the README's credit, under a "Thanks" heading at `0a9f379`, still reads "The development of Speasy is supported by the [CDPP](http://www.cdpp.eu/).", and the Zenodo v1.10.0 deposit and DataCite's concept and v1.10.0 records carry no funding.
 
 ---
 
@@ -476,7 +755,7 @@ Not `Inactive` or `Unsupported` (development is ongoing), not `WIP` (there are s
 - **Award Title:** Not found
 - **Award Number:** Not found
 
-**Reasoning:** No award or grant information exists in any source. DataCite `fundingReferences = []`; the Zenodo record carries no grants; and the repository (README Credits, `AUTHORS.rst`, `HISTORY.rst`, `docs/`) names CDPP as a supporter without any award title or number. Deliberately not fabricated. Re-checked for v1.9.1 (2026-10-29): still none in the Zenodo v1.9.1 deposit, DataCite, the README Credits at `bb0ab30`, or the DASH 2026 poster.
+**Reasoning:** No award or grant information exists in any source. DataCite `fundingReferences = []`; the Zenodo record carries no grants; and the repository (README Credits, `AUTHORS.rst`, `HISTORY.rst`, `docs/`) names CDPP as a supporter without any award title or number. Deliberately not fabricated. Re-checked for v1.9.1 (2026-10-29): still none in the Zenodo v1.9.1 deposit, DataCite, the README Credits at `bb0ab30`, or the DASH 2026 poster. Re-checked for v1.10.0 (2026-11-30): still none in the Zenodo v1.10.0 deposit, DataCite, or the README's Thanks section at `0a9f379`.
 
 ---
 
@@ -517,6 +796,7 @@ Not `Inactive` or `Unsupported` (development is ongoing), not `WIP` (there are s
 **Weighed and not added:**
 - `10.1029/2024JA032897`, Fargette, N., et al. (2024), "Statistical Study of Energy Transport and Conversion in Electron Diffusion Regions at Earth's Dayside Magnetopause", *Journal of Geophysical Research: Space Physics*, 129, e2024JA032897. Not listed, by the catalogue maintainer's decision of 2026-10-30 ("drop those two papers"). Its text was never read: the publisher (Wiley) answered automated requests with a human-verification check, which was not cleared, and no repository copy was found (HAL, OpenAlex and Semantic Scholar list none). Rule 5 was first applied to it on ADS evidence alone: a full-text probe restricted to the paper places `speasy` within 5 words of `package` in its body, and ADS lists the paper among those citing a Speasy Zenodo record (controls: the same probe matches papers 3, 5, 10 and 11, whose statements were read, and a nonsense token matches nothing). The deliberate credit rule 5 requires was therefore never confirmed. A later refresh that can read the paper should quote its statement here before weighing it again.
 - `10.3847/1538-4357/ae5e62`, Lewis, H. C., et al. (2026), "Parker Solar Probe Observations of a Flux Rope Embedded in a Near-Sun Heliospheric Current Sheet Magnetic Reconnection Exhaust", *The Astrophysical Journal*, 1002, 125. Not listed, by the catalogue maintainer's decision of 2026-10-30 ("drop those two papers"). Its only credit to Speasy is the journal's Software statement, which lists AMDA and Speasy, with Speasy's documentation address, as ADS's full-text index gives it (ADS finds `speasy` in its acknowledgements and not in its body). The dossier's own reading, not a reason the maintainer gave: the statement names Speasy without saying what it was used for, where entries 2 and 7 say "Our analysis made use of" the CDPP tools that include it and entry 9 says the authors "visualize data" with it, so the statement reads as the list of tools that rule 6 describes. Rule 5 was first applied to it on that statement alone.
+- `10.48550/arXiv.2610.41749`, Lang, J. T., Du Toit Strauss, R., Gieseler, J., et al. (2026), "Inferring dominant acceleration mechanisms using the longitudinal spread of solar particle intensities: 28 May 2021 event", arXiv preprint arXiv:2610.41749. Not listed, by the catalogue maintainer's decision of 2026-11-30. Its footnote to the magnetic backmapping equation, read in the arXiv HTML version: "The in situ location and solar wind speed data for each observer are obtained using the Sunpy (The SunPy Community et al., 2020) and Speasy (Jeandet et al., 2025) Python libraries, respectively." Its reference list gives the Speasy concept DOI `10.5281/zenodo.4118780`, version 1.7.1. If it is published as a peer-reviewed paper, a later update should weigh that published version under rule 5.
 - Meeting abstracts (rule 1): Génot, V., et al. (2025), "Analyzing planetary and heliophysics plasma data with AMDA: the last 20 years", EPSC-DPS2025-1365 (`10.5194/epsc-dps2025-1365`), which describes AMDA's interfacing with Speasy; and the SciQLop EGU General Assembly abstracts of 2022, 2023, 2024 and 2025 (`10.5194/egusphere-egu22-5774`, `egu23-13581`, `egu24-3515`, `egu25-10101`), which list Speasy among SciQLop's tools.
 - The same team's two DASH 2026 talks, deposited as slide decks, weighed in rule order (rules 1, 3, 5 and 6) from a searcher's view:
   - `10.5281/zenodo.23196188`, "Agentic LLM workflows inside SciQLop: data, literature, and the verification practices they require" (18 pages). The catalogue maintainer judged this deck standalone on 2026-10-29, as SciQLop's record notes, so rule 1 does not exclude it. Rule 3 does not fire either, read as for 23150226 below: its subject is SciQLop, not Speasy, and the one platform publication this field admits is the DASH 2026 poster. One of its use cases is built on data gathered through Speasy ("the agent gathered every solar-wind measurement in Speasy: 16 spacecraft, plus OMNI at Earth", then studied how the wind changes with distance), so rule 5 would include it. On 2026-10-29 the catalogue maintainer decided that it is not listed for Speasy, choosing the option "Readable; just not for Speasy". Its DOI did not resolve at doi.org on 2026-10-29 or 2026-10-30 (a 404, with no Handle record), although DataCite lists it as findable and Zenodo shows it on the deposit; the deposit's permanent landing page is `https://zenodo.org/records/23196188`, the form SciQLop's record uses.
@@ -529,10 +809,14 @@ Not `Inactive` or `Unsupported` (development is ongoing), not `WIP` (there are s
 
 **Search record (2026-10-29, all years; the first literature search this record documents):** ADS `full:"speasy" OR ack:"speasy" OR abs:"speasy" OR title:"speasy" OR full:"spz.get_data"` returned 29 records, every one weighed above (controls: `full:"qzxvwplmk"` → 0, `full:"pyspedas"` → 171, `full:"sciqlop"` → 16). ADS `citations(title:"speasy" doctype:software)` returned 7, among them paper 6, which full text did not reach. Semantic Scholar's reference lists were read for the AGU papers it exposes; DataCite gives the concept DOI a `citationCount` of 0. Zenodo: the creator-keyed search on `"Jeandet, Alexis"` and on his ORCID returned 9 records each, and free text `speasy` returned 3 (controls: `pyspedas` → 12, a nonsense token → 0). The project's own files at `bb0ab30` were swept for references (rule 4).
 
+**Search record (2026-11-30, the v1.10.0 update):** the same ADS query returned 31 records (controls: `full:"qzxvwplmk"` → 0, `full:"pyspedas"` → 171, `full:"sciqlop"` → 17). The two not weighed before are Lang et al. (2026), arXiv:2610.41749, whose statement ADS's full-text highlight located and the arXiv HTML confirmed (weighed above and not listed), and `2025zndo..17978034J`, Speasy's own v1.7.1 Zenodo record (rule 1). The Zenodo creator-keyed search on Alexis Jeandet's name or ORCID returned 9 records and free text `speasy` 3; the new ones are the v1.10.0 software deposit (rule 1) and nothing else eligible. Two dataset deposits by Speasy's developers that it lists — MANGO, the Magnetosphere Atlas from Normalized Geospace Observations (`10.5281/zenodo.19671706`, 2026), and the magnetopause boundary layer detection dataset (`10.5281/zenodo.20312678`, 2026) — are datasets, not publications (rule 1); Field 28 records why they are not listed there either.
+
 ---
 
 ### 28. Related Datasets (OPTIONAL)
-- **Value:** Not found
+- **Value:** `https://darts.isas.jaxa.jp/datasets/darts:reimei-level2-data`
+
+**Reimei Level-2 data (DARTS, ISAS/JAXA) — rule 3, added for v1.10.0.** v1.10.0 ships a loader and a codec written for this dataset: `speasy/data/archive/reimei.yaml` defines the `esa_l2` and `isa_l2` products under `archive/darts/REIMEI`, read from `https://data.darts.isas.jaxa.jp/pub/reimei/Level-2/` (`url_pattern` `.../{Y}/{M:02d}/RE_ESA_\d+\.L2` and `RE_ISA_`), and `speasy/core/codecs/bundled_codecs/reimei.py` registers the `reimei/l2` codec that reads those files' counts (read at `0a9f379`). DARTS registers no DOI for the dataset (DataCite searches for `reimei` and for DARTS-hosted URLs return none for it), so its permanent landing page is recorded, in the form the page gives as the dataset's identifier URL (ID `darts:reimei-level2-data`); `reimei.yaml` cites the same page under `/en/`. The dataset also holds the Multi-Spectral Auroral Imaging Camera, plasma current monitor, magnetometer, attitude and orbit files, which Speasy does not read; the entry is the dataset as DARTS publishes it, and its ESA and ISA files are the part Speasy reads.
 
 **Weighed and not added — the 14 datasets defined in `speasy/data/archive/cda.yaml`.** Not listed, by the catalogue maintainer's decision of 2026-10-30, in his words: "I agree those datasets are only examples; drop them". They were first read under rule 3, as loaders written for those datasets; that decision supersedes the reading. The facts weighed: the first four were verified at `bb0ab30`, the last against the live SPDF catalogue, CDAS and AMDA's public tree on 2026-10-30:
 - `cda.yaml` is the YAML inventory the generic direct-archive provider loads out of the box (`speasy/data_providers/generic_archive/__init__.py` reads `speasy/data/archive/`). Each entry is a layout descriptor — a master CDF, a file-name pattern under `https://cdaweb.gsfc.nasa.gov/pub/data/`, a split rule and a cadence — not code written for that dataset.
@@ -564,9 +848,11 @@ The 14, with the DOIs found for them, kept so that a later refresh does not reso
 
 **How each DOI was resolved.** MMS: from CDAWeb's own dataset descriptions (CDAS REST `https://cdaweb.gsfc.nasa.gov/WS/cdasr/1/dataviews/sp_phys/datasets?idPattern=<id>`, whose `Doi` and `SpaseResourceId` fields name, for example, `MMS1_FGM_SRVY_L2` → `10.48322/mxbx-r466` and `spase://NASA/NumericalData/MMS/1/FIELDS/FGM/Survey/Level2/PT0.125S`). Each of the 12 DOIs resolves, and DataCite gives the matching title and the SPASE landing page. ERG: CDAWeb serves these two Level-3 products as files only — CDAS lists `ERG_LEPE_L2_OMNIFLUX` and three `ERG_PWE_HFA_L2_SPEC_*` datasets, but neither Level-3 product — so their DOIs come from the ERG Science Center's JaLC-registered records. `10.34515/DATA.ERG-04003` is titled "Exploration of energization and Radiation in Geospace (ERG) LEPe Level-3 pitch angle distribution electron flux data", and its landing page points at the `erg/lepe/l3/pa/` directory; `10.34515/DATA.ERG-10001` is the PWE/HFA Level-3 electron density data, whose landing page points at `erg/pwe/hfa/l3`, and the PWE/HFA Level-3 master CDF carries the global attribute `DOI: 10.34515/DATA.ERG-10001` (as does the repository's `tests/resources/erg_pwe_hfa_l3_1min_00000000_v01.skeleton.yaml`). The LEP-e Level-3 master carries no DOI attribute. Both ERG DOIs resolve.
 
-The field was empty before the v1.9.1 update and stays empty; the earlier version of this file had left these 14 unresolved.
+The field was empty until the v1.10.0 update; the earlier version of this file had left these 14 unresolved.
 
 **Considered and not added:** the 65,000+ products reachable through the providers' dynamic inventories (generic access, with no code written for any one of them); and `tests/resources/ac_h2s_mfi_cdaweb.nc`, a CDAWeb-derived netCDF fixture for the generic netCDF codec test, which shows the codec works rather than a reader built for that dataset.
+
+**Considered and not added (v1.10.0):** the 22 CDAWeb datasets named in the correction table `speasy/data_providers/cda/_patches/table.py` (PSP FIELDS DFB burst and TDS waveforms, Solar Orbiter RPW TDS and LFR, Van Allen Probes EMFISIS WFR and HFR waveforms, TRACERS TS1/TS2 MSC, Voyager 1 and 2 PWS waveforms), six of which, the Solar Orbiter RPW ones, it also adds to CDAWeb's inventory. The table corrects how the archive-wide CDAWeb client reads them, so that they are served like every other CDAWeb dataset; Speasy has no reader built for them (rule 3), and Field 31 reads the same table the same way. Also the two dataset deposits by Speasy's developers, MANGO (`10.5281/zenodo.19671706`) and the magnetopause boundary layer detection dataset (`10.5281/zenodo.20312678`): neither record says it was made with Speasy, which rule 5 needs.
 
 ---
 
@@ -582,19 +868,21 @@ The field was empty before the v1.9.1 update and stays empty; the earlier versio
    **Gate: PASSES — cross-language wrapper of this exact package.** Advertised in the README main-features list ("Also available as Speasy.jl for Julia users") and in `docs/index.rst`; introduced by `HISTORY.rst` 1.5.0 ("docs: mention julia wrapper"). No Zenodo DOI was found, so the repository URL is used as the form permits.
 
 3. `https://github.com/SciQLop/PyISTP` — **PyISTP**
-   **Gate: PASSES — domain-specific important dependency.** `pyproject.toml` pins `pyistp>=0.8.2`, and it is the ISTP-compliance engine behind both codecs (`bundled_codecs/istp/cdf.py`, `istp/netcdf.py`, `istp/__init__.py`), inventory extraction (`core/cdf/inventory_extractor.py`), the CDAWeb master-CDF parser, and the generic archive provider. A heliophysics-specific library whose presence characterises the software; `HISTORY.rst` tracks PyISTP version bumps as user-visible changes (e.g. 1.6.0 "Bump PyISTP to cover cases where axis data is in master CDF").
+   **Gate: PASSES — domain-specific important dependency.** `pyproject.toml` pins `pyistp>=0.8.2` (`>=0.9.3` since v1.10.0, through which CDAWeb data read from the archive takes its UNITS, FILLVAL, VALIDMIN and VALIDMAX from the data file), and it is the ISTP-compliance engine behind both codecs (`bundled_codecs/istp/cdf.py`, `istp/netcdf.py`, `istp/__init__.py`), inventory extraction (`core/cdf/inventory_extractor.py`), the CDAWeb master-CDF parser, and the generic archive provider. A heliophysics-specific library whose presence characterises the software; `HISTORY.rst` tracks PyISTP version bumps as user-visible changes (e.g. 1.6.0 "Bump PyISTP to cover cases where axis data is in master CDF").
 
-4. `https://github.com/SciQLop/CDFpp` — **pycdfpp / CDFpp** (not in HSSI; the upstream repository root — rule 12)
-   **Gate: PASSES — domain-specific dependency (heliophysics CDF-format library).** Imported directly in `bundled_codecs/istp/cdf.py`, the one module under `speasy/` that imports `pycdfpp` at the Source Revision and at `bb0ab30` alike, for reading and writing CDF, including `CDF_TIME_TT2000` conversion and gzip variable compression, and a declared dependency since v1.8.5 (`pycdfpp>=0.15.0`; before that it came in only through `pyistp`). On WebAssembly, micropip installs its wasm wheel from PyPI (v1.8.5; at v1.7.1 the WASM CI used a custom-built Pyodide distribution to preinstall it). Also identified in the PyHC context as related CDF software by the same author. An earlier version of this file also named `core/cdf/inventory_extractor.py` as importing it; that module mentions `pycdfpp` only in comments.
-   **URL:** HSSI held CDFpp's Zenodo concept DOI `https://doi.org/10.5281/zenodo.6391115` here until the v1.9.1 update; rule 13 replaces it with the repository root, for the reason given under SciQLop, and records the DOI here.
+4. `https://github.com/SciQLop/CDFpp` — **pycdfpp / CDFpp** (in HSSI as PyCDFpp, which entered the catalogue after the v1.9.1 update and stores this exact string as its `code_repository_url` — rule 11)
+   **Gate: PASSES — domain-specific dependency (heliophysics CDF-format library).** Imported directly in `bundled_codecs/istp/cdf.py`, the one module under `speasy/` that imports `pycdfpp` at the Source Revision and at `bb0ab30` alike, for reading and writing CDF, including `CDF_TIME_TT2000` conversion and gzip variable compression, and a declared dependency since v1.8.5 (`pycdfpp>=0.15.0`, `>=0.17.0` since v1.10.0 for CDAWeb's virtual variables; before that it came in only through `pyistp`). On WebAssembly, micropip installs its wasm wheel from PyPI (v1.8.5; at v1.7.1 the WASM CI used a custom-built Pyodide distribution to preinstall it). Also identified in the PyHC context as related CDF software by the same author. An earlier version of this file also named `core/cdf/inventory_extractor.py` as importing it; that module mentions `pycdfpp` only in comments.
+   **URL:** HSSI held CDFpp's Zenodo concept DOI `https://doi.org/10.5281/zenodo.6391115` here until the v1.9.1 update; rule 13 replaces it with the repository root, for the reason given under SciQLop, and records the DOI here. PyCDFpp's entry carries the same concept DOI as its Persistent Identifier.
 
-5. `https://github.com/astropy/astroquery` — **astroquery**
-   **Gate: PASSES — domain-specific important dependency, not generic infrastructure.** It is not arrays, dataframes, plotting or HTTP plumbing: `speasy/data_providers/csa/__init__.py` imports `astroquery.utils.tap.core.TapPlus` and builds the **entire** CSA (Cluster / Double Star) inventory over the IVOA TAP protocol. `request_dispatch.py::init_csa` even disables the whole CSA provider when `HTTP_PROXY` is set, citing astroquery issue #3228 — an astroquery limitation directly shapes Speasy's user-facing behaviour. Verified present at tag `v1.7.1`.
+5. `https://github.com/SciQLop/CEFast` — **CEFast** (not in HSSI; the upstream repository root — rule 12)
+   **Gate: PASSES — domain-specific dependency, released in v1.10.0 (rule 9).** A reader for ESA's Cluster Exchange Format (CEF 2.0), the Cluster Science Archive's native format (its PyPI summary: "Fast reader for ESA's Cluster Exchange Format (CEF 2.0)"). `pyproject.toml` requires `cefast>=0.2.2`, and the `cef` codec (`speasy/core/codecs/bundled_codecs/cef.py`) is built on it; since v1.10.0 the CSA provider downloads data as CEF by default and reads it through that codec, including the 1081 datasets CSA serves only as CEF (`HISTORY.rst` 1.10.0, `docs/user/csa/csa.rst`, at `0a9f379`). A heliophysics-specific library that Speasy's CSA access now rests on. No Zenodo or DataCite record was found for it on 2026-11-30, so the repository URL is the only form.
+
+**Removed in the v1.10.0 update — `https://github.com/astropy/astroquery`:** HSSI listed astroquery until this update, as a domain-specific dependency: `speasy/data_providers/csa/__init__.py` built the whole CSA (Cluster / Double Star) inventory over IVOA TAP with `astroquery.utils.tap.core.TapPlus`, and `request_dispatch.py::init_csa` disabled the CSA provider behind an HTTP proxy because of astroquery issue #3228 (verified at tag `v1.7.1`). v1.10.0 replaced it with Speasy's own TAP client (`speasy/core/tap.py`), CSA now works behind a proxy, and astroquery is no longer a dependency: at `0a9f379` neither `speasy/`, `pyproject.toml`, `docs/` nor the README names it (positive control: `astropy` matches). Its ground is gone (rule 7: current relations only), and it was removed by the catalogue maintainer's decision of 2026-11-30. Restore it only if Speasy comes to depend on astroquery again.
 
 **Note — considered and REJECTED (audit trail):**
 - **Tier A, always excluded — being a dependency is not relatedness:** `numpy`, `scipy`, `pandas`, `matplotlib`, `requests`, `python-dateutil`, `tqdm`, `PyYAML`, `packaging`, `urllib3`, `certifi`, `appdirs`, `humanize`, `pysocks`, `pytest`, `pytest-cov`, `ddt`, `flit_core`. Every one of these would read identically for an arbitrary Python package.
 - **`pysciqlop-cache`** — a same-authors library, but it is a **cache**: it passes the "would this be equally at home in a web app, a finance model, or a biology pipeline?" test, so it is generic infrastructure despite the shared origin. Excluded from both Fields 29 and 30.
-- **`diskcache`, `pyzstd`, `numcodecs`, `netCDF4`, `watchdog`, `IPython`, sphinx/docs toolchain** — generic infrastructure or build/test tooling. `diskcache` is a runtime dependency again at `bb0ab30`, and `numcodecs` backs the `blosc` extra added in v1.8.3; both are generic storage and compression. `cyclopts`, the command-line parser of `main`'s `speasy` tool (not in v1.9.1), is CLI parsing, generic as well. `netCDF4` is Tier B and is used only *internally* to implement the netCDF codec, which is explicitly insufficient.
+- **`diskcache`, `pyzstd`, `numcodecs`, `netCDF4`, `watchdog`, `IPython`, sphinx/docs toolchain** — generic infrastructure or build/test tooling. `diskcache` is a runtime dependency again at `bb0ab30`, and `numcodecs` backs the `blosc` extra added in v1.8.3; both are generic storage and compression. Since v1.10.0 `numcodecs` is a runtime dependency (except under Pyodide), still generic compression; `cyclopts`, the command-line parser of the `speasy` command, and `msgspec`, the data index's serializer, both added in v1.10.0, are CLI parsing and serialization, generic as well. `xarray` (the `xarray` extra since v1.10.0) is recorded in Field 30, where its documented converters are the ground; it has no separate Field 29 ground (rule 3). `netCDF4` is Tier B and is used only *internally* to implement the netCDF codec, which is explicitly insufficient.
 - **AMDA, CDAWeb, CSA, SSCWeb, CDPP 3DView, University of Iowa Cassini Ephemeris Tool** — these are **web services / data sources**, not installable software; they are recorded in Field 17 and Fields 31/32 instead.
 - **`hapiclient`, `hapiplot`, `pysat`, `pySPEDAS`, `sunpy`, `cdasws`** — plausible "performs similar tasks" peers, but **the repository references none of them**, so listing them would be speculation. `plan/BACKLOG.md` lists an unimplemented "PySPEDAS interface" wish (GH #235) — an unbuilt plan is not a relationship.
 - **Blanket ecosystem claims** ("part of the scientific Python ecosystem", "a PyHC member, therefore interoperable with PyHC packages") were not used anywhere as justification.
@@ -603,7 +891,7 @@ The field was empty before the v1.9.1 update and stays empty; the earlier versio
 
 ### 30. Interoperable Software (OPTIONAL)
 
-**Values — 5.** This field is gated on a *demonstrated exchange*, not on dependency presence; the specific evidence is named for each entry.
+**Values — 7.** This field is gated on a *demonstrated exchange*, not on dependency presence; the specific evidence is named for each entry.
 
 1. `https://github.com/SciQLop/SciQLop` — **SciQLop** (in HSSI; that entry's stored `code_repository_url` — rule 11)
    **Demonstrated exchange:** SciQLop is a peer application that runs *on top of* Speasy. The developers' EPSC-DPS 2025 abstract states "SciQLop, powered by Speasy, streamlines access to heterogeneous datasets"; the README directs non-programmers to SciQLop as the GUI over the same data engine; and both share the SciQLOP community proxy/cache server (`speasy/core/proxy/`, `CDPP3DVIEW_MIN_PROXY_VERSION`, and the README uptime badge for `sciqlop.lpp.polytechnique.fr/cache`). A host/plugin relationship between two domain tools, not a runtime coincidence.
@@ -619,16 +907,24 @@ The field was empty before the v1.9.1 update and stays empty; the earlier versio
    **Demonstrated exchange:** the server side of Speasy's community cache, a companion package designed to be used with this one (rule 7). Speasy's proxy client at `bb0ab30` (`speasy/core/proxy/__init__.py`: `query_proxy_version`, `GetInventory`, `GetProduct`, and `load_response`, which decodes a response "according to its Content-Type", including the blosc-compressed format added in v1.8.3) is written against this server's wire format, and `tests/test_proxy.py` keeps a "Copy of speasy-proxy's encoder (speasy_proxy/api/compression.py), the reference for the wire format." The README advertises the "SciQLOP ultra fast community cache server", and `docs/user/configuration.rst` documents pointing Speasy at it. It is Speasy-specific, unlike the generic `pysciqlop-cache` (Field 29). SciQLop's HSSI entry lists the same URL.
 
 5. `https://github.com/jgieseler/solarmach` — **solarmach** (in HSSI; that entry's stored `code_repository_url`)
-   **Demonstrated exchange, seen from the other side** (rule 7), found by the inbound sweep (rule 10): solarmach's HSSI entry lists Speasy as interoperable, and its `get_sw_speed` imports Speasy, walks `spz.inventories.data_tree.amda` and `.cda`, calls `spz.get_data(...).replace_fillval_by_nan().to_dataframe()` to obtain measured solar-wind speeds, and catches Speasy's `MissingCredentials` (`solarmach/__init__.py` lines 140–232 at solarmach `cd4d8366`). The Speasy APIs it uses are present at `bb0ab30`. The only other HSSI entry that lists Speasy, SciQLop, is reciprocated above.
+   **Demonstrated exchange, seen from the other side** (rule 7), found by the inbound sweep (rule 10): solarmach's HSSI entry lists Speasy as interoperable, and its `get_sw_speed` imports Speasy, walks `spz.inventories.data_tree.amda` and `.cda`, calls `spz.get_data(...).replace_fillval_by_nan().to_dataframe()` to obtain measured solar-wind speeds, and catches Speasy's `MissingCredentials` (`solarmach/__init__.py` lines 140–232 at solarmach `cd4d8366`). The Speasy APIs it uses are present at `bb0ab30` and at `0a9f379` (`MissingCredentials` still imports from `speasy.core.impex`).
+
+6. `https://github.com/pydata/xarray` — **xarray** *(Tier B — admitted on a documented package-specific exchange, released in v1.10.0)*
+   **Demonstrated exchange:** public converters in both directions — `SpeasyVariable.to_dataarray()` and `SpeasyVariable.from_dataarray()` (`speasy/products/variable.py`, implemented in `speasy/products/xarray_conversion.py`) and `Dataset.from_xarray()` (`speasy/products/dataset.py`), which name dims and coords after the axes and carry ISTP UNITS, FILLVAL, VALIDMIN and VALIDMAX over as CF attributes; a dedicated `xarray` extra (`speasy[xarray]`, `pyproject.toml`); the README's "Convert to pandas, xarray or astropy" example, which prints `DataArray`; and `tests/test_xarray_conversion.py` (all at `0a9f379`). Not in HSSI; the upstream repository root is recorded (Field 29 rule 12(a)), and xarray's concept DOI `https://doi.org/10.5281/zenodo.598201` is passed over because the site shows the raw URL as link text (rule 13). Until v1.10.0 xarray was not used at all, and was rejected here.
+
+7. `https://github.com/erdoganfurkan/HelioAI` — **HelioAI** (in HSSI; that entry's stored `code_repository_url` — rule 11)
+   **Demonstrated exchange, seen from the other side** (rule 7), found by the inbound sweep (rule 10): HelioAI builds its data path on Speasy — `helioai/tools/speasy_tools.py` imports `speasy`, fetches time series through `spz.get_data` and walks `spz.inventories.tree`, its `pyproject.toml` requires `speasy>=1.4`, and its README calls speasy "the data access layer powering HelioAI" (at HelioAI `e45edbb62162a2de2aa024e003755a1b9d252cd4`). HelioAI's own entry lists Speasy in its Related Software; it has no DOI.
+
+**Inbound sweep, 2026-11-30.** Four other HSSI entries list Speasy: SciQLop (Fields 29 and 30), solarmach (Field 30) and HelioAI (Field 29), all reciprocated above, and PyCDFpp (Field 30), whose record names Speasy as a consumer of pycdfpp. That last relation is not reciprocated here: Speasy calls pycdfpp only inside its ISTP CDF codec, and no Speasy public API takes or returns a pycdfpp type, so CDFpp stays a Field 29 dependency (see the note below).
 
 **Note — considered and REJECTED:**
 - **`pandas`** — Tier A, no exceptions, even though `to_dataframe()` / `from_dataframe()` exist and the README advertises DataFrame-like behaviour. The rule is explicit and absolute.
 - **`numpy`** — Tier A, even though `SpeasyVariable` implements `__array_function__` / `__array_ufunc__` and supports NumPy operations (`docs/user/numpy.rst`). "Interoperates with numpy" is true of nearly every HSSI package and distinguishes nothing.
 - **`matplotlib`** — Tier A; "uses matplotlib for all plotting" is the worked counter-example in the field definition.
-- **`netCDF4`, `xarray`** — `netCDF4` is used internally to implement a codec (insufficient per Tier B); `xarray` is not used at all.
+- **`netCDF4`** — used internally to implement a codec (insufficient per Tier B). (`xarray`, rejected here until v1.10.0 because it was not used at all, is entry 6.)
 - **`Jupyter` / `IPython`** — Tier B bar not met: `_repr_pretty_` rich display, notebook examples, and MyBinder/Colab badges are documentation and display-protocol conveniences, equally true of most packages.
 - **`Pyodide`** — a runtime/platform (recorded under Field 20 `Other`), not a peer domain tool.
-- **`PyISTP`, `pycdfpp`, `astroquery`** — genuine domain dependencies, so they are recorded under Field 29; they are libraries Speasy *calls*, not peer tools it exchanges data with, and are therefore not duplicated here.
+- **`PyISTP`, `pycdfpp`** — genuine domain dependencies, so they are recorded under Field 29; they are libraries Speasy *calls*, not peer tools it exchanges data with, and are therefore not duplicated here. astroquery, rejected here on the same ground, ceased to be a dependency in v1.10.0.
 
 ---
 
@@ -693,6 +989,11 @@ SPASE models MMS instruments **per spacecraft**, so each instrument yields four 
 
 **Checked against v1.9.1 (`bb0ab30`):** `cda.yaml` is unchanged, the README examples still use the same MMS, ACE and Wind products, the 1.8.x and 1.9.x releases add no instrument-specific code, and each of the 19 identifiers still resolves to exactly one row of the live vocabulary on 2026-10-29.
 
+**Checked against v1.10.0 (`0a9f379`):** `cda.yaml` is unchanged, the README examples still use the same MMS, ACE and Wind products (the rewritten `docs/index.rst` no longer repeats the Wind example), and each of the 19 identifiers still resolves to exactly one row of the live vocabulary, with the name recorded here, on 2026-11-30. Two additions of the release were weighed:
+
+- **REIMEI (INDEX) Electron and Ion Spectrum Analyzers — omitted, no row (rule 21).** `speasy/data/archive/reimei.yaml` and the `reimei/l2` codec (`speasy/core/codecs/bundled_codecs/reimei.py`) are a loader and a format reader written for their Level-2 counts, so they pass Stage A (rules 1 and 6). Neither instrument nor the REIMEI observatory has a row: a sweep of the production vocabulary on 2026-11-30 over name, abbreviation, identifier and definition for `REIMEI` returns nothing (positive control `SUVI` → the four GOES SUVI rows; negative control `xylophonic` → none), so rule 20's observatory substitution has no row to use either. Revisit when a REIMEI row appears; meanwhile Field 16 carries the mission as the keyword `reimei`, and Field 28 the dataset.
+- **The CDAWeb correction table — not added (rule 2).** `speasy/data_providers/cda/_patches/` ("Fixes for CDAWeb datasets the generic CDF path reads wrong, until CDAWeb serves them right", its package docstring) assigns time decoders, in `table.py`, to 22 waveform datasets that CDAWeb stores as buckets, splits the SolO RPW LFR products by sampling rate, and lists the six SolO RPW datasets among them that CDAWeb's inventory omits. The rows it would name resolve: `SMWG/Instrument/ParkerSolarProbe/FIELDS/DFB` and `.../FIELDS/FIELDS2/TDS` (both named `PSP FIELDS`), `CNES/Instrument/CDPP-AMDA/Solar_Orbiter/RPW` (named `Plasma Wave Investigation`, the only RPW row), `SMWG/Instrument/RBSP/A/EMFISIS` and `.../RBSP/B/EMFISIS` (`RBSP EMFISIS`), `NASA/Instrument/TRACERS/MagneticSearchCoil` (`TRACERS Mission Magnetic Search Coil`), and `SMWG/Instrument/Voyager1/PWS` and `.../Voyager2/PWS` (`Plasma Wave System`). They are not listed: the table repairs and completes how the archive-wide CDAWeb client reads those products, so that they are served like every other CDAWeb dataset the user chooses at run time; it adds no capability specific to those instruments, and its rows are meant to go once CDAWeb fixes the files. Listing them would claim a specialisation Speasy does not have, and would leave it absent from every other instrument it serves equally (rule 2). Field 28 reads the table the same way. Should a later reading count the table as designed-to-support (rule 6), these are the rows, each resolved by identifier (rule 18 for the A/B and 1/2 pairs).
+
 **Stored rows kept by the catalogue maintainer's decision of 2026-11-01.** Fields 31 and 32 keep all 19 instrument rows and all 16 observatory rows as stored, by the catalogue maintainer's decision ("C: keep all 35"), although rule 23, which puts stored rows through Stage A on a refresh, would remove those resting only on examples, tests or docstrings. The decision covers Speasy's record only. Stage A as read at `bb0ab30`, kept so that these removals are not re-proposed or taken for an oversight:
 - **Rule 6** (a provider or table written for the mission): Cluster and Double Star (the CSA provider, the missions' own archive), and Ulysses, Cassini, Voyager 1 & 2 and Galileo (UiowaEphTool's observer tables).
 - **Rule 6 if the shipped `cda.yaml` entries are read as loaders, rule 3 if read as examples:** MMS FGM ×4 and FPI/DES ×4, and the MMS and Arase observatories.
@@ -742,6 +1043,8 @@ SPASE models MMS instruments **per spacecraft**, so each instrument yields four 
 
 **Checked against v1.9.1 (`bb0ab30`):** the evidence cited for the 16 rows is present at the tag (`cda.yaml`, the UiowaEphTool observer tables, the README, docs and tests named above), except that `docs/user/csa/csa.rst`, cited for row 15, was reworded at the tag; the new wording still names Double Star (2004–2008) among the missions the CSA covers, and row 15 quotes both. The 1.8.x and 1.9.x releases add no observatory-specific code, and each identifier still resolves to exactly one row on 2026-10-29. The `hapi` provider on `main` (not in v1.9.1) reaches servers such as VirES for Swarm through the HAPI registry; an archive-wide client chosen at run time supports no observatory specifically (Field 31 rule 2).
 
+**Checked against v1.10.0 (`0a9f379`):** the evidence cited for the 16 rows is present at the tag, except that the rewritten `docs/index.rst` no longer carries the SSCWeb Solar Orbiter example cited for row 9, whose other evidence stands; each identifier still resolves to exactly one row, with the name recorded here, on 2026-11-30. REIMEI, supported since v1.10.0, has no observatory row (Field 31). The observatories of the instruments in v1.10.0's CDAWeb correction table — Van Allen Probes (`SMWG/Observatory/RBSP`) and TRACERS (`SMWG/Observatory/TRACERS`) — are not added, for the reason Field 31 gives.
+
 **All 16 rows kept by the catalogue maintainer's decision of 2026-11-01.** The decision, the Stage A reading of each row, and how this field and Field 28 read `cda.yaml` are recorded under Field 31.
 
 ---
@@ -749,7 +1052,7 @@ SPASE models MMS instruments **per spacecraft**, so each instrument yields four 
 ### 33. Logo (OPTIONAL)
 - **Value:** `https://raw.githubusercontent.com/SciQLop/speasy/8f06d06f1e9c6e6013668c887c5c2546079b9b90/logo/logo_speasy_400dpi.png`
 
-**Source:** From existing HSSI record — the submitted *asset* is preserved, recorded as a commit-pinned raw URL. The URL serves the logo file itself. The submitted value and the PyHC registry `logo` field both reference the same file on the `main` branch; the registry is authoritative about which asset is the logo, not about the URL string, and a branch reference breaks silently on any upstream rename, move or deletion, so the commit is pinned instead. The repository also contains `logo/logo_speasy.svg` (which also resolves, and is used in the README and docs headers), but Field 33 takes a single URL and the submitted PNG is kept. Re-verified 2026-10-29: the pinned URL returns `image/png`, `logo/` is unchanged at `bb0ab30`, and the README header and the PyHC registry `logo:` still present the same mark.
+**Source:** From existing HSSI record — the submitted *asset* is preserved, recorded as a commit-pinned raw URL. The URL serves the logo file itself. The submitted value and the PyHC registry `logo` field both reference the same file on the `main` branch; the registry is authoritative about which asset is the logo, not about the URL string, and a branch reference breaks silently on any upstream rename, move or deletion, so the commit is pinned instead. The repository also contains `logo/logo_speasy.svg` (which also resolves, and is used in the README and docs headers), but Field 33 takes a single URL and the submitted PNG is kept. Re-verified 2026-10-29: the pinned URL returns `image/png`, `logo/` is unchanged at `bb0ab30`, and the README header and the PyHC registry `logo:` still present the same mark. Re-verified 2026-11-30: the pinned URL returns `image/png`, `logo/` is unchanged at `0a9f379`, the PyHC registry `logo:` still names the same file, and the rewritten README's header shows `logo/logo_speasy.svg`, the same mark.
 
 ---
 
