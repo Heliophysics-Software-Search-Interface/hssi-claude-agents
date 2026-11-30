@@ -4,21 +4,23 @@
 **Repository:** https://github.com/spedas/pyspedas
 **Source Revision:** bbfdd632a0eb42953a8c83a489c140b13c508927
 **Extraction Date:** 2026-08-11
-**Validation Date:** 2026-11-03
+**Validation Date:** 2026-11-30
 **Validation Status:** PASS
 
 *Unqualified citations are at the header's Source Revision `bbfdd632` (on `master`, just after the
 2.1.4 tag). Passages that name `v2.2.2` cite that release's tag, commit
-`0a919ad70501a97cfc6c662adb77ad1f04aa555e`; passages that name `5a1086ad` cite `master` head
-`5a1086addb04fca179dbde8aaae39af506abe64d` (committed 2026-10-29T00:37:10Z).*
+`0a919ad70501a97cfc6c662adb77ad1f04aa555e`; passages that name `v2.3.0` cite that release's tag,
+commit `c5e0d1fa64ec1cf35756d0c555de0a2f0a2274c7` (committed 2026-11-26T02:46:46Z), which was also
+`master` head on 2026-11-30.*
 
 **Release scope note (Fields 4, 5, 16–22 and 28–32).** These fields describe the release users
-install, read at the `v2.2.2` tag, which is on `master`'s own lineage. Code that reaches `master`
-after a release counts once it ships; the catalogue maintainer set this scope for the release updates
-of 2026-10-29. On that date `master` held one such capability: a GOES-R level 1b loader
-(`pyspedas/projects/goes/goes_l1.py`, pull request #1540, commit `ac35a09e`) that reads netCDF files.
-GOES is already recorded in Field 32 and netCDF in Field 18, so it would add no value by itself, but
-the next release update should read it for Fields 4 and 31.
+install, read at its tag on `master`'s own lineage: `v2.2.2`, and for what 2.3.0 changed, `v2.3.0`.
+Code that reaches `master` after a release counts once it ships; the catalogue maintainer set this
+scope for the release updates of 2026-10-29. The one such capability `master` held on that date, a
+GOES-R level 1b loader (`pyspedas/projects/goes/goes_l1.py`, pull request #1540, commit `ac35a09e`),
+shipped in 2.3.0 and was read then for Fields 4 and 31; it adds no value to either (see those
+fields). On 2026-11-30 `master` head was the `v2.3.0` commit itself, so no unreleased capability was
+pending.
 
 > **Scope note.** PySPEDAS is a multi-mission framework: the `pyspedas/projects/` tree carries 41
 > per-project subpackages at `v2.2.2` (37 at the Source Revision; DMSP, Galileo, Juno and SWFO
@@ -181,6 +183,28 @@ between lines, grid backgrounds, wrapped axis titles, asymmetric error bars) all
 already recorded. No capability was removed: between the Source Revision and `v2.2.2` no file was
 deleted, and the only renames are the Kyoto and MMS configuration modules.
 
+**Nor do the capabilities added in 2.3.0.** Read at `v2.3.0`: the GOES-R level 1b loader (the
+`level='l1'` option of `goes.load` and its instrument wrappers, implemented in
+`projects/goes/goes_l1.py`), the run-time choice of data source for THEMIS, MMS and ERG
+(`set_data_source` in `projects/themis/config.py` and `projects/mms/config.py`;
+`set_satellite_source`, `set_attitude_source` and `set_ground_source` in `projects/erg/config.py`)
+and the MTH5 loader's new electric-field `datatype` (`pyspedas/mth5/load_fdsn.py`) fall under Data
+Access and Retrieval; `goes.add_goes_xray_annotations`, which draws the NOAA flare-class scale on an
+X-ray flux panel, under Data Visualization: Mission-Specific; custom x-axis ticks under Line Plots;
+the MMS perigee finder (`projects/mms/mms_find_perigee_times.py`) under Mission-related: Analysis; and
+the overhauled `tplot_map`, which draws coastlines, paths and markers on world maps and globes, under
+Data Visualization: 2D Graphics. The release also exports two terrestrial conversions from
+`pyspedas/__init__.py`: `cartesian2geodeticpolar` (GEO Cartesian positions to radius, geodetic
+latitude and longitude, and back) and `geodetic_correction` (geocentric to geodetic latitude, and
+back). No Coordinate Transforms child describes a geodetic conversion, so they rest on the parent
+`Coordinate Transforms` alone (rule 11), which is already recorded. No capability was removed. The
+functions 2.3.0 deleted were renamed or replaced: the map-drawing methods of
+`tplot_tools/MPLPlotter/tplot_map.py` (now `add_paths`, `add_markers`, `add_caps`,
+`add_mapboundary`) and the THEMIS ground-magnetometer station and group lookups in
+`projects/themis/ground/gmag.py`. The exceptions, `tvar_to_foottracks` and
+`tplot_trace_tvars_to_tmap`, traced field lines from inside the map module; the tracing they called,
+`geopack/ttrace2endpoint.py`, remains.
+
 **Considered and not selected.** Recording these so a later refresh does not re-propose them without
 new evidence.
 
@@ -261,7 +285,9 @@ specific applicable region. The five are retained because they remain true at th
 ten additions below each rest on repository evidence, and none of the five was replaced.
 
 - **Earth Ionosphere** — `geopack/ttrace2endpoint.py` traces field lines to the northern and southern
-  ionosphere and `tplot_tools/MPLPlotter/tplot_map.py` maps those footpoints;
+  ionosphere, and `tplot_tools/MPLPlotter/tplot_map.py` maps positions on the globe (through 2.2.2 it
+  also traced and mapped those footpoints itself; 2.3.0 dropped that helper, and documents the map's
+  `add_paths` method as intended for use with traces);
   `cotrans_tools/sm2mlt.py` produces magnetic local time; `projects/secs/` loads and plots
   equivalent ionospheric currents (`read_data_files.py` reads the already-derived Jx/Jy columns out
   of the downloaded EICS/SECS files; PySPEDAS performs no spherical-elementary-current inversion of
@@ -560,9 +586,11 @@ ten additions below each rest on repository evidence, and none of the five was r
 - **Full Name:** PySPEDAS (Space Physics Environment Data Analysis System in Python)
 - Source: `README.md` heading, `CITATION.cff` `title`, DataCite/Zenodo title for both the concept and
   the 2.1.4 DOI. The PyPI distribution name is the lower-case `pyspedas` (`pyproject.toml`
-  `name`) and the PyHC core registry spells it `pySPEDAS`; the mixed-case `PySPEDAS` used in the
-  README, the citation file and the DOI records is the form recorded here, and it is the stored
-  value. The parenthetical long form is retained as context, not as the stored name.
+  `name`). The PyHC core registry spelled it `pySPEDAS` until 2026-11-04, when it changed its entry
+  to `PySPEDAS` (commit `4e6e957b` of `heliophysicsPy/heliophysicsPy.github.io`). The mixed-case
+  `PySPEDAS`, used in the README, the citation file, the DOI records and now the registry, is the
+  form recorded here, and it is the stored value. The parenthetical long form is retained as
+  context, not as the stored name.
 
 ### 8. Description (MANDATORY)
 - **Description:** The Python-based Space Physics Environment Data Analysis Software (PySPEDAS)
@@ -611,55 +639,92 @@ ten additions below each rest on repository evidence, and none of the five was r
   correct entry because the DOIs were minted through the GitHub–Zenodo workflow.
 
 ### 12. Version (RECOMMENDED)
-- **Version Number:** 2.2.2
-- **Version Date:** 2026-10-21
-- **Version Description:** exactly the text in the block below: three lines, each beginning `* `,
-  joined by single newlines.
+- **Version Number:** 2.3.0
+- **Version Date:** 2026-11-26
+- **Version Description:** exactly the text in the block below, blank lines included: three groups,
+  each a `### ` heading followed by items beginning `* `.
 
 ```text
-* fix: reset right_axis per pseudovariable, so it doesn't set for all p…
-* 550 add functionality for filling in underover lines
-* Fix netcdf missing value handling
+### New Features
+
+* Overhauled tplot_map interface for plotting data on world maps
+* Allow for different data server layouts between SPDF and other ERG data sources
+* Add heliocloud as selectable data source for ERG, THEMIS, and MMS data
+* Allow easy runtime switching of data sources for ERG, THEMIS, and MMS
+* Leap seconds have been discontinued!  Removing time_ephemeris check for possible impending leap second, and related unit test.
+* Added custom x-axis major and minor ticks
+
+### Mission-specific enhancements
+
+* Added GOES-R level 1 data to load function
+* GOES-R Xray annotations
+* Update PSP data loading routines to use logging instead of directly printing
+* Use new source for GMAG station and network metadata
+* Add MMS cache cleanup with dry-run preview
+* Add MMS perigee time finder
+* Fix MTH5/FDSN loader, add partial-run and download only support, add CI and docs
+* Add electric field support to mth5 with datatype keyword
+
+### Bug Fixes
+* Avoid crashing if returned objects have None instead of expected string values
+* Fix incorrect azimuth calculation in cart2spc
+* Fix center_measurement only centering times for later variables sharing a DEPEND_0 (#1584)
 ```
 
-- **Version PID:** https://doi.org/10.5281/zenodo.23543425
-- **Why 2.2.2** (read at the `v2.2.2` tag and at `master` head `5a1086ad`). The lightweight tag
-  `v2.2.2` points at `0a919ad7`, an ancestor of `master` head (`git merge-base --is-ancestor` holds),
-  whose `pyproject.toml` declares `version = "2.2.2"` and
-  `Versioned_DOI = "https://doi.org/10.5281/zenodo.23543425"`. The GitHub release "PySPEDAS v2.2.2"
-  was published 2026-10-21T22:04:36Z and is neither a draft nor a pre-release. PyPI's JSON API gives
-  `2.2.2` as `info.version`, with a wheel and an sdist uploaded from 2026-10-21T22:05:52Z, neither
-  yanked, and its `project_urls` name this repository. DataCite resolves
-  `10.5281/zenodo.23543425` with `version: 2.2.2` and an `IsVersionOf` link to the concept DOI. The
-  number is written bare, the form this entry has always used and the form `pyproject.toml` and PyPI
-  write; the tag carries a `v`.
-- **Nothing newer had been released on 2026-10-29.** `master` head `5a1086ad` still declares
-  `version = "2.2.2"`. Its four commits after the tag (test and CI changes, a typo fix, and the GOES-R
-  level 1b loader noted in the header) are unreleased (rule 2), and no later tag, GitHub release or
-  PyPI upload exists.
-- **Releases between 2.1.4 and 2.2.2**, all superseded by 2.2.2 (rule 3): 2.1.5 (GitHub release
-  published 2026-09-10), 2.2.0 (2026-09-22) and 2.2.1 (2026-10-19). Each is tagged on `master`'s
-  lineage, released on GitHub and uploaded to PyPI.
-- **Version date.** 2026-10-21 is the UTC day of the GitHub release's `published_at` (rule 7). The
-  tagged commit (2026-10-21 15:03:59 −0700, which is 22:03:59 UTC), the PyPI upload, the Zenodo
-  deposit (created 2026-10-21T22:09:31Z) and DataCite's `Issued` date all fall on the same UTC day,
-  so no source disagrees for this release.
-- **Version description.** The release body is GitHub's generated list of pull requests under
-  "What's Changed". The value keeps three of its four items word for word, without their trailing
-  `by @user in …/pull/N` credits: the right-axis fix, the new option to fill between plotted lines
-  and the netCDF missing-value fix are each something a user can hit or use (rule 14). The fourth item,
-  "Pin certifi>=2026.10.19", is a dependency pin and is dropped, as are the "What's Changed" heading
-  and the "Full Changelog" link (rules 14 and 16). The first item ends in "p…" because GitHub cut the
-  pull request's title short when it generated the notes. The release's own text is kept as it stands
-  rather than completed from the pull request (rule 15), and a later refresh must not "repair" it.
-  The release name, "PySPEDAS v2.2.2", says nothing beyond the tag (rule 13).
-- **Previous values.** HSSI held 2.1.4 (dated 2026-08-06, Version PID
-  `https://doi.org/10.5281/zenodo.21812086`) until this update; a newer release superseded it
-  (rule 3). Its description was a curator's summary rolling up the 2.1.3 and 2.1.4 notes, which
-  rule 15 does not allow and rule 10 does not carry onto 2.2.2. Its date was the 2.1.4 release
-  commit's day; that release was published on GitHub on 2026-08-07, the date rule 7 now takes.
+- **Version PID:** empty (rule 18; see below).
+- **Why 2.3.0** (read at the `v2.3.0` tag). The lightweight tag `v2.3.0` points at `c5e0d1fa`, which
+  was `master` head on 2026-11-30 and descends from `v2.2.2` (`git merge-base --is-ancestor` holds);
+  its `pyproject.toml` declares `version = "2.3.0"`. The GitHub release "PySPEDAS v2.3.0" was
+  published 2026-11-26T03:11:43Z and is neither a draft nor a pre-release. PyPI's JSON API gives
+  `2.3.0` as `info.version`, with a wheel and an sdist uploaded from 2026-11-26T03:12:49Z, neither
+  yanked, and its `project_urls` name this repository. In tag creation order, on GitHub and on PyPI,
+  2.3.0 directly follows 2.2.2, and nothing newer existed on 2026-11-30. The number is written bare,
+  the form this entry has always used and the form `pyproject.toml` and PyPI write; the tag carries a
+  `v`.
+- **Version date.** 2026-11-26 is the UTC day of the GitHub release's `published_at` (rule 7), and the
+  PyPI upload falls on the same day. The tagged commit is dated 2026-11-25 18:46:46 −0800, which is
+  2026-11-26T02:46:46Z; its local calendar day, 2026-11-25, is not the release day and must not be
+  taken (rule 8). No published Zenodo deposit existed to corroborate it (below).
+- **Version PID, left empty.** `pyproject.toml` at `v2.3.0` declares
+  `Versioned_DOI = "https://doi.org/10.5281/zenodo.24546172"`, but on 2026-11-30 that DOI did not
+  resolve: doi.org, Zenodo's records API and DataCite each answered 404, and the concept DOI's
+  `HasVersion` list held no 2.3.0 deposit, the newest it listed being the 2.2.2 one. The project's
+  release automation explains the gap. Its `zenodo_draft` workflow, which reserves the DOI in an
+  unpublished Zenodo draft, ran on 2026-11-26; its `zenodo_upload` workflow, which attaches the
+  release archive to that draft and leaves publication to a maintainer, had not run for this release.
+  For 2.2.2 both ran on the release
+  day, and the deposit was published that day. A reserved DOI with no published deposit is not this
+  release's version DOI (rules 17 and 18), and the 2.2.2 PID is not carried onto 2.3.0. **For the next
+  update:** once `10.5281/zenodo.24546172` resolves with `version: 2.3.0` and an `IsVersionOf` link to
+  the concept DOI, record it as this release's PID; the number and date stay as they are (*Correcting
+  the same release*).
+- **Version description.** The release body is GitHub's generated list of pull requests, sorted by the
+  maintainers under the headings "New Features", "Mission-specific enhancements", "Bug Fixes",
+  "Agentic AI support" and "QA/packaging updates". The value keeps the first three groups under their
+  own headings, each kept item word for word without its trailing `by @user in …/pull/N` credit
+  (rule 15). It drops "Add GOES X-ray annotations test", which the body lists twice; the whole "Agentic
+  AI support" group, whose one item adds contributor rules for coding agents (`RULES.md`); the whole
+  "QA/packaging updates" group of test, CI, pre-commit and build-tooling changes; and the "What's
+  Changed" heading, the "New Contributors" list and the "Full Changelog" link (rules 14 and 16). Three
+  kept items sit near rule 14's line and are kept on purpose. The leap-second item: the check it
+  removes would have made `time_ephemeris` raise an error from 2027-01-01
+  (`pyspedas/utilities/spice/time_ephemeris.py` at `v2.2.2`), a failure every caller would have hit.
+  The PSP logging item: it changes what the PSP load routines print and lets users silence it through
+  logging. The MTH5 item, kept although it ends "add CI and docs", because only whole items are
+  trimmed (rule 15). Layout only: the body's CRLF line endings become LF, and the two blank lines
+  before "### Bug Fixes" become one; no word is changed, the double space after "discontinued!"
+  included. The release name, "PySPEDAS v2.3.0", says nothing beyond the tag (rule 13).
+- **Previous values.** HSSI held 2.2.2 (dated 2026-10-21, Version PID
+  `https://doi.org/10.5281/zenodo.23543425`, with three items of that release's notes as its
+  description) until this update; 2.3.0 superseded it (rule 3), and rule 10 does not carry its
+  description onto the new release. Before that HSSI held 2.1.4 (dated 2026-08-06, Version PID
+  `https://doi.org/10.5281/zenodo.21812086`), superseded at the 2.2.2 update: its description was a
+  curator's summary rolling up the 2.1.3 and 2.1.4 notes, which rule 15 does not allow, and its date
+  was the release commit's day rather than that of the GitHub release, 2026-08-07, which rule 7 takes.
+  The releases between those two, 2.1.5 (GitHub release published 2026-09-10), 2.2.0 (2026-09-22) and
+  2.2.1 (2026-10-19), were each tagged on `master`'s lineage, released on GitHub and uploaded to PyPI.
 - **Stored form versus displayed form.** The value stored for the version number is the bare string
-  `2.2.2`. The read API renders it with the software name prefixed, as `PySPEDAS - 2.2.2`; that
+  `2.3.0`. The read API renders it with the software name prefixed, as `PySPEDAS - 2.3.0`; that
   prefix is a display transform and must never be written back into the version field.
 - **Known side effect of changing this field.** Replacing the version replaces the underlying version
   record rather than editing it, leaving the previous one unreferenced. This has been reviewed and
@@ -722,6 +787,7 @@ ten additions below each rest on repository evidence, and none of the five was r
 - goes
 - ground magnetometer
 - hapi
+- heliocloud
 - heliophysics
 - heliosphere
 - hso
@@ -775,8 +841,9 @@ ten additions below each rest on repository evidence, and none of the five was r
   that is a display transform. Comparisons against any other source must be done on the
   case-normalized string, or the same keyword will look like drift.
 - **`pyhc package`.** PySPEDAS is listed in the PyHC registry's `_data/projects_core.yml` (as
-  `pySPEDAS`), so it carries the catalogue's PyHC marker keyword, written exactly `pyhc package`
-  (Field 16 rule 15). HSSI already stored it; this record omitted it until the 2.2.2 release update.
+  `PySPEDAS`; the registry wrote `pySPEDAS` until 2026-11-04), so it carries the catalogue's PyHC
+  marker keyword, written exactly `pyhc package` (Field 16 rule 15). HSSI already stored it; this
+  record omitted it until the 2.2.2 release update.
 - **`swfo`.** Release 2.2.1 added a loader for NOAA's Space Weather Follow-On mission
   (`pyspedas.projects.swfo`, with `mag()`, `swips()` and `stis()`). No observatory row exists for
   SWFO (see Related Observatories), so neither Field 31 nor Field 32 can carry it, and without a
@@ -785,15 +852,27 @@ ten additions below each rest on repository evidence, and none of the five was r
   a variant of it, existed before this update (rule 12). The other three missions added in 2.2.0 and
   2.2.1 (Juno, Galileo and DMSP) are recorded in Related Observatories, so they are not repeated here
   (rule 6).
+- **`heliocloud`.** Release 2.3.0 made NASA HelioCloud's public S3 bucket a named data source for
+  THEMIS, MMS and ERG (`set_data_source('heliocloud')` in `projects/themis/config.py` and
+  `projects/mms/config.py`, `set_satellite_source('heliocloud')` in `projects/erg/config.py`, each
+  pointing at `s3://gov-nasa-hdrl-data1/spdf/cdaweb/data/<mission>/`), documented in
+  `docs/source/themis.rst`, `mms.rst` and `erg.rst`. HelioCloud is a service PySPEDAS is now a client
+  of, and its name is what a HelioCloud user would type (rule 10). Field 17 records this access only as
+  the generic `S3/Cloud-aware`, which names no service, so the keyword restates nothing (rule 6). No
+  keyword row for it, or for a variant of it, existed before this update, so it is minted lower-case
+  (rule 12); the existing `aws`, `s3`, `cloud` and `cloud computing` rows name generic technology
+  rather than this service and are not bound in its place (rule 8).
 - **Coverage.** Every keyword declared in `pyproject.toml` at 2.1.4 (50 terms) is present here after
   case normalization; the release added no new package keyword relative to the stored set.
-  `pyproject.toml`'s keywords and `CITATION.cff` are unchanged at `v2.2.2`, and the repository's
-  GitHub topics on 2026-10-29 (`heliophysics`, `python`, `science-research`, `space`,
-  `space-physics`) are all already present (`science-research` as `science research`). The
-  remainder are capability and data-service terms added when the record was enriched
-  (`cdaweb`, `coordinate transformations`, `hapi`, `heliosphere`, `IDL SPEDAS`, `particle moments`,
-  `pitch angle distributions`, `plasma`, `python`, `pytplot`, `science research`, `solar wind`,
-  `space`, `spectrograms`, `wavelet analysis`, `wave polarization`, `ground magnetometer`).
+  `pyproject.toml`'s keywords and `CITATION.cff` are unchanged at `v2.2.2` and again at `v2.3.0`, and
+  the repository's GitHub topics on 2026-10-29 and again on 2026-11-30 (`heliophysics`, `python`,
+  `science-research`, `space`, `space-physics`) are all already present (`science-research` as
+  `science research`). The remainder are capability and data-service terms added when the record
+  was enriched (`cdaweb`, `coordinate transformations`, `hapi`, `heliosphere`, `IDL SPEDAS`,
+  `particle moments`, `pitch angle distributions`, `plasma`, `python`, `pytplot`, `science research`,
+  `solar wind`, `space`, `spectrograms`, `wavelet analysis`, `wave polarization`,
+  `ground magnetometer`), apart from `pyhc package`, `swfo` and `heliocloud`, which have their own
+  notes above.
 - **Deliberately omitted.** Thirty terms in the `CITATION.cff` keyword list are absent from the set
   above. Eighteen name a mission or a data product: DSCOVR, EQUATOR-S, FAST, GEOTAIL, IMAGE,
   KOMPSAT, MICA, POLAR, PSP, SOLO, WIND, Akebono, BARREL, ELFIN, ICON and Kyoto Dst, together with
@@ -831,7 +910,10 @@ ten additions below each rest on repository evidence, and none of the five was r
   uses `viresclient` against `https://vires.services/ows`; `utilities/download.py` and
   `download_ftp.py` implement HTTP(S) and FTP retrieval; `utilities/download.py`'s `is_fsspec_uri`
   plus the `s3fs`/`aioboto3`/`fsspec` dependencies and the README "Cloud Repositories" section give
-  S3/cloud-aware access.
+  S3/cloud-aware access. From 2.3.0 the THEMIS, MMS and ERG modules can also be pointed at NASA
+  HelioCloud's public bucket as a named source (`set_data_source('heliocloud')` in
+  `projects/themis/config.py` and `projects/mms/config.py`, `set_satellite_source('heliocloud')` in
+  `projects/erg/config.py`, each reading `s3://gov-nasa-hdrl-data1/spdf/cdaweb/data/<mission>/`).
 - **How the servers divide between `Observatory/Mission-specific` and `Other`.** Each named server
   belongs to exactly one of the two values: a service is either run by the mission or observatory
   whose data it serves, or it is a general multi-mission archive. It is never counted as both.
@@ -839,23 +921,31 @@ ten additions below each rest on repository evidence, and none of the five was r
     `projects/<name>/load.py` routines target instead of a general archive: the MMS Science Data
     Center at LASP (`projects/mms/mms_load_data.py`, `mms_events.py`), the MAVEN SDC at LASP
     (`projects/maven/download_files_utilities.py`), the Berkeley SSL THEMIS server
-    (`projects/themis/config.py` sets `remote_data_dir` to `https://themis.ssl.berkeley.edu/data/themis/`,
-    and `projects/themis/ground/gmag.py` queries `themis.ssl.berkeley.edu/gmag/gmag_json.php` for the
-    ground magnetometer station list), the UCLA SECS server (`projects/secs/config.py`,
-    `http://vmo.igpp.ucla.edu/data1/SECS/`), the University of New Hampshire MICA server
+    (`projects/themis/config.py` makes `https://themis.ssl.berkeley.edu/data/themis/` the default
+    `remote_data_dir`; from 2.3.0 `projects/themis/ground/gmag.py` reads the ground magnetometer
+    station table, `thg/gmags_meta.csv`, beneath that root, where through 2.2.2 it queried
+    `themis.ssl.berkeley.edu/gmag/gmag_json.php`), from 2.3.0 UCLA's THEMIS mirror
+    (`https://themis-data.igpp.ucla.edu/`, chosen with `set_data_source('ucla')`), the UCLA SECS
+    server (`projects/secs/config.py`, `http://vmo.igpp.ucla.edu/data1/SECS/`), the University of New
+    Hampshire MICA server
     (`projects/mica/config.py`, `http://mirl.unh.edu/ULF/cdf/`), the ISEE/Nagoya ERG Science
     Center endpoint behind the ERG modules (`projects/erg/config.py`,
     `https://ergsc.isee.nagoya-u.ac.jp/data/ergsc/`), and ESA's Cluster Science Archive, from which
     `projects/cluster/load_csa.py` requests products at `https://csa.esac.esa.int/csa-sl-tap/data?`
     (an earlier revision of this list omitted it). Worth recording so it is not misread later:
-    `projects/themis/config.py` also carries a UCLA THEMIS mirror
-    (`https://themis-data.igpp.ucla.edu/`) and an SPDF path, but both are commented out — the active
-    THEMIS server is Berkeley's, and UCLA's role here is SECS, not THEMIS.
+    through 2.2.2 `projects/themis/config.py` carried the UCLA THEMIS mirror and an SPDF path only as
+    commented-out lines, so Berkeley's server was the only active THEMIS source and UCLA's role here
+    was SECS alone; 2.3.0 made both selectable, with Berkeley still the default.
   - `Other` — the general, multi-mission services with no row of their own: the SPDF file tree, used
     as the default or fallback archive by many project modules; NOAA's NCEI archive
     (`projects/goes/config.py`, `projects/poes/config.py`); and EarthScope's FDSN service
-    (`pyspedas/mth5/load_fdsn.py`, `client="EARTHSCOPE"`). The two archives serve the modules added
-    in 2.2.1 as well: at `v2.2.2` the DMSP module reads the SPDF tree
+    (`pyspedas/mth5/load_fdsn.py`, `client="EARTHSCOPE"`). From 2.3.0 the SPDF tree is also a
+    selectable source for THEMIS, MMS and ERG data (`set_data_source('spdf')`,
+    `set_satellite_source('spdf')`), and ERG satellite and attitude data can come from JAXA's
+    multi-mission DARTS archive (`set_satellite_source('jaxa')` selects it for satellite data and
+    `set_attitude_source('jaxa')` for attitude data, both reading
+    `https://data.darts.isas.jaxa.jp/pub/erg/`), which belongs here too. SPDF and NCEI serve the
+    modules added in 2.2.1 as well: at `v2.2.2` the DMSP module reads the SPDF tree
     (`projects/dmsp/config.py`, `https://spdf.gsfc.nasa.gov/pub/data/dmsp/`), and the SWFO module
     reads NOAA's archive (`projects/swfo/config.py`,
     `https://archive.data.noaa.gov/satellite-spaceweather/`), which `docs/source/swfo.rst` calls "the
@@ -915,12 +1005,16 @@ ten additions below each rest on repository evidence, and none of the five was r
   via `scipy.io.readsav`, plus Python pickle for PySPEDAS-written saves);
   `projects/mms/mms_login_lasp.py` reads IDL SPEDAS's `~/mms_auth_info.sav` credential cache, and
   2.1.4 added loading of `.sav` files carrying early-mission MMS fast-survey intervals;
-  `projects/akebono/load_csv_file.py` and the FEEPS sun-contamination sector masks
-  (`projects/mms/feeps_tools/sun/*.csv`) are CSV; the ELFIN EPD calibration tables
+  `projects/akebono/load_csv_file.py`, the FEEPS sun-contamination sector masks
+  (`projects/mms/feeps_tools/sun/*.csv`) and, from 2.3.0, the THEMIS ground magnetometer station
+  table (`thg/gmags_meta.csv`, read with `pandas.read_csv` in `projects/themis/ground/gmag.py`) are
+  CSV; the ELFIN EPD calibration tables
   (`el*_epde_cal_data.txt`), the Kyoto index pages and the MMS ancillary/attitude/ephemeris products
   under `projects/mms/mec_ascii/` are ASCII; JSON is parsed from service responses in
   `mms_load_data.py`, `mec_ascii/mms_get_state_data.py`, `mms_get_tetrahedron_qf.py`,
-  `projects/kompsat/esa_hapi_data.py` and `projects/themis/ground/gmag.py`; HDF5 arrives through the
+  `projects/kompsat/esa_hapi_data.py` and, from 2.3.0, `projects/mms/mms_remove_old_files.py` (through
+  2.2.2 also `projects/themis/ground/gmag.py`, whose station list 2.3.0 reads from the CSV table
+  instead); HDF5 arrives through the
   optional `mth5` extra, which builds and then reads an MTH5 `.h5` file in
   `pyspedas/mth5/load_fdsn.py`. `Other` covers the formats with no row of their own: MAVEN STS,
   MTH5's magnetotelluric HDF5 schema, PySPEDAS pickle saves, and the plain-text calibration and
@@ -940,7 +1034,10 @@ ten additions below each rest on repository evidence, and none of the five was r
   `docs/source/devguide.rst` ("only if it fits the runtime and reliability criteria") and the SWFO
   module's `README.md`, which says "CCOR FITS images are not handled by this in situ loader." The
   modules added from 2.1.5 to 2.2.2 bring no new format: DMSP reads CDF, SWFO reads gzip-compressed
-  netCDF, and the DAS2 utilities parse das2's ASCII responses (`ascii`).
+  netCDF, and the DAS2 utilities parse das2's ASCII responses (`ascii`). Nor do those added in 2.3.0:
+  the GOES-R level 1b loader reads netCDF (`projects/goes/goes_l1.py`, through `netCDF4.Dataset`), and
+  the MTH5 loader's electric-field data comes in the same MTH5 HDF5 container as its magnetic data
+  (`pyspedas/mth5/load_fdsn.py`).
 - **Considered and not selected.** `Zarr` — no Zarr use; the cloud support streams CDF and netCDF
   objects through `fsspec`/`s3fs` rather than a chunked array store. (The only textual matches for
   "zarr" anywhere in the source tree are the local variables `bzarr` and `bzarra` in
@@ -963,7 +1060,11 @@ ten additions below each rest on repository evidence, and none of the five was r
 - **Considered and not selected.** `HDF5` as an *output* — `pyspedas/mth5/load_fdsn.py` does cause an
   MTH5 `.h5` file to be created in the local data directory, but that file is produced by the `mth5`
   library as a download cache on the way to building tplot variables, not by a PySPEDAS "save my
-  data as HDF5" capability. It is recorded as an input format only.
+  data as HDF5" capability. It is recorded as an input format only. From 2.3.0
+  `load_fdsn(downloadonly=True)` returns that file's path instead of loading it, as PySPEDAS's other
+  loaders return the paths of the files they download; the file is still written by the `mth5`
+  library's FDSN client as a cache, not by a writer in this software, so the reasoning stands (rules 3
+  and 6).
 
 ### 20. Operating System (RECOMMENDED)
 - Linux
@@ -1006,6 +1107,10 @@ ten additions below each rest on repository evidence, and none of the five was r
   BARREL fast, medium and slow X-ray spectra (`fspc.py`, `mspc.py`, `sspc.py`) from
   bremsstrahlung produced by precipitating electrons; and `projects/polar/pixie.py` loads the Polar
   X-ray imager.
+- **Further evidence for `Solar Flares`, from 2.3.0.** `goes.add_goes_xray_annotations`
+  (`projects/goes/add_goes_xray_annotations.py`) draws the NOAA flare-class scale on a 1–8 Å X-ray
+  flux panel: lines at 1e-8 to 1e-3 W/m² and the labels A, B, C, M and X, so a user reads a flare's
+  class straight off a GOES XRS plot.
 - **Considered and not selected.** `Solar Corona` and `Coronal Heating` — PySPEDAS has no coronal
   imaging or coronal-analysis capability (see the Corona discussion under Related Region). This
   vocabulary is closed and rejects unknown values, so phenomena that PySPEDAS supports but that have
@@ -1018,12 +1123,13 @@ ten additions below each rest on repository evidence, and none of the five was r
 
 ### 23. Development Status (RECOMMENDED)
 - **Status:** Active
-- Source: the repostatus.org "Active" badge in `README.md`, still present at `master` head
-  `5a1086ad` (rule 3); `pyproject.toml` classifier `Development Status :: 5 - Production/Stable`;
-  Zenodo's `code:developmentStatus` of "active" on the 2.2.2 deposit; the PyHC core registry rates
-  community, documentation, testing, software maturity, Python 3 support and license all "Good".
-  Dated anchors: the last commit on `master` is `5a1086ad` of 2026-10-29 (00:37 UTC), the latest
-  release is 2.2.2 of 2026-10-21, and the repository is not archived.
+- Source: the repostatus.org "Active" badge in `README.md`, still present at `v2.3.0`, which was
+  `master` head on 2026-11-30 (rule 3); `pyproject.toml` classifier `Development Status :: 5 -
+  Production/Stable`; Zenodo's `code:developmentStatus` of "active" on the 2.2.2 deposit, the latest
+  one published; the PyHC core registry rates community, documentation, testing, software maturity,
+  Python 3 support and license all "Good". Dated anchors on 2026-11-30: the last commit on `master`
+  is `c5e0d1fa` of 2026-11-26 (02:46 UTC), the latest release is 2.3.0 of 2026-11-26, and the
+  repository is not archived.
 
 ### 24. Documentation (RECOMMENDED)
 - **URL:** https://pyspedas.readthedocs.io
@@ -1101,7 +1207,7 @@ and not listed; none of them is a value.
   the 2.2.2 DOI.
 
 **Literature search of 2026-10-29, all years.** No earlier search was recorded for this field, so
-this one covers every year; a later update needs to search only from this date.
+this one covers every year; the search of 2026-11-30, recorded after it, continues from its date.
 
 - **The project's own files.** At `v2.2.2` the top-level `README.md` and `docs/source/` give no
   reference list or citation guidance for the package as a whole, and `CITATION.cff` has no
@@ -1164,6 +1270,33 @@ this one covers every year; a later update needs to search only from this date.
     SPDF data in general, PySPEDAS's among them, rather than PySPEDAS. Nor does rule 3's second
     sentence admit it: SPDF is a data service PySPEDAS reads (Field 17), not a platform it serves.
 
+**Literature search of 2026-11-30, from 2026-10-29.** A later update needs to search only from
+2026-11-30. Nothing was added.
+
+- **The project's own files.** The changes from `v2.2.2` to `v2.3.0` add no reference list, citation
+  request or reference block naming a publication. A word-anchored search of the lines they add for
+  "doi", "et al", "journal", "cite" and "reference" finds only the release's own version DOI,
+  documentation cross-references, and the SEED manual, which `pyspedas/mth5/fdsn_data_model.md` names
+  as the reference for FDSN channel codes: a file-format reference, which rule 4 does not count.
+- **The developers' own deposits.** Zenodo, searched by creator for James (Jim) Lewis, Eric Grimes,
+  Nick Hatzigeorgiu, Vassilis Angelopoulos and Alexander Drozdov and by the free text "pyspedas" and
+  "spedas" (controls: a nonsense token returned 0, "sunpy" 82), holds no new publication about
+  PySPEDAS. Two new records were weighed. `10.5281/zenodo.23780856`, created 2026-11-03, is a second
+  deposit, with the same title and creators, of the Grimes and Harris (2023) presentation weighed
+  above, and is not added for the same reason. `10.5281/zenodo.23771193`, "DASH 2023 Videos of
+  presentations" (2026-10-29), collects the recorded talks of that meeting, PySPEDAS's among them; a
+  talk with no document of its own is not eligible (rule 1).
+- **Papers that use PySPEDAS (rule 5): none added.** ADS returned 15 records entered from 2026-10-29
+  to 2026-11-30 with "pyspedas" in the full text, 6 of them crediting it in their acknowledgements
+  (controls: a nonsense token returned 0, "spacepy" 4). As above, a list of users tells a searcher
+  nothing, whoever wrote the paper. That includes Badman et al. (2026), "Direct Measurement of Polar
+  Coronal Hole-like Solar Wind in Its Acceleration Phase" (`10.3847/2041-8213/aeb371`), whose first
+  author carries the ORCID of Field 6's Samuel T. Badman: it uses PySPEDAS but is not about it.
+  DataCite records no `IsCitedBy` relation on the concept DOI or the 2.2.2 DOI.
+- **Weigel et al. (2026) is now published.** The preprint weighed above appeared in *Journal of
+  Geophysical Research: Space Physics* as `10.1029/2026JA035196`; the published version is not added,
+  for the same reason (rule 6).
+
 ### 28. Related Datasets (OPTIONAL)
 Not found. PySPEDAS retrieves a very large number of heliophysics datasets at run time, but it
 neither bundles any dataset nor names specific dataset DOIs as citations. The DOI records carry no
@@ -1175,19 +1308,28 @@ which is the field designed for that relationship.
   `pyspedas/hapi_tools/hapi.py` wraps
 - https://github.com/spedas/bleeding_edge — IDL SPEDAS, the parent project PySPEDAS is a Python
   reimplementation of
-- https://doi.org/10.5281/zenodo.14919975 — the DOI for that same IDL SPEDAS software (DataCite
-  resolves it as "SPEDAS (Space Physics Environment Data Analysis System)", version 6.1, IDL,
-  by Angelopoulos, Lewis, McTiernan, Grimes, Russell, Drozdov, Cruce, Hatzigeorgiu, Wu, Larson,
-  McFadden and Flores). It reached this record through the `IsSupplementedBy` relation on the
-  PySPEDAS DOI. Recording both this DOI and the `bleeding_edge` repository URL means IDL SPEDAS is
-  represented twice, once in each of the two forms the field accepts; that is worth knowing before
-  anyone treats one of them as an unexplained extra entry.
 - https://github.com/spedas/pyspedas_examples — the companion example and notebook repository, linked
   from `README.md`
 - https://github.com/spedas/mms-examples — MMS-specific example notebooks, linked from `README.md`
 - https://github.com/spedas/themis-examples — THEMIS-specific example notebooks, linked from
   `README.md`
 
+- **IDL SPEDAS is listed once, as its GitHub repository; two other forms were passed over.** HSSI
+  stored IDL SPEDAS twice until this update: as the `bleeding_edge` URL above and as its concept DOI,
+  https://doi.org/10.5281/zenodo.14919975 (DataCite resolves it as "SPEDAS (Space Physics Environment
+  Data Analysis System)", version 6.1, IDL, by Angelopoulos, Lewis, McTiernan, Grimes, Russell,
+  Drozdov, Cruce, Hatzigeorgiu, Wu, Larson, McFadden and Flores), which reached this record through
+  the `IsSupplementedBy` relation on the PySPEDAS DOI. The DOI entry was dropped: rule 13 replaces a
+  DOI to software that has a public repository with a repository URL, and this one was already
+  listed. The repository form is the one kept because the site shows each related item's raw URL as
+  its link text, which a reader can recognise where a DOI is opaque; if HSSI ever renders resolved
+  titles for related items, the DOI becomes the better form, and the choice can be reversed. The
+  other form passed over is `https://spedas.org/downloads`, the Code Repository stored by
+  IDL SPEDAS's own HSSI entry, "SPEDAS (Space Physics Environment Data Analysis System)", which rule 11
+  would copy here byte for byte. Keeping `bleeding_edge` instead is the catalogue maintainer's
+  deliberate exception to rule 11, decided on 2026-11-30, and the same decision left Field 30's IDL
+  SPEDAS entry on `bleeding_edge`. A later refresh should neither switch this entry to
+  `https://spedas.org/downloads` nor restore the DOI.
 - **What was deliberately trimmed and why.** `cdflib`, `geopack` and SpacePy were removed from this
   field when it was last curated, on the grounds that they are routine dependencies rather than
   software that distinguishes PySPEDAS. That decision stands.
@@ -1196,7 +1338,9 @@ which is the field designed for that relationship.
   field focused on the parent project, the companion example repositories and the one data-access
   client whose capability PySPEDAS advertises as a headline feature with its own module and
   documentation page (`pyspedas/hapi_tools/`, `docs/source/hapi.rst`). A future curator who wants
-  symmetry here has the facts; the asymmetry is intentional, not an oversight.
+  symmetry here has the facts; the asymmetry is intentional, not an oversight. 2.3.0 extended
+  `pyspedas/mth5/` (electric-field data, partial runs, a download-only mode) without changing what it
+  uses `mth5` for, so the decision stands.
 - **Excluded on principle.** NumPy, SciPy, pandas, matplotlib, requests and the rest of the generic
   scientific-Python stack are not related software: their presence says nothing about PySPEDAS that
   is not equally true of most of the ecosystem.
@@ -1444,7 +1588,9 @@ not relevance judgements — the software genuinely processes this data.
   kind: the mission appears in the vocabulary only as observatory rows, one of which is already
   recorded in Field 32. The mission-level association therefore stands in for the instrument-level
   one, and a future agent
-  should re-check the vocabulary rather than assume this gap is permanent.
+  should re-check the vocabulary rather than assume this gap is permanent. Re-checked on 2026-11-30:
+  a sweep of all four columns for "ERG", "Arase", "MEP-e" and "XEP" still finds no instrument row,
+  only the ARASE observatory row (the same sweep finds eight rows for "DSCOVR").
 - **MMS MEC.** `cotrans/mms_qcotrans.py` and `mms_cotrans_qtransformer.py` rotate vectors using the
   MEC quaternions `mms{probe}_mec_quat_eci_to_{coord}`, `mms_cotrans_lmn.py` builds the
   boundary-normal frame from `mms{probe}_mec_r_gsm`, and `mec_ascii/` parses the MMS ancillary
@@ -1561,6 +1707,17 @@ reasoning so a later refresh does not re-propose them without new evidence.
   `https://spase-metadata.org/SMWG/Instrument/DMSP_5D-3/`, so this is a boundary exclusion, not a
   resolution failure. SWFO has no instrument row at all. Juno, Galileo and DMSP are recorded at
   mission level in Field 32; SWFO's absence from that vocabulary is documented there.
+- **GOES-16 to GOES-19 level 1b instruments, and the X-ray flare-class annotation (added in 2.3.0).**
+  `projects/goes/goes_l1.py` loads the L1b MAG, EXIS XRS and EUVS, and SEISS MPS-HI and SGPS files
+  for probes 16–19. Beyond reading, it binds each variable to the right one of the file's several
+  clocks, following the IDL loader's explicit mapping (`_TIME_MAP`), and splits per-telescope and
+  per-sensor arrays into separate variables: loading, not processing of the measurement. `projects/goes/add_goes_xray_annotations.py` draws the NOAA flare-class
+  thresholds on an X-ray flux panel; it decorates a plot and neither converts nor corrects the data.
+  Both fall outside the boundary, like the GOES level 2 loaders before them. Of these instruments,
+  rows exist only for the GOES 16 and GOES 17 magnetometers (`https://spase-metadata.org/SMWG/Instrument/GOES/16/MAG` and
+  `.../GOES/17/MAG`, both named `Triaxial Fluxgate Magnetometer`): a sweep of all four columns for
+  "EXIS", "SEISS", "MPS-HI" and "SGPS" finds no row, and "XRS" finds instrument rows only for GOES 5
+  and GOES 13–15. GOES stays recorded at mission level in Field 32.
 
 **Identifier form.** All 65 identifiers above are `https://spase-metadata.org/` identifiers of
 instrument type, each in the bare registered form. That is a property of the rows
@@ -1778,13 +1935,20 @@ recorded here; the reasoning is kept so the same candidates are not re-proposed.
   `identifier`, `definition`) for the whole words "SWFO", "SOLAR-1", "SWiPS", "STIS" and "CCOR" and
   the phrase "Space Weather Follow" found nothing, while the same search found eight rows for
   "DSCOVR" and none for a nonsense token. The mission is carried instead by the keyword `swfo`
-  (Field 16). A later update should look for a SWFO row.
+  (Field 16). The same search on 2026-11-30 found the same: nothing for SWFO, eight rows for
+  "DSCOVR", none for a nonsense token. A later update should look for a SWFO row again.
 - **Ground magnetometer partner networks reached through the THEMIS archive** —
-  `projects/themis/ground/gmag.py` ships convenience station lists grouped by network (THEMIS GBO,
+  `projects/themis/ground/gmag.py` provides convenience station lists grouped by network (THEMIS GBO,
   TGO, DTU, University of Alaska, MACCS, USGS, Athabasca, THEMIS EPO, Falcon, McMAC, NRCan, STEP,
-  FMI, AARI, CARISMA, and the USGS/EarthScope variometer sites), but every one of them is fetched
-  from the THEMIS ground-based observatory tree (`thg/l2/...`) on the THEMIS data server. The
-  THEMIS association already recorded covers that. The site lists name more than 200 station codes in total, so
+  FMI, AARI, CARISMA, and the USGS/EarthScope variometer sites). Through 2.2.2 the loader's default
+  station set and its `group` option came from per-network lists hard-coded in `gmag()`, while its
+  station-listing and lookup helpers (`gmag_list`, `gmag_groups`, `get_group` and the Greenland and
+  variometer checks) read the `gmag_json.php` service on the Berkeley THEMIS server. From 2.3.0 both
+  come at run time from the `thg/gmags_meta.csv` table under the selected THEMIS data root,
+  Berkeley's by default (`get_gmag_stations_from_group`, `get_gmag_groups`). Every network's data is
+  fetched from the THEMIS ground-based observatory tree (`thg/...`) under that same root. The THEMIS
+  association already recorded covers that. The site lists name more than 200 station codes in
+  total, so
   expanding to station level would swamp the record, and one of the candidate network rows cannot be resolved anyway: CARISMA has two
   distinct SMWG rows with the same name, `SMWG/Observatory/Ground/CARISMA` and
   `SMWG/Observatory/CARISMA`, with nothing to choose between them.
@@ -1827,7 +1991,8 @@ recorded here; the reasoning is kept so the same candidates are not re-proposed.
 ### 33. Logo (OPTIONAL)
 Not found. The repository contains no logo image: the images in `docs/source/_static/` are example plots and
 IDE screenshots, `docs/source/conf.py` sets neither `html_logo` nor a favicon, and there is no
-project image at the repository root. The PyHC core registry entry for pySPEDAS has no `logo` field,
+project image at the repository root. The PyHC core registry entry for PySPEDAS has no `logo` field,
 even though the registry schema supports one and other core entries populate it. The wider SPEDAS project maintains a site at
 `https://spedas.org/wiki/`, but no stable, publicly-addressable logo image URL was found there.
-Re-checked at the pinned revision; nothing has been added.
+Re-checked at `v2.3.0`: the only image that release adds is `docs/source/_static/mth5_8p_cas04.png`,
+an MTH5 example plot; `docs/source/conf.py` still sets no logo, and the registry entry still has none.
