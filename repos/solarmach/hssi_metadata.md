@@ -4,7 +4,7 @@
 **Repository:** https://github.com/jgieseler/solarmach
 **Source Revision:** dbafa3b06e021c651df7ed41dc31649b441c8909
 **Extraction Date:** 2026-07-28
-**Validation Date:** 2026-10-29
+**Validation Date:** 2026-12-01
 **Validation Status:** PASS
 ---
 
@@ -124,60 +124,84 @@ attributes to him, and an affiliation is never dropped in favour of a newer one.
 - **Source:** Preserved from the existing HSSI record and confirmed by the concept and version DOI metadata.
 
 ### 12. Version (RECOMMENDED)
-- **Version Number:** v0.5.7
-- **Version Date:** 2026-10-27
-- **Version Description:** Handle MissingCredentials exception in get_sw_speed function
-- **Version PID:** https://doi.org/10.5281/zenodo.23696250
+- **Version Number:** v0.6.0
+- **Version Date:** 2026-11-30
+- **Version Description:** two Markdown list items, stored one per line:
+  ```
+  * Fix erroneous `cos(lat)` term in Parker spiral / backmapping calculation
+  * Add support for MSL (Mars Science Laboratory)
+  ```
+- **Version PID:** https://doi.org/10.5281/zenodo.24690673
 
-**Why v0.5.7** (Field 12 rule 3; read at `cd4d8366d78b0029a1ad6f18f2efdc69f45a52ec`, the head of the default
-branch `main` and the commit the `v0.5.7` tag names). The annotated tags `v0.5.4` (`7a0d824`), `v0.5.5`
-(`28d4d82`), `v0.5.6` (`cc70959`) and `v0.5.7` (`cd4d836`) lie on `main`'s own lineage:
-`git merge-base --is-ancestor <tag> cd4d836` holds for each. Each has a GitHub release, named with the
-bare number, that is neither a draft nor a pre-release, and PyPI's JSON API lists a `py3-none-any` wheel
-and an sdist for each, none yanked, with `info.version` `0.5.7`. No later tag, release or upload existed
-on 2026-10-29. The version is dynamic (`pyproject.toml` declares `dynamic = ["version"]` and
-`[tool.setuptools_scm]`), so the tag sets it; at `v0.5.7` the fallback string in `solarmach/version.py`
-and `CITATION.cff` both read `0.5.7`. At `v0.5.5` both still read `0.5.4`, because no commit in
-`v0.5.4..v0.5.5` updates them; the tag, its GitHub release and its PyPI upload make 0.5.5 a release all
-the same, and 0.5.6 followed it the same day. The number is written with a `v`, as the tags write it and
+**Why v0.6.0** (Field 12 rule 3; read at `860f9c4c28481fe9308d92df7e56e0155b4af01d`, the head of the default
+branch `main` and the commit the annotated tag `v0.6.0` names). The tag lies on `main`'s own lineage after
+`v0.5.7` (`git merge-base --is-ancestor v0.5.7 v0.6.0` holds), and `main` has no commit after it. Its GitHub
+release, named with the bare number "0.6.0", is neither a draft nor a pre-release and carried the Latest
+label on 2026-12-01; PyPI's JSON API lists a `py3-none-any` wheel and an sdist for 0.6.0, neither yanked,
+with `info.version` `0.6.0`. No later tag, release or upload existed on 2026-12-01. Of the other branches,
+`dev`, `update-_isstreamlit` and `pytest_update` hold no commit missing from `main`, and
+`parker_spiral_wrt_phi` (2025) and `elite_map` (2024) each hold one experimental commit; none carries a
+tag or release. The version is dynamic (`pyproject.toml` declares `dynamic = ["version"]` and
+`[tool.setuptools_scm]`), so the tag sets it; at `v0.6.0` the fallback string in `solarmach/version.py`
+and `CITATION.cff` `version` both read `0.6.0`. The number is written with a `v`, as the tags write it and
 as the superseded value was stored; the GitHub release names and PyPI write it bare.
 
-**Version Date** (rule 7). The GitHub release `v0.5.7` was published 2026-10-27T16:08:45Z; the tagged
-commit is dated 2026-10-27T17:58:28+02:00 (15:58:28Z), PyPI's wheel was uploaded 2026-10-27T16:07:46Z,
-and the Zenodo deposit's publication date, DataCite's `Issued` date and `CITATION.cff` `date-released`
-are all 2026-10-27.
+**Version Date** (rule 7). The GitHub release `v0.6.0` was published 2026-11-30T16:40:27Z; the tagged
+commit is dated 2026-11-30T18:30:38+02:00 (16:30:38Z) and the tag 16:32:29Z, PyPI's wheel was uploaded
+2026-11-30T16:35:39Z, and the Zenodo deposit's publication date, DataCite's `Issued` date and
+`CITATION.cff` `date-released` are all 2026-11-30.
 
 **Version Description** (rules 13–15). The release name is the bare number, so the text comes from the
-release body, a list generated from `.github/release.yml` whose only item, under the "Bugfixes" heading,
-is "Handle MissingCredentials exception in get_sw_speed function by @jgieseler in
-https://github.com/jgieseler/solarmach/pull/113". The generator's comment line, the headings, the
-item's trailing contributor-and-pull-request credit and the body's "Full Changelog" compare link are
-dropped; the item's
-own words are kept verbatim. The change it describes (`b1895b3`, pull request #113) adds Speasy's
-`MissingCredentials` to the exceptions `get_sw_speed` catches (`solarmach/__init__.py:141,232`), so a
-solar-wind query that AMDA refuses for missing credentials falls back to `default_vsw` instead of
-raising. The project keeps no CHANGELOG file; `pyproject.toml` names its GitHub releases page as the
-changelog (`pyproject.toml:68`).
+release body, a list generated from `.github/release.yml` with two items: under "Bugfixes 🛠", "Fix
+erroneous `cos(lat)` term in Parker spiral / backmapping calculation by @jgieseler in
+https://github.com/jgieseler/solarmach/pull/115", and under "New Features 🎉", "Add support for MSL (Mars
+Science Laboratory) by @jgieseler in https://github.com/jgieseler/solarmach/pull/114". Both are what a
+user cares about (rule 14): the first changes the footpoints and spirals the package computes, the second
+adds a spacecraft. The headings, each item's trailing contributor-and-pull-request credit and the body's
+"Full Changelog" compare link are dropped; each item's own words are kept verbatim, as list items, because
+the site renders the description as Markdown and two bare lines would run together into one.
 
-**Version PID** (rule 17). `10.5281/zenodo.23696250` is v0.5.7's GitHub-integration deposit: its Zenodo
-`metadata.version` and DataCite `version` are `v0.5.7`, it carries
-`IsSupplementTo https://github.com/jgieseler/solarmach/tree/v0.5.7` and
+The bugfix item also carries, below its first line, an account the maintainer wrote: the corrected
+field-line equation, φ(r) = φ₀ + ω(ϑ)/v_sw · (R − r), in TeX; an "Implications" list (the old code
+underestimated the backmapping angle by a factor cos ϑ, placing the magnetic footpoint too close to the
+observer's longitude, which is equivalent to a solar-wind speed inflated by 1/cos ϑ, and wound Parker
+spirals too loosely at high latitudes); a "Severity" table of footpoint errors for R = 1 AU and
+v_sw = 400 km/s (about 0.5° for Earth, L1 and STEREO below 7° latitude, 2.8° and 5.5° for Solar Orbiter at
+17° and 24°, and 41° for Ulysses at 70°); and thanks to Silvia Dalla and Naomi Anne Mccormick for
+reporting the error. That account is not recorded here. Rule 15 keeps or drops whole items and does not
+address blocks nested inside one item, and HSSI renders release notes through django-markdownify with no
+Markdown extensions and bleach's default tag list: the TeX would show as raw source, the table as one run
+of pipe characters, and the item's headings and paragraph breaks would be stripped into a single block.
+The item's own first line states the fix in the maintainer's words; the release page keeps the full
+account.
+
+The fix (`a116ff2`, pull request #115) drops the `cos(lat)` factor from `backmapping_angle`
+(`solarmach/__init__.py:356` at `860f9c4`), whose docstring now says that Eq. (1) of the Field 14 paper
+contains the erroneous term (`solarmach/__init__.py:325-327`); the backmapping, the Parker spirals of the
+2D, PFSS and 3D plots and the footpoint columns of the coordinate table all go through that function. MSL
+support (`a568d8d`, pull request #114) is a new `body_dict` entry with JPL Horizons ID −76
+(`solarmach/__init__.py:62`). The project keeps no CHANGELOG file; `pyproject.toml` names its GitHub
+releases page as the changelog (`pyproject.toml:68`).
+
+**Version PID** (rule 17). `10.5281/zenodo.24690673` is v0.6.0's GitHub-integration deposit: its Zenodo
+`metadata.version` and DataCite `version` are `v0.6.0`, it carries
+`IsSupplementTo https://github.com/jgieseler/solarmach/tree/v0.6.0` and
 `IsVersionOf 10.5281/zenodo.7016783`, the concept's `HasVersion` list includes it, and the DOI resolves.
-`CITATION.cff` at `cd4d836` still writes `doi: 10.5281/zenodo.16882017`, the v0.5.1 deposit, so the
+`CITATION.cff` at `860f9c4` still writes `doi: 10.5281/zenodo.16882017`, the v0.5.1 deposit, so the
 file's DOI is not used here.
 
-**Releases between the superseded value and this one**, each superseded by v0.5.7 and not recorded:
-0.5.4 (PyPI upload 2026-08-17, GitHub release published 2026-08-18, deposit 10.5281/zenodo.21989960),
-and 0.5.5 and 0.5.6 (both 2026-10-12, deposits 10.5281/zenodo.23316451 and 10.5281/zenodo.23316716).
-
-**Superseded values.** HSSI held v0.5.3 (release date 2026-03-27, Version PID
+**Superseded values.** HSSI held v0.5.7 (release date 2026-10-27, description "Handle MissingCredentials
+exception in get_sw_speed function", Version PID https://doi.org/10.5281/zenodo.23696250) until the
+v0.6.0 release update; that description is v0.5.7's own release item and nothing of it carries onto
+v0.6.0 (rule 10). Before that HSSI held v0.5.3 (release date 2026-03-27, Version PID
 https://doi.org/10.5281/zenodo.19257728) until the v0.5.7 release update, and v0.5.0 before an earlier
-refresh replaced it; the view API renders a version as `solarmach - <number>`, and that prefix is a
-display transform, not part of the stored number. The v0.5.3 description, "Fixes GONG-map path
-selection in PFSS analysis, PFSS plotting and reference-coordinate edge cases, and PFSS table value
-typing; adds SOLAR-1 to the supported-spacecraft list; and refactors the GitHub Actions setup.", was a
-summary composed from that release's items rather than the items themselves, which rule 15 does not
-allow; nothing of it carries onto v0.5.7 (rule 10).
+refresh replaced it; the releases 0.5.4 (2026-08-17/18), 0.5.5 and 0.5.6 (both 2026-10-12) fell between
+v0.5.3 and v0.5.7 and were never recorded. The view API renders a version as `solarmach - <number>`, and
+that prefix is a display transform, not part of the stored number. The v0.5.3 description, "Fixes
+GONG-map path selection in PFSS analysis, PFSS plotting and reference-coordinate edge cases, and PFSS
+table value typing; adds SOLAR-1 to the supported-spacecraft list; and refactors the GitHub Actions
+setup.", was a summary composed from that release's items rather than the items themselves, which rule 15
+does not allow.
 
 ### 13. Programming Language (RECOMMENDED)
 - **Values:**
@@ -279,7 +303,7 @@ while `streamlit` matches in `solarmach/`), the web application being the compan
 
 ### 23. Development Status (RECOMMENDED)
 - **Development Status:** Active
-- **Source:** Field 23 rule 3: the README's repostatus.org badge declares Active (`README.rst:17-19` at `cd4d8366d78b0029a1ad6f18f2efdc69f45a52ec`: `https://www.repostatus.org/badges/latest/active.svg`, alt text "Project Status: Active – The project has reached a stable, usable state and is being actively developed."). Dated anchors: the last commit on `main` is `cd4d836` (2026-10-27T15:58:28Z), and the latest release is v0.5.7 (2026-10-27). The repository was not archived on 2026-10-29 (GitHub API).
+- **Source:** Field 23 rule 3: the README's repostatus.org badge declares Active (`README.rst:17-19` at `860f9c4c28481fe9308d92df7e56e0155b4af01d`: `https://www.repostatus.org/badges/latest/active.svg`, alt text "Project Status: Active – The project has reached a stable, usable state and is being actively developed."). Dated anchors: the last commit on `main` is `860f9c4` (2026-11-30T16:30:38Z), and the latest release is v0.6.0 (2026-11-30). The repository was not archived on 2026-12-01: its GitHub page carried no archive notice.
 
 ### 24. Documentation (RECOMMENDED)
 - **Documentation:** https://solarmach.readthedocs.io
@@ -322,39 +346,47 @@ application's v0.1.7 deposit (10.5281/zenodo.10069803). The paper's combined use
 Solar-MACH plots of the spacecraft constellation. Read in the arXiv v1 PDF; DataCite types the DOI a
 preprint, and it resolves to the arXiv abstract page. It is not the Field 14 paper (rule 2). A later
 update should check whether the journal has published it, and record the journal version's DOI if it
-has.
+has. On 2026-12-01 it had not: arXiv still served v1 with no journal reference, and title searches at
+ADS, Crossref and DataCite found only the preprint.
 
 **https://doi.org/10.1051/0004-6361/201731047** — Poljančić Beljan, I., Jurdana-Šepić, R., Brajša, R.,
 Sudar, D., et al. (2017). *Solar differential rotation in the period 1964–2016 determined by the
 Kanzelhöhe data set*. Astronomy & Astrophysics, 606, A72.
 *Evidence (rule 4, the code's own reference block):* the public `solar_diff_rot` function is documented
 as "Based on rLSQ method of Beljan et al. (2017), doi: 10.1051/0004-6361/201731047"
-(`solarmach/__init__.py:381` at `cd4d8366d78b0029a1ad6f18f2efdc69f45a52ec`) and returns the rate
-14.50 − 2.87 sin²(latitude) degrees per day, in degrees per second (`solarmach/__init__.py:397`);
+(`solarmach/__init__.py:302` at `860f9c4c28481fe9308d92df7e56e0155b4af01d`) and returns the rate
+14.50 − 2.87 sin²(latitude) degrees per day, in degrees per second (`solarmach/__init__.py:318`);
 `backmapping_angle` takes the solar rotation rate of its Parker-spiral backmapping from it
-(`solarmach/__init__.py:453`). The code's "Beljan et al." is the paper's first author, Poljančić Beljan.
+(`solarmach/__init__.py:353`). The v0.6.0 correction to `backmapping_angle` removed only a `cos(lat)`
+factor (Field 12); the latitude-dependent rotation rate from this paper still drives the backmapping.
+The code's "Beljan et al." is the paper's first author, Poljančić Beljan.
 Title, authors and venue from Crossref; the DOI resolves.
 
 **https://doi.org/10.1051/0004-6361:20054262** — Thompson, W. T. (2006). *Coordinate systems for solar
 image data*. Astronomy & Astrophysics, 449, 791–803.
 *Evidence (rule 4, the code's own reference block):* `spheric2cartesian` converts Stonyhurst
 heliographic coordinates to HEEQ "following Eq. (2) of Thompson (2006)", with the DOI beside it
-(`solarmach/pfss_utilities.py:504-509`). `SolarMACH.plot_3d` and `SolarMACH.plot_pfss_3d` place the
-Parker spirals, the Sun–spacecraft lines and the other geometric elements of their 3D figures with it
-(`solarmach/__init__.py:2524-2724` and `solarmach/__init__.py:2076-2355`); the PFSS field lines are
-drawn from their own coordinates. Title and venue from Crossref; the DOI resolves.
+(`solarmach/pfss_utilities.py:504-509` at `860f9c4`; the file is unchanged since v0.5.7).
+`SolarMACH.plot_3d` and `SolarMACH.plot_pfss_3d` place the Parker spirals, the Sun–spacecraft lines and
+the other geometric elements of their 3D figures with it (`solarmach/__init__.py:2413-2613` and
+`solarmach/__init__.py:1976-2249`); the PFSS field lines are drawn from their own coordinates. Title
+and venue from Crossref; the DOI resolves.
 
-HSSI's Related Publications were empty until this update. An earlier revision of this file recorded
-"Not found", on the ground that the repository prioritizes the Field 14 paper, and recorded no
+HSSI's Related Publications were empty until the v0.5.7 release update. An earlier revision of this
+file recorded "Not found", on the ground that the repository prioritizes the Field 14 paper, and recorded no
 literature search and nothing about the code's two references; the preprint did not exist at the
 2026-07-28 extraction (arXiv v1 is dated 25 August 2026).
 
-**No further rule 4 references.** Besides the two above and the Field 14 paper, which the code cites for
-Eq. (1) of its backmapping (`solarmach/__init__.py:402,427`; rule 2), the pinned tree cites no
-publication: `CITATION.cff` has no `references`, the README's and docs' citation sections ask only for
-the Field 14 paper, the example notebook's PFSS link is an NSO data page
+**No further rule 4 references.** Besides the two above and the Field 14 paper, which the code cites as
+the basis of its backmapping angle, Eq. (1) (`solarmach/__init__.py:325` at `860f9c4`; rule 2), the
+pinned tree cites no publication: `CITATION.cff` has no `references`, the README's and docs' citation
+sections ask only for the Field 14 paper, the example notebook's PFSS link is an NSO data page
 (`https://nso.edu/data/nisp-data/pfss/`), and no PFSS or Parker-spiral method paper is named in the
-code, docs, README or notebook.
+code, docs, README or notebook. Since v0.6.0 the `backmapping_angle` docstring adds that the paper's
+Eq. (1) contains an erroneous `cos(lat)` term, which the code no longer applies
+(`solarmach/__init__.py:327`). On 2026-12-01 Crossref recorded no correction or erratum to the paper (no
+`updated-by` relation on its record, and no record updating its DOI), so there is no correction notice
+to weigh, and the paper remains the project's preferred citation (Field 14).
 
 **Rule 3's platform clause is read as admitting one publication**, the reading applied to the HAPI
 client's record, so the developers' other publications about the tool platform are not added: listing
@@ -425,8 +457,16 @@ ground:
   energetic particles from Sun to spacecraft": a study of the 10 March 2024 eruption made with the SOLER
   tools, whose authors include solarmach authors; it uses the software and is not about it or about the
   platform.
+- Lang, J. T., Strauss, R. D., Gieseler, J., Jensen, S., Mitchell, J. G., Vainio, R., and Dresing, N.
+  (2026), arXiv:2610.41749, "Inferring dominant acceleration mechanisms using the longitudinal spread of
+  solar particle intensities: 28 May 2021 event": a study of one event whose authors include three
+  solarmach authors and whose full text names Solar-MACH; it uses the software and is not about it or
+  about the platform.
 - Software deposits (rule 1): the solarmach and Solar-MACH Zenodo records, the SERPENTINE notebook
-  deposits, SOLER SEP Tools (10.5281/zenodo.15827561) and the ASCL record `2022ascl.soft10015G`.
+  deposits, SEPpy, SOLER SEP Tools (10.5281/zenodo.15827561) and the ASCL record `2022ascl.soft10015G`.
+- Datasets (rule 1): the SIXS-P energetic-electron dataset for BepiColombo's first three Mercury flybys
+  (10.5281/zenodo.24200446, 2026), whose creators include Vainio, Gieseler and Palmroos; it is not about
+  this software.
 - The Field 14 paper under its preprint identifier, arXiv:2210.00819 (rule 2).
 
 **Third-party uses are not added** (rule 5, widely used). On 2026-10-29 ADS listed more than a hundred
@@ -435,8 +475,20 @@ solarmach, about fifty of them from 2025; the package is widely used in solar-en
 studies, typically for the spacecraft-constellation and magnetic-connection figures it draws. A list of
 those users would keep growing and tell a searcher nothing, so the citing and full-text pools were
 weighed on that ground rather than listed. Over the records ADS entered from 2026-07-28 to 2026-10-29,
-`ack:"Solar-MACH"` and `ack:"solarmach"` matched no record, while `ack:"sunpy"` returned hits. DataCite
-records no `IsCitedBy` relation on the concept DOI.
+`ack:"Solar-MACH"` and `ack:"solarmach"` matched no record, while `ack:"sunpy"` returned hits. The
+records ADS entered from 2026-10-28 to 2026-12-01 add further uses of the same kind, none of them about the software or its
+platform: Sánchez-Cano et al. (2026), Space Weather (10.1029/2026SW005237), a type III radio-burst
+catalogue from Mars Express MARSIS; Zhang et al. (2026), ApJ 1012, 76 (10.3847/1538-4357/aeb939), an MHD
+reconstruction of the background solar wind; Samara et al. (2026), ApJ 1011, 147
+(10.3847/1538-4357/ae9838), on Solar Orbiter far-side magnetograms in solar-wind predictions; Jarry et al.
+(2026), arXiv:2611.02962, a relativistic-proton event study; and Liu et al. (2026), arXiv:2611.19628,
+which cites the Field 14 paper. Again `ack:"Solar-MACH"` and `ack:"solarmach"` matched no record while
+`ack:"sunpy"` returned 14. Semantic Scholar's citation list for the Field 14 paper adds one more of the
+same kind, which ADS had not yet indexed on 2026-12-01 (a `doi:` query returned nothing): Sahani, P. S.,
+Andretta, V., Russano, G., et al. (2026), "A Study on the Geoeffective Event of 11 April 2022", Space
+Weather (10.1029/2026SW005250, published 2026-11-01), an event study that cites the Field 14 paper.
+Semantic Scholar gives no citation intent or context for it, and it is not about the software or its
+platform. DataCite records no `IsCitedBy` relation on the concept DOI.
 
 **Search record** (2026-10-29, all years):
 - ADS: title and abstract searches for "Solar-MACH", "solarmach" and "Solar MAgnetic Connection Haus";
@@ -462,7 +514,32 @@ records no `IsCitedBy` relation on the concept DOI.
   search on the Field 14 paper's title found that paper, as a control.
 - The pinned tree, for rule 4 references (above).
 
-The next update should search from 2026-10-29.
+**Search record** (2026-12-01, records entered, created or registered from 2026-10-28):
+- ADS: `title:`, `abs:`, `full:` and `ack:` searches for "Solar-MACH" and, separately, "solarmach";
+  `citations(doi:"10.3389/fspas.2022.1058810")`; and an `author:` search for the six solarmach authors,
+  whose other results are software deposits, meeting abstracts on other subjects (among them the EGU
+  2026 SOLER abstract already weighed above) and papers unrelated to the software. Controls:
+  `ack:"sunpy"` returned 14 records, `full:"sunpy"` 42, and a nonsense token 0. The preprint's title and
+  arXiv identifier found only the arXiv record.
+- Semantic Scholar: the citations of the Field 14 paper,
+  `https://api.semanticscholar.org/graph/v1/paper/DOI:10.3389/fspas.2022.1058810/citations?fields=title,publicationDate,year,externalIds,authors,intents,contexts&limit=1000`,
+  which returned all 101; the control is the paper record's own `citationCount` of 101 (CorpusId
+  252683811, arXiv 2210.00819). Four citing papers are dated 2026-10-01 or later: Sánchez-Cano et al.,
+  Samara et al., Zhang et al. and Sahani et al. (all above). The only citation context among them is
+  Samara et al.'s figure credit, "see Solar Mach (J. Gieseler et al. 2023), for more details", and none
+  is given for Sahani et al.
+- Zenodo: deposits created since 2026-10-28 whose creators carry the six authors' ORCIDs, which are the
+  solarmach v0.6.0 and SEPpy v0.6.0 software deposits and the SIXS-P dataset above. Controls: Gieseler's
+  ORCID returned 60 deposits over all years, and a nonsense ORCID 0.
+- DataCite: exact-title searches for "Solar-MACH" (none) and "solarmach" (only the v0.6.0 deposit), with a
+  nonsense title returning 0; the concept DOI still carries no `IsCitedBy` relation.
+- Crossref: the Field 14 paper's record and an `updates` filter on its DOI (no correction), and a
+  bibliographic search for the preprint's title (no journal version), with the Field 14 paper's own title
+  as the control.
+- arXiv: the export API's record for arXiv:2608.24458 (v1, no journal reference).
+- The pinned tree at `860f9c4`, for rule 4 references (above).
+
+The next update should search from 2026-12-01.
 
 ### 28. Related Datasets (OPTIONAL)
 - **Value:** Not found
@@ -505,6 +582,7 @@ The next update should search from 2026-10-29.
   - **Instrument Identifier:** https://spase-metadata.org/SMWG/Instrument/SDO/HMI
 - **Source:** Exact mission/instrument paths in `get_sw_speed` select ACE/SWEPAM, SOHO/CELIAS Proton Monitor, PSP/SWEAP-SPC, Solar Orbiter/SWA-PAS, STEREO-A and STEREO-B/PLASTIC, and Wind/SWE. The `get_pfss_hmimap` implementation directly supports SDO/HMI magnetograms. Duplicate CNES/SMWG representations were normalized to the preferred non-`.html` SMWG rows except where the exact AMDA inventory path selects the CNES Solar Orbiter/PAS row.
 - **Note:** No GONG station-level instrument is emitted. The generic `attrs.Instrument("GONG")` query provides no evidence selecting any station among the six station-specific SPASE rows; the uniquely resolved Global Oscillation Network Group observatory remains recorded in Field 32.
+- **Note:** The `Mars Science Laboratory, MSL, Positions` row (`https://spase-metadata.org/SMWG/Instrument/MarsScienceLaboratory/Ephemeris`), a SPASE ephemeris virtual instrument, is not recorded. solarmach takes MSL's position from JPL Horizons through its `body_dict` ID −76 (`solarmach/__init__.py:62,464` at `860f9c4c28481fe9308d92df7e56e0155b4af01d`), not from that data product, which is the footing on which no ephemeris row is recorded for any other `body_dict` spacecraft; the MSL observatory is recorded in Field 32.
 
 ### 32. Related Observatories (OPTIONAL)
 - **Observatory Name:** Advanced Composition Explorer
@@ -525,6 +603,8 @@ The next update should search from 2026-10-29.
   - **Observatory Identifier:** https://spase-metadata.org/SMWG/Observatory/MAVEN
 - **Observatory Name:** Mercury Surface, Space Environment, Geochemistry and Ranging
   - **Observatory Identifier:** https://spase-metadata.org/SMWG/Observatory/MESSENGER
+- **Observatory Name:** Mars Science Laboratory
+  - **Observatory Identifier:** https://spase-metadata.org/SMWG/Observatory/MarsScienceLaboratory
 - **Observatory Name:** Parker Solar Probe
   - **Observatory Identifier:** https://spase-metadata.org/SMWG/Observatory/ParkerSolarProbe
 - **Observatory Name:** 1972-012A
@@ -554,7 +634,8 @@ The next update should search from 2026-10-29.
 - **Observatory Name:** Solar Dynamics Observatory
   - **Observatory Identifier:** https://spase-metadata.org/SMWG/Observatory/SDO
 - **Source:** The repository's concrete `body_dict` supported-spacecraft list, mission-specific solar-wind dataset paths, GONG map retrieval, and HMI helper. The matched controlled-list row names are copied verbatim. SMWG rows are preferred over duplicate provider-specific representations except where an evidenced resource has only a CNES row or the exact AMDA `SolarOrbiter.SWAPAS` path selects the CNES Solar Orbiter row. Both BepiColombo and its explicitly aliased MPO spacecraft are included because the repository evidence names both.
-- **Note:** Europa Clipper, Psyche, and SOLAR-1/SWFO-L1 are explicitly supported by the source but have no defensible observatory row in the live SPASE-backed vocabulary; they are omitted rather than emitted as identifierless names. Planets and Lagrange points are also omitted because they are bodies/locations rather than observatories.
+- **Mars Science Laboratory:** v0.6.0 added MSL to `body_dict` (`solarmach/__init__.py:62` at `860f9c4c28481fe9308d92df7e56e0155b4af01d`, aliases `MSL` and `Mars Science Laboratory`, JPL Horizons ID −76, pull request #114), and its release lists "Add support for MSL (Mars Science Laboratory)" as a new feature; the package places it in its configuration plots and backmaps it from Horizons positions as it does every other `body_dict` spacecraft. A sweep of the live vocabulary on 2026-12-01 for `MSL`, `Mars Science Laboratory`, `MarsScienceLaboratory` and `Curiosity` over `name`, `abbreviation`, `identifier` and `definition` found exactly one observatory row, `SMWG/Observatory/MarsScienceLaboratory`, whose `name` is `Mars Science Laboratory` and whose definition describes the Curiosity rover, with no CNES twin (Field 31 rule 17); `MAVEN` matched its known rows as the positive control and a nonsense token matched none. The other `MSL` hits are ground facilities and their instruments whose definitions give altitudes in metres above mean sea level.
+- **Note:** Europa Clipper, Psyche, and SOLAR-1/SWFO-L1 are explicitly supported by the source but have no defensible observatory row in the live SPASE-backed vocabulary; they are omitted rather than emitted as identifierless names. A re-sweep on 2026-12-01 for `Europa Clipper`, `EuropaClipper`, `Clipper`, `Psyche`, `SWFO`, `SOLAR-1` and `Space Weather Follow` still found no observatory row. Planets and Lagrange points are also omitted because they are bodies/locations rather than observatories.
 
 ### 33. Logo (OPTIONAL)
 - **Logo:** Not found
