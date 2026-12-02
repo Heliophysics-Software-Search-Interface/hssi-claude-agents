@@ -44,8 +44,8 @@ and verification dates; put lasting rationale in the relevant rule or worked exa
 **Deciding versus asking.** Decide and document autonomously whenever the field file covers the case.
 Ask the user only (a) for a shape listed in that file's *Ask the user only when* section, or (b) when the
 case is genuinely not covered by the written rules and is therefore ambiguous. "I am not confident" is
-not (b); "no rule addresses this" is. Report every (b) question as a rubric gap so the field file can
-be completed. Batch the questions you do have into one exchange.
+not (b); "no rule addresses this" is. Report every (b) question as a rubric gap in your report, not in the
+dossier, so the field file can be completed. Batch the questions you do have into one exchange.
 
 ## The governing test
 
