@@ -441,11 +441,6 @@ PyPI" (a generated locator plus release title, rule 1).
     analysis operations including interpolation, resampling, power spectra calculation…"), which was
     not written by the project.
   - The 1.x line's README and docs introduction, whose Bokeh HTML and Qt claims do not hold for 2.2.79.
-- **Rubric gap.** fields/08 keeps a stored description (rule 6) and allows only the project's own
-  sentences in a new one (rule 7, "extending the quotation is allowed, composing is not"). It has no rule
-  for adding the record's identity (which release line) or a successor notice when the project's own
-  text states neither. Paragraph 3's sentences and paragraph 4's framing and date sentences are composed
-  for that reason, and the move itself is quoted from the successor project's README.
 
 ### 9. Concise Description (OPTIONAL)
 Based on IDL tplot, plots and manipulates time series data
@@ -499,8 +494,7 @@ distribution channels, never the publisher (rule 6).
 - **Version Description:** Not found
 - **Version PID:** Not found
 
-**The release line recorded is `pytplot-mpl-temp`, the newest one** (the user's decision; see the
-rubric gap below).
+**The release line recorded is `pytplot-mpl-temp`, the newest one** (the user's decision).
 - **Number.** 2.2.79 is the newest upload of `pytplot-mpl-temp` (wheel and sdist, neither yanked nor a
   pre-release), built from the Source Revision (scope note). The line runs from 2.0.0 (2022-01-26)
   through 2.2.79 in 145 releases (PyPI's list for the distribution also holds a yanked `0.0.0`, uploaded
@@ -522,12 +516,6 @@ and PID https://doi.org/10.5281/zenodo.5510606. It is the newest release of the 
 default branch, its README (`pip install pytplot`), the Read the Docs "latest" build, the Zenodo concept
 and the PyHC registry present, and `master` has 47 unreleased commits after its tag. It was not chosen
 because the entry records the newest release line, which is `pytplot-mpl-temp`.
-
-**Rubric gap.** Rule 3 counts "a PyPI upload of the project's package … built from any branch", and the
-preamble says a PyPI upload of "the project's own package" needs no lineage check. No written rule
-decides whether a second distribution name, built from a non-default branch and imported under the same
-package name, is "the project's own package"; the "One entry, two packages" clause addresses separately
-packaged components with independent version histories, which this is not.
 
 ### 13. Programming Language (RECOMMENDED)
 - Python 3.x
@@ -706,11 +694,6 @@ Moved
   commit 2023-04-18. The repository is not archived and carries no repostatus badge.
 - The trove classifier "Development Status :: 5 - Production/Stable" corroborates only that a stable
   release exists. The earlier (2025) extraction's `Active` is superseded.
-- **Rubric gaps.**
-  - Rule 6 and its trap measure "the default branch" and do not say what to measure when the recorded
-    release line lives on a non-default branch.
-  - Rule 1 does not say whether a successor's README, written by the same maintainers, counts as the
-    pointer coming "from the project".
 
 ### 24. Documentation (RECOMMENDED)
 https://pytplot.readthedocs.io/en/matplotlib-backend/
@@ -729,10 +712,6 @@ directly with no redirect.
 - **Caveat.** The `matplotlib-backend` version's newest successful build is of `f8f7299` (2025-06-13);
   Read the Docs builds of later commits, including `2cd7b27`, failed, so the pages lag 2.2.79 by about
   six weeks. The branch README itself links no documentation.
-- **Rubric gap.** Rule 6 prefers a site's default version (`/en/latest/`, `/en/stable/`) over other
-  versions, and rule 3 requires the page to document this package. Neither says which applies when the
-  default version documents a different release line from the one the entry records and a per-branch
-  version documents the recorded one. Rule 3 decided it here.
 
 ### 25. Funder (OPTIONAL)
 Not found
