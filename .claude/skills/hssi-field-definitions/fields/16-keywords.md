@@ -132,9 +132,12 @@ binds (stop at the first that fires). Rules 13–14 cover incumbents and emptine
 
 12. **Mint only a genuinely new domain term, lower-case.** A new row is minted only for a domain term
     absent from the vocabulary that a searcher would type to find this software (rule 10), written
-    lower-case, one keyword per entry. Minting is normal for this open vocabulary and is not a reason to
-    drop a qualifying term; report each mint in the diff. Fires on: a term included under rule 5, 9 or 10
-    with no correctly spelled live row in any case, separator or plural variant.
+    lower-case, one keyword per entry. A rule-10 term is minted only for something the software is
+    substantially for, at a level other entries could share, never for the capability of a few routines in a
+    larger package: minting per feature, release after release, grows the shared vocabulary until it is too
+    large to use. Record such a term as considered and not added; report each mint in the diff. Fires on:
+    a term included under rule 5, 9 or 10 with no correctly spelled live row in any case, separator or
+    plural variant.
 
 13. **Incumbents.** Give every stored keyword its own verdict on a refresh: remove it only under rules 2–5
     (scope tag, failed domain test, unsupported, misspelled), or when its only support was a capability the

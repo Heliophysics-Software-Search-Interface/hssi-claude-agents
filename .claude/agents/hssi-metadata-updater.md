@@ -276,6 +276,7 @@ Flag any removals with a warning. Present CONFLICT items for user decision. Each
 
 **Bring the canonical dossier forward first.** In every mode except `apply` (which reconciles the file it was given), if the software has a canonical dossier (`repos/<repo>/hssi_metadata.md`) whose header records a Source Revision and `PASS`, and, once every decision is settled, the final values or their evidence differ from it, update it before building the plan:
 - Rewrite each such field's section in place: the new value, its evidence (naming beside it the revision you read it at) and its rationale, as settled fact. Keep its rejected alternatives, negative research and conditions for a later check — marking any these changes settled — and record the value it supersedes and why.
+- A recheck that finds nothing new changes only the date of the section's latest check; never append a dated "rechecked, unchanged" sentence or a search's control counts.
 - State HSSI's prior value perfectively ("HSSI held v8.0.0 until this update"), never in the present tense. Never write an open choice, a diff label or run mechanics.
 - Correct any sentence elsewhere, header scope notes included, that states a value or fact these changes superseded. Otherwise leave the other sections and the header's Source Revision as they are: their evidence was read at that revision.
 - Set `Validation Date` and `Validation Status` to `Pending`, and return the dossier for a focused Validator recheck.
