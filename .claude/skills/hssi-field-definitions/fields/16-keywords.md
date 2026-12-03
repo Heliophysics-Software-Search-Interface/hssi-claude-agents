@@ -70,7 +70,7 @@ misspelling makes the software findable only by someone who repeats the typo.
 Apply per candidate term, top to bottom. Rules 1–10 decide whether a term belongs — stop at the first
 of them that fires, except that a **project-declared** term is tested under rule 9 before rules 6–7,
 which apply only to terms the extractor proposes. Every term that belongs then passes through rules 11–12, which decide the row it
-binds (stop at the first that fires). Rules 13–14 cover incumbents and emptiness. Rule 15 then always runs on the finished set.
+binds, or under rule 12 that a rule-10 term is not added (stop at the first that fires). Rules 13–14 cover incumbents and emptiness. Rule 15 then always runs on the finished set.
 
 1. **One keyword per entry.** Split comma- or semicolon-delimited strings into separate terms before
    applying anything else. Fires on: a candidate containing a list.
