@@ -70,7 +70,7 @@ misspelling makes the software findable only by someone who repeats the typo.
 Apply per candidate term, top to bottom. Rules 1–10 decide whether a term belongs — stop at the first
 of them that fires, except that a **project-declared** term is tested under rule 9 before rules 6–7,
 which apply only to terms the extractor proposes. Every term that belongs then passes through rules 11–12, which decide the row it
-binds (stop at the first that fires). Rules 13–14 cover incumbents and emptiness. Rule 15 then always runs on the finished set.
+binds, or under rule 12 that a rule-10 term is not added (stop at the first that fires). Rules 13–14 cover incumbents and emptiness. Rule 15 then always runs on the finished set.
 
 1. **One keyword per entry.** Split comma- or semicolon-delimited strings into separate terms before
    applying anything else. Fires on: a candidate containing a list.
@@ -132,9 +132,14 @@ binds (stop at the first that fires). Rules 13–14 cover incumbents and emptine
 
 12. **Mint only a genuinely new domain term, lower-case.** A new row is minted only for a domain term
     absent from the vocabulary that a searcher would type to find this software (rule 10), written
-    lower-case, one keyword per entry. Minting is normal for this open vocabulary and is not a reason to
-    drop a qualifying term; report each mint in the diff. Fires on: a term included under rule 5, 9 or 10
-    with no correctly spelled live row in any case, separator or plural variant.
+    lower-case, one keyword per entry. Before minting a rule-10 term, weigh what it adds for a searcher
+    against the cost of a bigger shared vocabulary, which minting per feature, release after release, would
+    balloon until it is hard to use. A term for something the software is substantially for, at a level
+    other entries could share, is more likely to earn a row; one for the capability of a few routines in a
+    larger package, less so. Record a term you decide not to mint as considered and not added, with the
+    reason; report each mint in the diff. Fires on:
+    a term included under rule 5, 9 or 10 with no correctly spelled live row in any case, separator or
+    plural variant.
 
 13. **Incumbents.** Give every stored keyword its own verdict on a refresh: remove it only under rules 2–5
     (scope tag, failed domain test, unsupported, misspelled), or when its only support was a capability the
