@@ -134,9 +134,10 @@ binds, or under rule 12 that a rule-10 term is not added (stop at the first that
     absent from the vocabulary that a searcher would type to find this software (rule 10), written
     lower-case, one keyword per entry. Before minting a rule-10 term, weigh what it adds for a searcher
     against the cost of a bigger shared vocabulary, which minting per feature, release after release, would
-    balloon until it is hard to use. How much of the software the term describes, and whether other entries
-    could share it, bear on that. Record a term you decide not to mint as considered and not added, with
-    the reason; report each mint in the diff. Fires on:
+    balloon until it is hard to use. A term for something the software is substantially for, at a level
+    other entries could share, is more likely to earn a row; one for the capability of a few routines in a
+    larger package, less so. Record a term you decide not to mint as considered and not added, with the
+    reason; report each mint in the diff. Fires on:
     a term included under rule 5, 9 or 10 with no correctly spelled live row in any case, separator or
     plural variant.
 
