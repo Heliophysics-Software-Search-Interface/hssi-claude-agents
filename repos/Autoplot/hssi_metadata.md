@@ -4,7 +4,7 @@
 **Repository:** https://github.com/autoplot/autoplot
 **Source Revision:** f792e887adb886bb002326adc30b22c4e37b9ffc (2026-07-23, Jeremy Faden, "release notes")
 **Extraction Date:** 2026-07-30
-**Validation Date:** 2026-11-13
+**Validation Date:** 2026-12-10
 **Validation Status:** PASS
 
 This file was seeded from the existing HSSI record, then enriched and corrected from the pinned
@@ -21,13 +21,15 @@ lists) were supplementary sources only.
 
 **Release builds bundle das2java's main branch, not the gitlink.** The `das2java` gitlink has stayed
 at `c87f2744f783e378679e13fa04562ad5227b1300` (2025-06-12), and is still there at the default
-branch's head `ffadec23c7c1e2d1e88c233996c16246356d4c0a` (2026-11-13), while the published releases
+branch's head `aed02daf55bff2d2fb40c7447d609b2904cef905` (2026-12-10), while the published releases
 carry far newer das2java code: the v2026a_8 jar contains `org.das2.qds.buffer.CcsdsReader`, which
 das2java added in September 2026. Evidence for what a release can do is therefore read in das2java
 at the last commit before that release was built, not at the gitlink. For v2026a_8 that is das2java
 `256ede719f03309bab6c19763db2595c595a5bd6` (2026-09-25), paired with Autoplot `acdaee73a`; for
 v2026a_9 it is das2java `580c7d2c2c6e9190e3157ba34cafbd4f3e3c40a4` (2026-11-11), paired with
-Autoplot `6455ad60e` (see Field 12). Sections that cite those revisions were read there.
+Autoplot `6455ad60e`; for v2026a_10 it is das2java `7c4565500ae5acf172bc8542a59ffb031c91ee06`
+(2026-12-03), paired with Autoplot `2d9259ddc` (see Field 12). Sections that cite those revisions
+were read there.
 
 All controlled-vocabulary values below were checked against the HSSI vocabulary available during
 validation.
@@ -99,7 +101,7 @@ child is accompanied by its parent.
 - **: Data Reduction** — `das2java:Ops.decimate`, `reducex`-family (`reduceMean/reduceMax/reduceMin/reduceMedian/reduceSum`, `reduceBins`), `binData`, `histogram`, `histogram2d`, `autoHistogram`, `das2java:org.das2.qds.util.BinAverage`; filter editors `das2java:ReducexFilterEditorPanel`, `BinAverage2dFilterEditorPanel`, `HistogramFilterEditorPanel`, `Histogram2dFilterEditorPanel`; render-time reduction to one bin per pixel column, with the v2026a_6 release note "Keep track of data reduction and render error bars to show extent of the data in each pixel column."; largest-triangle-three-buckets downsampling (`das2java:org.das2.qds.util.LttbDownsampler`, with `LttbFilterEditorPanel`), read at das2java `580c7d2c2`.
 - **: File Format Conversion** — the QDataSet model decouples readers from writers, so any readable dataset can be re-emitted in another format. Registered `DataSourceFormat` writers (`META-INF/org.autoplot.datasource.DataSourceFormat.extensions`): ASCII tables, CSV, CDF, HDF5/netCDF4, IDLSave, MATLAB `.mat`, Excel `.xls`, WAV, das2 stream `.d2s`, QStream `.qds`, HTML tables, raw binary, PNG/JPG/GIF, HAPI. Driven by `ExportDataPanel`/`ExportDataFormatPanel` in the GUI, `AutoplotDataServer` from the command line, and `AutoplotServlet`'s `DataServlet` ("Data Servlet sends data for URI in requested form", `web.xml`).
 - **: Image Processing** — `ImageDataSource/src/org/autoplot/imagedatasource/ImageDataSource.java` reads PNG/JPG/GIF into rank-2/rank-3 datasets and applies a `ConvolveOp` with an explicit blur `Kernel` (line 236) and `AffineTransform` rotation (lines 193–195), and extracts EXIF and GPS metadata (`ExifSubIFDDirectory`, `GpsDirectory`); `org/autoplot/pngwalk` supplies `ScalePerspectiveImageOp`, `ImageResize`, `RichPngUtil`, and `ClickDigitizer` (digitizing values off rendered images); `das2java:org.imgscalr.Scalr` in dasCoreUtil.
-- **: Processing** — the chained filter/operations pipeline: `das2java:org.das2.qds.OperationsProcessor` plus ~40 filter editors in `das2java:org.das2.qds.filters` (detrend, butterworth, median, normalize, cleanData, expandToFillGaps, dbAboveBackgroundDim1, contour, rebundle, applyIndex, exponent, pow, add/divide/multiply, get/putProperty, setUnits, setDepend0Cadence/setDepend1Cadence/setDepend0Units), surfaced in the GUI through `Autoplot/src/org/autoplot/OperationsPanel.java` and appendable directly to a URI.
+- **: Processing** — the chained filter/operations pipeline: `das2java:org.das2.qds.OperationsProcessor` plus ~40 filter editors in `das2java:org.das2.qds.filters` (detrend, butterworth, median, normalize, cleanData, expandToFillGaps, dbAboveBackgroundDim1, contour, rebundle, applyIndex, exponent, pow, add/divide/multiply, get/putProperty, setUnits, setDepend0Cadence/setDepend1Cadence/setDepend0Units), surfaced in the GUI through `Autoplot/src/org/autoplot/OperationsPanel.java` and appendable directly to a URI. `das2java:Ops.convol`, shipped in v2026a_10 and read at das2java `7c4565500`, convolves a rank-1 or rank-2 dataset with a kernel in IDL `CONVOL`'s orientation, excluding invalid samples and offering truncate, zero, wrap, repeat and mirror edge modes.
 - **: Spectrogram** *(computation)* — `das2java:Ops.fft`, `ifft`, `fftPower`, `fftPowerMultiThread`, `fftPowerSpectrum`, `fftPowerSpectralDensity`, `fftLinearSpectrum`, `fftLinearSpectralDensity`, `fftFilter`, `fftWindow`, `hanning`, `windowFunction`, `hilbert`, `hilbertSciPy`, `chirp`, plus `das2java:org.das2.qds.math.fft`; filter editors `das2java:FftPowerFilterEditorPanel`, `FftOutputsFilterEditorPanel`, `HanningFilterEditorPanel`; CDAWeb virtual variables `fftPower512`, `fftPower1024`, `fftpowerdelta512/1024/2048`; regression tests `VATesting/src/org/autoplot/test/Test_050_FftFilter.java`, `Test_054_FftFilter.java`, `Test_051_HanningFilter.java`. `das2java:Ops.totalSpectralPower`, added in the v2026a_9 release ("New totalSpectralPower function added, showing total power in waveform components.") and read at das2java `580c7d2c2`, computes the power spectrum of each component of a three-component vector with `fftPower` and sums them, `Ptotal(f) = Px(f) + Py(f) + Pz(f)`.
 - **: Time Series Analysis** — the `TimeSeriesBrowse` capability (`DataSource/src/org/autoplot/datasource/capability/`) re-reads data as the time axis is panned or zoomed, which is the application's defining interaction; `das2java:Ops.detrend`, `detrend1`, `butterworth`, `medianFilter`, `smooth`, `smooth1`, `smooth2d`, `smoothFit`, `timeShift`, `sortInTime`, `synchronize`, `synchronizeNN`, `ensureMonotonic`, `identifyContinuousBlocks`, `expandToFillGaps`, `timegen`; `org/autoplot/aggregator` builds a single continuous time series from a directory of per-day files.
 - **: Packet Decommutation** — added with the v2026a_8 release, read at Autoplot `acdaee73a` and das2java `256ede719` (see Field 12). `das2java:org.das2.qds.buffer.CcsdsReader` ("Utility class for reading CCSDS telemetry streams") walks a CCSDS space-packet stream header by header, decoding each packet's APID, sequence count and data length and handing each packet to the handler registered for its APID. `BinaryDataSource/src/org/autoplot/binarydatasource/BinaryDataSource.java` (lines 182–210) exposes it as the `ccsds=<packetId>` URI parameter, in decimal or `0x` hex, extracting one packet type from the stream and failing with "No ccsds records with packetId=… found" when none match; its new `mask=` and `bitField=` parameters (lines 353–363) AND out individual bit fields of the decoded words and shift them right. `BinaryDataSourceFactory.java` completes `ccsds=` with the APIDs actually present in the file. The release page lists the feature as "Experimental ccsds switch to the BinaryDataSource, to parse simple ccsds files." and "BinaryDataSource can have hex values for offsets, like 0x1A, and new mask and bitField controls extract individual bits." The release's `autoplot.jar` carries the `ccsds=`, `mask=` and `bitField=` parameters in its `BinaryDataSource` classes. "Experimental" does not change the classification: the switch ships in the released application and is offered to users. It is generic CCSDS support for any packet stream, not part of a mission's ground system, so `Mission-related: Packet Decommutation` does not apply (rule 8). The v2026a_9 release adds the `ccsdsOffsetCorrection=` parameter (Autoplot `8eb726c99`, read at `6455ad60e`; completion text "CCSDS correction to incorrect packet lengths found in file"), so streams whose packets record wrong lengths can still be parsed.
@@ -108,7 +110,7 @@ child is accompanied by its parent.
 - **: 2D Graphics** — `das2java:` dasCore renderers `SpectrogramRenderer`, `RGBImageRenderer`, `ContoursRenderer`, `ColorSeriesRenderer`, `PolarPlotRenderer`, `PitchAngleDistributionRenderer`, `PolyMeshRenderer`, `BoundsRenderer`, `HugeScatterRenderer`, with `das2java:DasColorBar`; `RenderType` enum values `spectrogram`, `nnSpectrogram`, `image`, `contour`, `colorScatter`, `polar`, `vectorPlot`, `bounds`, `hugeScatter`, `pitchAngleDistribution`, `stackedHistogram`, and matching style panels in `Autoplot/src/org/autoplot/renderer/`.
 - **: 2D Slices** — `das2java:VerticalSliceSelectionRenderer` and `HorizontalSliceSelectionRenderer` draw the selected slice on the plot while `das2java:VerticalSlicerMouseModule`/`HorizontalSlicerMouseModule` open the resulting 1-D cut in its own plot; `das2java:CollapseSpectrogramRenderer` displays a collapsed dimension alongside the spectrogram.
 - **: Line Plots** — `das2java:SeriesRenderer`, `PlotSymbolRenderer`, `CurveRenderer`, `DigitalRenderer`, `StackedHistogramRenderer`, `ErrorBarType`, `PsymConnector`; `RenderType` values `series`, `scatter`, `stairSteps`, `fillToZero`, `digital`, `eventsBar`; `SeriesStylePanel`, `DigitalStylePanel`, `EventsStylePanel`.
-- **: Movies** — `Autoplot/src/org/autoplot/pngwalk/PngWalkTool.java` exposes a "Write to Animated GIF..." menu item and `writeAnimatedGif()`/`writeToAnimatedGifImmediately()` with per-frame delays, delegating to `external/AnimatedGifDemo.saveAnimate`, and also emits an `ffmpeg -i ...` command for video encoding; the pngwalk coverflow (`CoversWalkView`), grid, row, and timeline views animate long image sequences.
+- **: Movies** — `Autoplot/src/org/autoplot/pngwalk/PngWalkTool.java` exposes a "Write to Animated GIF..." menu item and `writeAnimatedGif()`/`writeToAnimatedGifImmediately()` with per-frame delays, delegating to `external/AnimatedGifDemo.saveAnimate`. Since the v2026a_10 release (read at `2d9259ddc`) a "Write to MP4..." item writes the animated GIF and converts it to an MP4 video through `PngWalkVideoExporter.convertGifToMp4`, which runs an installed `ffmpeg`; `isFFmpegAvailable` checks for it and `showInstallDialog` explains how to install it when it is missing (release note: "Export from PNG Walk Tool to MP4 video, provided ffmpeg software is available."). Before that release the tool only printed an `ffmpeg -i ...` command for the user to run, as it still does after writing an animated GIF. The pngwalk coverflow (`CoversWalkView`), grid, row, and timeline views animate long image sequences.
 - **: Orbit Plots** — `RenderType.orbitPlot` with `Autoplot/src/org/autoplot/renderer/OrbitStylePanel.java`; `DataSourcePack/src/org/autoplot/orbit/OrbitDataSourceFactory` registers the `orbit` extension for orbit/ephemeris tables; `Autoplot/src/org/autoplot/tca/` (`DataSourceTcaSource`, `UriTcaSource`, `demoTca.jy`) annotates the time axis with ephemeris parameters; `das2java:ColumnColumnConnector`.
 - **: Spectrogram** *(display)* — `das2java:SpectrogramRenderer`, `SpectrogramStylePanel` (Autoplot), `das2java:StackedHistogramRenderer`/`StackedHistogramStylePanel` (Autoplot), `das2java:CollapseSpectrogramRenderer`, `das2java:DasZAxisPlot`, `das2java:DasColorBar`; `RenderType` values `spectrogram`, `nnSpectrogram`, `stackedHistogram`.
 - **: Web-Based** — `AutoplotServlet` is a deployable J2EE web application whose `web.xml` states "Provides server-side graphics and other facilities." It ships JSP pages (`index.jsp`, `simple.jsp`, `script.jsp`, `dataServer.jsp`, `CdawebVapServlet.jsp`, `URI_Templates.jsp`), HTML forms with URI completions (`completions.html`, backed by `CompletionsServlet`), a JavaScript thin client for interactive crosshair readout and time-axis zoom over server-rendered plots (`AutoplotServlet/web/thin/crosshair/`, `AutoplotServlet/web/thin/zoom/`, `util.js`, `sprintf.js`, `TimeUtil.js`, `TimeRangeParser.js`), and `ScriptGUIServlet`, which emits a complete interactive HTML form (`<form action='ScriptGUIServlet'>` with checkboxes, text inputs, and `<datalist>` examples) that runs Autoplot scripts and returns generated graphics to the browser. `AutoplotServer` is documented as "Server for producing images from Autoplot URIs". `PngWalkTool`'s `HtmlOutputOptions` and `makeTutorialHtml.jy` emit browsable HTML image galleries.
@@ -217,7 +219,7 @@ affiliation.
 ### 7. Software Name (MANDATORY)
 Autoplot
 
-*Source: existing HSSI record, unchanged. Confirmed by `README.md` ("# Introduction to Autoplot"), `aboutAutoplot.html`, the release page title "Autoplot Application (v2026a_9)", and the repository name.*
+*Source: existing HSSI record, unchanged. Confirmed by `README.md` ("# Introduction to Autoplot"), `aboutAutoplot.html`, the release page title "Autoplot Application (v2026a_10)", and the repository name.*
 
 ### 8. Description (MANDATORY)
 
@@ -255,124 +257,114 @@ maintained by Cottage Systems" and distributes the binaries; the field definitio
 for the repository host.*
 
 ### 12. Version (RECOMMENDED)
-- **Version Number:** v2026a_9
-- **Version Date:** 2026-11-12
-- **Version Description:** the v2026a_9 release's own notes, trimmed as described below:
+- **Version Number:** v2026a_10
+- **Version Date:** 2026-12-04
+- **Version Description:** the v2026a_10 release's own notes, trimmed as described below:
 
 ```
-Bugfixes (2026-11-11):
-- TimeUtil.next(SECOND,t) didn't increment property.
-- new code in restoreState assumed that the "deltas" was non-null, breaking the "vapfile:" prefix.
-- Slice filter dialog properly enables the datum field.
-- 2916: Sequence to loose work in editor fixed.
-- 2918: ASCII file with start, stop times is treated as events list.
-- 2917: Windows would grow each time a dialog was opened and closed. Thanks, Dave!
-- Improve formatting of DatumRanges, using the same DatumFormatter on min and max and using new improved code to pick the formatter.
-- "Save As" dialog is sized properly. Thanks, Ivar!
-- Delay resolution of macros like %{RANGE} until necessary.
-- More tweaks to HAPI dataset filter, after noticing it still is doing things with each keystroke.
-- Some overly verbose logging with --script argument quieted.
-- "slices" function explicitly checks for ":" so that one doesn't assume "10:20" would be acceptable. Thanks, Dave!
-- 2913: TimeRangeDialog and others are resizeable.
-- 2906: Embed data in .vap works with orbit datum ranges with local file references. Thanks, Dave!
-- 2882: ASCII data source also kept state which caused runtime error on reload.
-- splitAnchorType with verticalAnchorType=PLOT was incorrectly implemented, locating the plot as if it were "DATA".
-- 2903: delim-based ASCII parser will always skip empty lines. Thanks Darrelle!
-- Das2 PropertyEditor doesn't show the button for the custom property editor if it is the (useless) default editor.
-- Support Rank 3 data in Export All Data. Don't assume data has timetags. Thanks, Ivar!
-- 192:: synchronizeNN had incorrect test on "close" point, resulting in fill value when NN was possible. Thanks, Darrelle!
-- 2901: Revert change which broke UIowa digitizing script.
-- 2900: Clean up event handling in HAPI Data Source Editor, correct recents.
+Bugfixes (2026-12-03):
+- Zero-length rank 2 dataset would cause runtime error with mouse crosshair.
+- 2921: Corrections to selecting a plot in the layout shows the bindings for the plot.
+- 2930: clarify error message when the selection results in an error.
+- CVE-2026-114938: Vulnerability in Java in dmg, exe, rpm, and deb releases. Review showed Java 8 is not affected.
+- 2925: Minor corrections to Jython script output bubbles, add copy action.
+- Jython script panel "file open" didn't show .jyds files.
+- High performance reduce codes don't handle qubes, so check for this.
+- 894: don't bind both range and scale, since this can hang Autoplot.
+- BoundsRenderer uses Ops.xtags and Ops.ytags to extract the x and y values, so that either ds[:,2] or y[x] works.
+- 2921: Selecting a plot in the layout shows the bindings for the plot.
+- Clean up axis "change units" dialog and put a warning that the label should be updated.
+- 2920: bind command should not insert binding into the dom, when a converter is used.
 
 Features:
-- Slice filter dialog supports mouse wheel events on the time, incrementing or decrementing the component.
-- 893: Jython debugger is used to implement trace when running scripts (ctrl+Run).
-- 893: Jython editor double-click is Jython-aware and is more likely to select useful fragments.
-- 893: new Jython debugger enabled with environment variable "jythonDebugger=true"
-- 892: floating stdout bubbles in Jython editor.
-- New totalSpectralPower function added, showing total power in waveform components. Thanks, Dave and George!
-- 889: CDAWeb, HapiDataSource now uses simple filter strings, like "rbsp AND density NOT source".
-- 890: New PDS4 reader supports Java 8 and will be maintained within Autoplot.
-- Huge Scatter performance gain with 126M-point dataset, from 2800ms -> 500ms per draw, by using addValue to increment count and removing loop invariants.
-- Kludgy unit "rgbColor" detected now and colorbar is turned off.
-- 888: support rank 3 and rank 4 data in .mat files. Thanks, Ivar!
-- 2901: New code for simplifyScriptToGetParams operates on the AST, not the source, so is more reliable.
-- 2902: HAPI JSON read capability is available in the GUI.
+- Export from PNG Walk Tool to MP4 video, provided ffmpeg software is available.
+- Jython expression lookup will trim the accidentally selected characters to make a valid expression. So "ds[" will show what "ds" is instead of giving an error.
+- Open Jython script now has a button to execute "git pull", allowing remote changes to be accessed without needing the command line.
+- Add bindings tool allows simply copy the properties, since the GUI would be the same.
+- 895: Jython Swing open file dialog now has "git pull" action on Linux.
+- New copy annotation to clipboard action allows copying between plots and Autoplot instances.
+- Introduce high-performance collapse2 with rank 3 qubes, after seeing how slow Juno/JADE L3 files were.
+- 894: New "Add Bindings..." tool is more flexible in creating bindings between plots.
 ```
 
 - **Version PID:** Not found
 
 **Where Autoplot publishes releases.** Autoplot has no git tags, no GitHub releases and no Maven or
 PyPI distribution of the application; the repository's GitHub releases and tags pages still list none
-on 2026-11-13. It publishes each release as a directory of the release archive
-`https://autoplot.org/jnlp/`, named `v<year><series>_<n>` (`v2026a_1` … `v2026a_9`), holding
+on 2026-12-10. It publishes each release as a directory of the release archive
+`https://autoplot.org/jnlp/`, named `v<year><series>_<n>` (`v2026a_1` … `v2026a_10`), holding
 `autoplot.jar` and a release page whose notes are the release body. The archive's `latest/` entry is
-the production release page, and the Install4J installers it links (`autoplot_windows-x64_2026_09.exe`,
-`autoplot_macos_2026_09.dmg`, `.deb`, `.rpm`) are named for the same release. The dated directories
-(for example `20260926a` and `20261111b`) are development builds; the archive's `devel/` entry points
+the production release page, and the Install4J installers it links (`autoplot_windows-x64_2026_10.exe`,
+`autoplot_macos_2026_10.dmg`, `.deb`, `.rpm`) are named for the same release. The dated directories
+(for example `20261202c` and `20261208a`) are development builds; the archive's `devel/` entry points
 at the newest of them. They are not releases (Field 12 rule 2), which is why this field records the
 newest `v2026a_n` directory. The PyPI project `autoplot` (0.9.5, uploaded 2026-11-09) is the separate
 `autoplot/python` bridge (Field 30), not this application, so its versions are not Autoplot's.
 
-**Why v2026a_9.** `v2026a_9` (archive entry 2026-11-12) was published after `v2026a_8` (2026-09-28),
-which HSSI held until this update; `v2026a_9` is the newest release and is what
-`https://autoplot.org/latest/` serves ("Autoplot Application (v2026a_9)", byte-identical to
-`https://autoplot.org/jnlp/v2026a_9/`). The release is on the v2026a production series ("This is the
+**Why v2026a_10.** `v2026a_10` (archive entry 2026-12-03 20:03 server time) was published after
+`v2026a_9` (2026-11-12), which HSSI held until this update; `v2026a_10` is the newest release and is
+what `https://autoplot.org/latest/` serves ("Autoplot Application (v2026a_10)", byte-identical to
+`https://autoplot.org/jnlp/v2026a_10/`). The release is on the v2026a production series ("This is the
 Autoplot v2026a branch. This is an update to the production version containing bugfixes and minor new
 features. Java 8 is required."). The number is written as the archive writes it, with the leading `v`.
 Field 12's rules speak of tags, GitHub releases and PyPI uploads; Autoplot's release-archive
-directories are its equivalent release event, and are read as such here. Before `v2026a_8`, HSSI held
-`v2026a_6` (2026-07-03), which `v2026a_7` (2026-08-13) and `v2026a_8` superseded.
+directories are its equivalent release event, and are read as such here. Before `v2026a_9`, HSSI held
+`v2026a_8` (2026-09-28), and before that `v2026a_6` (2026-07-03), which `v2026a_7` (2026-08-13)
+superseded.
 
-**Release date.** 2026-11-12 is the UTC day of the release: the release page's `Last-Modified` is
-`Thu, 12 Nov 2026 14:02:18 GMT`, the release jar's is 13:52:30 GMT, and the jar's own
-`buildTime.txt` reads `2026-11-12T13:52Z`. The archive listing shows the server's local time
-(`2026-11-12 08:02`), the same day. The notes' own heading, "Bugfixes (2026-11-11):", dates the last
-listed fixes, not the release (rule 8).
+**Release date.** 2026-12-04 is the UTC day of the release: the release page's `Last-Modified` is
+`Fri, 04 Dec 2026 02:03:14 GMT`, and the release jar's is `Fri, 04 Dec 2026 13:23:18 GMT`, matching
+its own `buildTime.txt` (`2026-12-04T13:23Z`). The archive listing shows the server's local time,
+`2026-12-03 20:03`, the evening before in UTC-6. The notes' own heading, "Bugfixes (2026-12-03):",
+dates the listed fixes, not the release (rule 8).
 
 **Which code the release holds.** No commit is tagged for it, so the release revision is read from the
-jar, whose `META-INF/build.txt` names it (`build.tag: v2026a_9`). Every entry of the jar except
-`buildTime.txt` and `META-INF/build.txt` has the same CRC as in the `20261111b` development build,
-which was built at 2026-11-11T23:26Z, so the release is that build's code. The last commits before it
-are Autoplot `6455ad60ed10ee271a00c15fe05e0cd6bee6f560` (2026-11-11 17:19 -06:00, "release notes") and
-das2java `580c7d2c2` (2026-11-11 17:17 -06:00), then the head of das2java's main branch (see the
-header note); the next Autoplot commit, `eb1ada209` (2026-11-12 15:28 -06:00, a bindings fix for bug
-2920), came after both builds, and the `LayoutPanel` change made after it (`a45f1952b`, selecting a
-plot's bindings) is absent from the jar's `LayoutPanel` classes. `6455ad60e` is an ancestor of the
-default branch's head, so the repository holds the release's code.
+jar, whose `META-INF/build.txt` names it (`build.tag: v2026a_10`, `build.timestamp: 2026-12-04T13:23Z`,
+Jenkins job `autoplot-release/594`). The last commits before that build are Autoplot
+`2d9259ddcb003e1b716b773b2d4f9a0867242929` (2026-12-04 07:05 -06:00, "check to see if ffmpeg is
+available") and das2java `7c4565500ae5acf172bc8542a59ffb031c91ee06` (2026-12-03 21:22 -06:00), then the
+head of das2java's main branch (see the header note). The jar holds both: its `PngWalkVideoExporter`
+carries the `ffmpegAvailable` check that `2d9259ddc` added, and its `Ops` carries `convol` from das2java
+`be1814ec6`. It lacks the next das2java commit, `54b60d3e6` (2026-12-04 11:23 -06:00, connectors
+coloured by a Z dimension in `SeriesRenderer`), whose `drawColoredConnector` is absent from the jar's
+`SeriesRenderer` classes. The release page is `Autoplot/src/index.html` as committed at `560400ced`
+(2026-12-03 17:16 -06:00) with the tag filled in; the next notes commit, `4ee034886`, which lists the
+coloured connectors, came after the release. `2d9259ddc` is an ancestor of the default branch's head,
+so the repository holds the release's code.
 
-**Description.** Taken from the v2026a_9 release page, which is the release body (rule 13). That page
-carries four blocks. "Bugfixes (2026-11-11):" and "Features:" are this release's own. "Older Bugfixes
-(2026-09-28):" repeats v2026a_8's "Bugfixes (2026-09-22):" item for item, so it is inherited and left
-out (rule 11). "Less recent features:" repeats v2026a_8's "Features:" and adds one item, "BinaryDataSource
-has ccsds control to select binary from telemetry stream.", which the project wrote into its notes on
-2026-09-28 (`69af15b2c`), just after v2026a_8 was built and beside the commit that added
-`ccsdsOffsetCorrection` (`8eb726c99`). It describes the ccsds control v2026a_8 already shipped, not
-the offset correction that is new, and the project files it among the less recent features, so it is
-left out with the rest of that block (rule 14). Of the 37 items in the two own blocks, two are dropped
-under rule 14: "Minor clean up of PngWalkTool while considering more major corrections with ChatGPT."
-(a cleanup that changes nothing a user sees) and "2900: Jemmy regression testing of HAPI server
-dialog." (test housekeeping). The other 35 are user-facing fixes or features and are kept whole and in
-the page's order (rules 14–15); whitespace is collapsed as the page renders it, the bug numbers that
-are links on the page are kept as plain text, and the contributors' "Thanks, …!" credits are kept. The
-doubled colon in "192:: synchronizeNN …" is the page's own text (its link text is "192:", followed by
-a second colon), as is "didn't increment property." in the first item. HSSI held v2026a_8's own two
-blocks until this update; they belonged to the replaced release and are not carried forward (rule 10).
+**Description.** Taken from the v2026a_10 release page, which is the release body (rule 13). That page
+carries four blocks. "Bugfixes (2026-12-03):" and "Features:" are this release's own. "Older Bugfixes
+(2026-11-11):" repeats v2026a_9's "Bugfixes (2026-11-11):" item for item, and "Less recent features:"
+repeats v2026a_9's "Features:" (with the "2900: Jemmy regression testing of HAPI server dialog." item
+v2026a_9's notes also carried), so both are inherited and left out (rule 11). Of the 21 items in the two
+own blocks, one is dropped under rule 14: "Javadocs for synchronize and mod indicate that AVERAGE_TYPE
+is respected." (documentation housekeeping). The other 20 are user-facing fixes or features and are kept
+whole and in the page's order (rules 14–15), including the CVE item, which tells users of the bundled-Java
+installers whether they are affected. Whitespace is collapsed as the page renders it, and the bug and
+feature-request numbers that are links on the page are kept as plain text. "2921" appears twice, as two
+separate items on the page; both are kept. HSSI held v2026a_9's own two blocks until this update; they
+belonged to the replaced release and are not carried forward (rule 10).
 
 *Version PID: none. The project deposits no DOI per release; DataCite and Zenodo searches on
-2026-11-13 found no deposit of the software.*
+2026-12-10 found no deposit of the software.*
 
 **View-layer rendering.** HSSI stores this field as a bare version string, but the view API renders
-it as `<software> - <number>` (`Autoplot - v2026a_9`). The value above is the bare string `v2026a_9`;
+it as `<software> - <number>` (`Autoplot - v2026a_10`). The value above is the bare string `v2026a_10`;
 the `Autoplot - ` prefix must never be written into the field.
 
-**Repository head is ahead of the release.** The default branch's head (`ffadec23c`, 2026-11-13)
-carries four commits made after v2026a_9 was built: a fix for bug 2920 (only bindings without
-converters are registered), showing and selecting a plot's bindings in the layout panel, and a warning
-that axis labels will not be updated. None of it is recorded here. A later release update reads it
-once a `v2026a_n` (or later series) directory publishes it. The work the head carried beyond v2026a_8
-(the Jython debugger, the new PDS4 reader, `totalSpectralPower`) shipped in v2026a_9 and is recorded
-above and in Fields 4, 18 and 29.
+**Repository head is ahead of the release.** The default branch's head (`aed02daf5`, 2026-12-10)
+carries work made after v2026a_10 was built: a rewritten Jython static code analysis with inferred
+Java types in the script editor's lint checking, MP3 audio read through a remote `read_mp3.jyds` script
+(`bc5b65303`), a WAV reader that tolerates header lengths that vary (`1f100993b`), a check that a data
+mashup URI contains a `getDataSet` call (bug 2933), and a `git pull` button in the `.vap` file chooser.
+das2java's main branch has likewise moved past `7c4565500`: connectors coloured by a Z dimension
+(`54b60d3e6`), an `originNorth` option for `PolarPlotRenderer` (`5249b70ae`), work towards supporting antenna
+radiation (`d66be5a6d`), and `LookupAxis` lookups of `geo_lon` on the TRACERS orbit
+(`58c25edb3`). None of it is recorded here. A later release update reads it once a `v2026a_n` (or
+later series) directory publishes it; the TRACERS lookup is then weighed under Field 32 as the TRACERS
+orbit tables were. The work the head carried beyond v2026a_9 (MP4 export from PNG walks, the "Add
+Bindings..." tool, copying annotations, `Ops.convol`) shipped in v2026a_10 and is recorded above and in
+Fields 4 and 19.
 
 ### 13. Programming Language (RECOMMENDED)
 - Java
@@ -501,7 +493,7 @@ already carried by `jython`.*
 
 *Added during the 2026-07-30 refresh. Enumerated from the `META-INF/org.autoplot.datasource.DataSourceFormat.extensions` registration files, which are a strict subset of the input formats.*
 
-**Evidence.** `ascii` — `org.autoplot.ascii.AsciiTableDataSourceFormat` (`dat txt`). `CDF` — `org.autoplot.cdf.CdfDataSourceFormat` (`cdfj cdf`). `csv` — `org.autoplot.csv.CsvDataSourceFormat`. `HDF5` — `org.autoplot.netCDF.HDF5DataSourceFormat` (`h5 hdf5`). `IDL.sav` — `org.autoplot.idlsupport.IdlsavDataSourceFormat` (`idlsav sav`), implemented in `WriteIDLSav.java`. `ISTP-Compliant` — `CdfDataSourceFormat` writes ISTP variable attributes (`VAR_TYPE` as `data`/`support_data`, `DISPLAY_TYPE`, `FIELDNAM`, `VALIDMIN`/`VALIDMAX` including the TT2000 case), so exported CDFs follow the ISTP conventions. `JSON` — `HapiDataSourceFormat` writes `info/<id>.json` and `capabilities.json`, and the `HapiServerDemo` servlets emit HAPI JSON. `netCDF3/4` — `HDF5DataSourceFormat` also registers `nc` and writes through `NetcdfFormatWriter.createNewNetcdf4(NetcdfFileFormat.NETCDF4_CLASSIC, ...)`. `Other` — MATLAB `.mat` (`MatDataSourceFormat`), Excel `.xls` (`ExcelSpreadsheetDataSourceFormat`), WAV (`WavDataSourceFormat`) and live audio (`AudioSystemDataSourceFormat`), raw binary (`BinaryDataSourceFormat`), das2 stream (`Das2StreamDataSourceFormat`) and QStream (`QStreamDataSourceFormat`), HTML tables (`HtmlTableFormat`), images (`ImageDataSourceFormat`, `jpg png gif`), and the graphics outputs PNG, PDF, and SVG (`ScriptContext.writeToPng/writeToPdf/writeToSvg`, on `itextpdf-5.4.3.jar` and Batik `batik-svggen`), plus animated GIF (Field 4, Movies) and the `.vap` XML session file.
+**Evidence.** `ascii` — `org.autoplot.ascii.AsciiTableDataSourceFormat` (`dat txt`). `CDF` — `org.autoplot.cdf.CdfDataSourceFormat` (`cdfj cdf`). `csv` — `org.autoplot.csv.CsvDataSourceFormat`. `HDF5` — `org.autoplot.netCDF.HDF5DataSourceFormat` (`h5 hdf5`). `IDL.sav` — `org.autoplot.idlsupport.IdlsavDataSourceFormat` (`idlsav sav`), implemented in `WriteIDLSav.java`. `ISTP-Compliant` — `CdfDataSourceFormat` writes ISTP variable attributes (`VAR_TYPE` as `data`/`support_data`, `DISPLAY_TYPE`, `FIELDNAM`, `VALIDMIN`/`VALIDMAX` including the TT2000 case), so exported CDFs follow the ISTP conventions. `JSON` — `HapiDataSourceFormat` writes `info/<id>.json` and `capabilities.json`, and the `HapiServerDemo` servlets emit HAPI JSON. `netCDF3/4` — `HDF5DataSourceFormat` also registers `nc` and writes through `NetcdfFormatWriter.createNewNetcdf4(NetcdfFileFormat.NETCDF4_CLASSIC, ...)`. `Other` — MATLAB `.mat` (`MatDataSourceFormat`), Excel `.xls` (`ExcelSpreadsheetDataSourceFormat`), WAV (`WavDataSourceFormat`) and live audio (`AudioSystemDataSourceFormat`), raw binary (`BinaryDataSourceFormat`), das2 stream (`Das2StreamDataSourceFormat`) and QStream (`QStreamDataSourceFormat`), HTML tables (`HtmlTableFormat`), images (`ImageDataSourceFormat`, `jpg png gif`), and the graphics outputs PNG, PDF, and SVG (`ScriptContext.writeToPng/writeToPdf/writeToSvg`, on `itextpdf-5.4.3.jar` and Batik `batik-svggen`), plus animated GIF and, since v2026a_10 (read at `2d9259ddc`), MP4 video converted from a PNG walk by an installed `ffmpeg` (Field 4, Movies; the FileFormat vocabulary has no video row), and the `.vap` XML session file.
 
 *`FITS` deliberately absent from this list: `FitsDataSource` is read-only — no `DataSourceFormat` is registered for `fits`/`fts`. `Zarr` absent for the same reason as Field 18.*
 
@@ -532,7 +524,7 @@ already carried by `jython`.*
 ### 23. Development Status (RECOMMENDED)
 Active
 
-*Added during the 2026-07-30 refresh. Evidence as of 2026-11-13: the default branch has near-daily commits, the latest of them `ffadec23c` on 2026-11-13; the release archive `https://autoplot.org/jnlp/` shows a steady cadence of releases (`v2026a_1` 2026-01-09 through `v2026a_9` 2026-11-12) plus dated development builds through `20261111b`; the GitHub repository is not archived; `README.md` carries no status badge or status statement. Autoplot has been in continuous stable use since 2008 and is being actively developed — the definition of `Active`.*
+*Added during the 2026-07-30 refresh. Evidence as of 2026-12-10: the default branch has near-daily commits, the latest of them `aed02daf5` on 2026-12-10; the release archive `https://autoplot.org/jnlp/` shows a steady cadence of releases (`v2026a_1` 2026-01-09 through `v2026a_10` 2026-12-04) plus dated development builds through `20261208a`; the GitHub repository is not archived; `README.md` carries no status badge or status statement. Autoplot has been in continuous stable use since 2008 and is being actively developed — the definition of `Active`.*
 
 ### 24. Documentation (RECOMMENDED)
 https://github.com/autoplot/documentation/blob/main/md/help.md
@@ -602,17 +594,20 @@ reads "Comparison of radio dynamic spectra (ground/space) in Autoplot", beside f
 TOPCAT. The deck is about the VESPA infrastructure, not Autoplot. None of these decks qualifies on its subject, so whether they stand alone
 does not arise.
 
-**Searched again 2026-11-13, at the v2026a_9 release update.** ADS full-text and acknowledgement
-searches over records entered since 2026-11-02 (`full:"Autoplot"`, `ack:"Autoplot"`; over the same
-window a nonsense token returns 0 and `full:"pyspedas"` returns hits) find none, and a title and
-abstract search since 2026-07-01 finds only the agricultural "AutoPlot grid" paper. DataCite and
-Zenodo free-text searches for "autoplot" find nothing deposited since 2026-11-02. The Zenodo creator
-searches (Jeremy Faden by name and by ORCID, Robert Weigel by name) find two developers' deposits not
-weighed above, neither about Autoplot (rule 3): *ISTP Metadata Guidelines: Current Status and Future
-Development* (https://doi.org/10.5281/zenodo.23111203, deposited 2026-10-03), on the ISTP metadata
-conventions, and Weigel's *Heliophysics Data API (HAPI)* presentation
-(https://doi.org/10.5281/zenodo.23889215, deposited 2026-11-02, dated 2023-10-12), on HAPI. No new
-paper names a funder for Fields 25–26.
+**Latest search, 2026-12-10.** ADS full-text, acknowledgement, abstract and title searches over
+records entered since 2026-11-02 (`full:"Autoplot"`, `ack:"Autoplot"`, `abs:"Autoplot"`,
+`title:"Autoplot"`) find none, and a title and abstract search since 2026-07-01 finds only the
+agricultural "AutoPlot grid" paper. DataCite and Zenodo free-text searches for "autoplot" find one
+deposit made since 2026-11-02: dasFlex v0.3.0 (https://doi.org/10.5281/zenodo.24958051, 2026-12-07), a
+das stream server whose description names Autoplot among its clients. It is software, not a
+publication about Autoplot (rule 3), and is weighed in Field 30. The Zenodo creator searches (Jeremy
+Faden by name and by ORCID, Robert Weigel by name) find three developers' deposits not weighed above,
+none about Autoplot (rule 3): *ISTP Metadata Guidelines: Current Status and Future Development*
+(https://doi.org/10.5281/zenodo.23111203, deposited 2026-10-03), on the ISTP metadata conventions;
+Weigel's *Heliophysics Data API (HAPI)* presentation (https://doi.org/10.5281/zenodo.23889215,
+deposited 2026-11-02, dated 2023-10-12), on HAPI; and the NASA-PDS `pds4-jparser v4.0.2` software
+release (https://doi.org/10.5281/zenodo.24119755, deposited 2026-11-10), which lists Faden among its
+creators. No new paper names a funder for Fields 25–26.
 
 ### 28. Related Datasets (OPTIONAL)
 Not found
@@ -622,7 +617,15 @@ Not found
 ### 29. Related Software (OPTIONAL)
 - https://github.com/das-developers/das2java — **das2java**. The das2 Java library that Autoplot is built on and developed alongside: the QDataSet data model, the `dasCore` graphics engine and renderers, `dasCoreDatum` units, and `QStream`. It is a declared git submodule of this repository (`README.md:15-17`: "uses another repo for the Das2 library which has developed along with Autoplot.  The dependency library is linked as as git submodule." — the doubled "as as" is in the source), and `aboutAutoplot.html` states "Autoplot uses Das2, an open-source java library for data visualization and data analysis created by the Radio and Plasma Wave Group at the University of Iowa." A domain-specific dependency without which Autoplot is not describable. *(Also in Field 30 — see there for the interoperability evidence.)*
 - https://github.com/autoplot/cdfj — **cdfj**, "Pure-Java code for reading NASA/GSFC CDF (Common Data Format) files". Vendored into `CdfJavaDataSource/src/gov/nasa/gsfc/spdf/cdfj/` (77 Java files; the enclosing `CdfJavaDataSource` module is 96 in total, the other 19 being Autoplot's own adapter code) and shipped as `APLibs/lib/cdfjava.3.3.2.tt2000.jar`. A heliophysics-specific dependency: it is what makes Autoplot's flagship CDF and CDAWeb support possible.
-- https://github.com/autoplot/pds4-jparser — **pds4-jparser**, "Java Library providing APIs for parsing and exporting information on PDS4 products". Shipped as `APLibs/lib/pds4-jparser-1.10.0-SNAPSHOT.jar`; until v2026a_9 it read every PDS4 product (`PDSDataSource`'s `PdsDataSourceFactory`, `pds4`/`lblx` extensions). A planetary-science-specific dependency. Its role narrowed in v2026a_9, and it is kept: that release made Autoplot's own reader the default ("890: New PDS4 reader supports Java 8 and will be maintained within Autoplot."), and at `6455ad60e` `PdsDataSourceFactory.newparser` is `true`, so PDS4 products go to `Pds4DataSource` and `org.autoplot.pds4.Pds4Reader`, neither of which imports `gov.nasa.pds`. The pds4-jparser reader (`PdsDataSource`) is still offered through the URI parameter `newP=F`, the jar is still in the tree, and the v2026a_9 `autoplot.jar` still carries its `gov.nasa.pds` classes, so the relation is current (rule 7). Remove the entry once a release no longer ships the library or drops the `newP` switch.
+- https://github.com/autoplot/pds4-jparser — **pds4-jparser**, "Java Library providing APIs for parsing and exporting information on PDS4 products". Shipped as `APLibs/lib/pds4-jparser-1.10.0-SNAPSHOT.jar`; until v2026a_9 it read every PDS4 product (`PDSDataSource`'s `PdsDataSourceFactory`, `pds4`/`lblx` extensions). A planetary-science-specific dependency. Its role narrowed in v2026a_9, and it is kept: that release made Autoplot's own reader the default ("890: New PDS4 reader supports Java 8 and will be maintained within Autoplot."), and at `6455ad60e` `PdsDataSourceFactory.newparser` is `true`, so PDS4 products go to `Pds4DataSource` and `org.autoplot.pds4.Pds4Reader`, neither of which imports `gov.nasa.pds`. The pds4-jparser reader (`PdsDataSource`) is still offered through the URI parameter `newP=F`, the jar is still in the tree, and the v2026a_9 `autoplot.jar` still carries its `gov.nasa.pds` classes, so the relation is current (rule 7). v2026a_10 changes none of this: its `autoplot.jar` still carries the `gov.nasa.pds` classes, and `PdsDataSourceFactory` still reads `newP` (read at `2d9259ddc`). Remove the entry once a release no longer ships the library or drops the `newP` switch.
+
+  **URL.** The stored URL is the `autoplot` organisation's copy of the library, a GitHub fork of
+  `https://github.com/NASA-PDS/pds4-jparser` that carries no commits of its own (on 2026-12-10 it was
+  604 commits behind upstream and last pushed 2022-02-22). Field 29 rule 12(a) would otherwise give an
+  external target its upstream root. Replacing the stored URL with the upstream one was weighed for
+  this entry at the v2026a_10 release update and declined, so `https://github.com/autoplot/pds4-jparser`
+  stands and the swap is not to be proposed again. This is a decision about this entry, not a change to
+  the rule.
 
 *Considered and excluded as generic infrastructure (Tier A), each of which would read the same for any Java desktop application: Apache POI, Apache Batik, iText, Apache Commons (compress/math/net/vfs), netCDF-Java, the OPeNDAP client, jmatio, jfits, jsyntaxpane, FlatLaf, MigLayout, JavaHelp, metadata-extractor, ProGuard, Jemmy, JUnit, javacsv, JSch, org.json, java-diff-utils, ProGAL, Install4J. netCDF-Java and jfits are Tier-B-adjacent format libraries, but the relationship is plain dependency use with no documented exchange, so they belong to Fields 18/19 as format support rather than here. Jython is excluded as a language runtime — infrastructure equally at home in any JVM application — even though the scripting layer it enables is recorded in Fields 4, 13, and 16. JSAMP (`jsamp-1.3.5.jar`, `AddSampListener`, `external/AddCfaSampListener`) is genuinely interoperability plumbing — Autoplot can join or start a SAMP hub and receive URIs from other applications. `Autoplot/src/org/autoplot/AddSampListener.java:42-44` does name counterpart clients: "Listener for the Cluster Final Archive SAMP protocol. Other clients include the SOHO archive viewer, and Ulysses, will include the Cluster Final Archive viewer." The exclusion stands on a narrower ground than "no counterpart exists": those clients are named only informally, in a prose javadoc comment, with no citable package identity, version, or canonical URL, so no entry that satisfies Field 29's requirement — enter the DOI for the software code, otherwise link to its code repository — can be constructed. JSAMP itself is a protocol library rather than a peer tool.*
 
@@ -631,7 +634,18 @@ Not found
 - https://github.com/autoplot/python — **autoplot/python**, the project's official companion Python package, "bridge from python, using jpype" (BSD-3-Clause). It is the designated successor to the in-repo Python helpers: `Autoplot/src/external/applot.py:1` opens `# Do not use this.  See https://github.com/autoplot/python/.` and `Autoplot/src/external/jpypeutil.py:1` opens with the same header minus the final period `jpypeutil.javaaddpath` shows the mechanism — load `autoplot.jar` into a JVM from Python and import the classes — and `applot.das2stream` writes a das2 stream from a Python dict for Autoplot to plot. The 2023 poster in Field 27 documents this interface end to end.
 - https://www.mathworks.com/products/matlab.html — **MATLAB**. A documented, purpose-built adapter, not incidental dependency use: `IdlMatlabSupport/src/org/autoplot/idlsupport/QDataSetBridge.java` is an abstract bridge whose javadoc reads "See http://autoplot.org/IDL and http://autoplot.org/Matlab which show how this is used in the environments", exposing QDataSet rank, values, `depend(n)`, units, and fill handling to a MATLAB session over the Java bridge; `IdlMatlabSupport/src/org/autoplot/matsupport/` additionally reads *and* writes MATLAB `.mat` files (`MatDataSourceFactory`, `MatDataSourceFormat`). `https://autoplot.org` states the capability plainly: "Data access layer for file reading may be used in MATLAB, IDL, or SciPy (via Java bridge), providing a common interface regardless of data source", and the documentation wiki has a dedicated `matlab` page.
 - https://www.nv5geospatialsoftware.com/Products/IDL — **IDL**. The same `QDataSetBridge`, plus concrete IDL clients that instantiate the bridge class over the IDL-Java bridge. There are three real instantiation sites, quoted verbatim: `IdlMatlabSupport/IDLDemo/src/APDataSetDemo.pro:8` and `ap_getdataset.pro:78`, both `OBJ_NEW('IDLjavaObject$GetDataSet', 'org.virbo.idlsupport.APDataSet')`, and `Autoplot/src/external/tdas_store_data.pro:8`, `OBJ_NEW('IDLjavaObject$APDataSet', 'org.idlsupport.APDataSet')`. Note that the IDL demos still target the pre-2017 `org.virbo.*` package, which is retained in the tree (`IdlMatlabSupport/src/org/virbo/idlsupport/APDataSet.java`) alongside the current `org.autoplot.idlsupport.APDataSet`; no `.pro` file references the `org.autoplot.*` class name. `Autoplot/src/external/applot.pro` drives Autoplot from IDL, and `IdlsavDataSource`/`IdlsavDataSourceFormat` read and write IDLSave `.sav` files in both directions. Documented at the `idl` wiki page.
-- https://github.com/spedas/bleeding_edge — **SPEDAS**. A bidirectional IDL adapter to the `tplot`/`store_data` data system, in two files: `Autoplot/src/external/tdas_applot.pro` reads the `tplot_com1` common block and its `data_quants` structure (`common tplot_com1, data_quants, tplot_vars , tplot_configs, current_config , foo1,foo2`, `tdas_applot.pro:6`) and plots the named `tplot` variable in Autoplot, and `Autoplot/src/external/tdas_store_data.pro` runs the reverse direction, pulling an Autoplot URI through `APDataSet` and calling IDL `store_data` to register it as a `tplot` variable. That is a documented export-to-import handoff in both directions, which is what this field asks for. **Naming, stated honestly:** both files were written against **TDAS**, the THEMIS Data Analysis Software, which has since been superseded by SPEDAS; the URL above is SPEDAS because that is where the software lives now, and the `tplot`/`store_data` interface the adapters target is unchanged across the rename. `tdas_store_data.pro`'s header describes itself as demonstrating the interface, which does not disqualify it — a working, documented handoff is a handoff whether or not its header calls itself a demonstration.
+- https://github.com/spedas/bleeding_edge — **SPEDAS**. A bidirectional IDL adapter to the `tplot`/`store_data` data system, in two files: `Autoplot/src/external/tdas_applot.pro` reads the `tplot_com1` common block and its `data_quants` structure (`common tplot_com1, data_quants, tplot_vars , tplot_configs, current_config , foo1,foo2`, `tdas_applot.pro:6`) and plots the named `tplot` variable in Autoplot, and `Autoplot/src/external/tdas_store_data.pro` runs the reverse direction, pulling an Autoplot URI through `APDataSet` and calling IDL `store_data` to register it as a `tplot` variable. That is a documented export-to-import handoff in both directions, which is what this field asks for. **Naming, stated honestly:** both files were written against **TDAS**, the THEMIS Data Analysis Software, which has since been superseded by SPEDAS; the URL above is the SPEDAS GitHub mirror, kept for the reason given under **URL** below, and the `tplot`/`store_data` interface the adapters target is unchanged across the rename. `tdas_store_data.pro`'s header describes itself as demonstrating the interface, which does not disqualify it — a working, documented handoff is a handoff whether or not its header calls itself a demonstration.
+
+  **URL.** SPEDAS's own HSSI entry stores `https://spedas.org/downloads` as its code repository, which
+  Field 29 rule 11 (through this field's rule 11) would bind an in-catalogue relation to;
+  `https://github.com/spedas/bleeding_edge` is the `spedas` organisation's GitHub mirror of the IDL
+  SPEDAS source, which the SPEDAS entry rejected as its own repository. Replacing the stored URL with
+  `https://spedas.org/downloads` was weighed for this entry at the v2026a_10 release update and
+  declined, so `https://github.com/spedas/bleeding_edge` stands and the swap is not to be proposed
+  again. This is a decision about this entry, not a change to the rule.
+- https://github.com/spacepy/spacepy — **SpacePy**. A shared interchange format documented on SpacePy's side: `spacepy.datamodel` writes and reads JSON-headed ASCII (`toJSONheadedASCII`, `readJSONheadedASCII`), which SpacePy's documentation describes as "ASCII-based data files with rich JSON metadata, supported by tools such as Autoplot" (`Doc/source/capabilities.rst`, where Autoplot is a link) and as "JSON-headed ASCII files (RBSP/AutoPlot-compatible)" (`Doc/source/quickstart.rst`), read at SpacePy `2cca1d75513dfdad7aba5c1ece54e8dbdd31ffc1`. Autoplot reads that format's JSON header through `das2java:org.das2.qds.util.AsciiHeadersParser` in `DataSourcePack/src/org/autoplot/ascii/AsciiTableDataSource.java` (the editor panel's "check for JSON Rich ASCII header") and writes it with `AsciiTableDataSourceFormat`'s `header=rich` option, read at `2d9259ddc`, so files move in both directions (rule 7). Added at the v2026a_10 release update from the inbound sweep (rule 10): SpacePy's own HSSI entry lists Autoplot, as `https://autoplot.org/`, among its interoperable software. The URL is SpacePy's stored code repository (rule 11).
+- https://github.com/das-developers/dasFlex — **dasFlex**, "A multi-format data stream server implementing das3 and other protocols" (its GitHub description), forked from das2py-server. Its `README.md` names Autoplot among the "remote client programs" it serves and, once a server is installed, says to "copy the following URI into the Autoplot address bar" (`vap+das2server:https://localhost/das/server`); its server front page, `src/dasflex/handlers/intro.py`, gives Autoplot users their steps (choose **File** → **Add Plot From...** → **das2Server**, then add the server's address) and, when a sample is configured, a complete address "in Autoplot's "vap+das2server:" form" that plots it. Read at dasFlex `439620ba644a048abfdd4dbea3efafc68fda2f82`. Autoplot's side of the hand-off is `Das2ServerDataSource` (Field 17, `das2`). A documented export-to-import hand-off from a domain server to this client (rule 7), found through its Zenodo deposit at the v2026a_10 release update. Its concept DOI, https://doi.org/10.5281/zenodo.24958050, is passed over for the repository URL because the site shows the raw URL as link text (rule 13).
+- https://github.com/das-developers/das2py-server — **das2py-server**, "A CGI based data stream reduction and caching service for das2 readers", the server dasFlex was forked from, which continues for existing deployments. Its `README.md` makes the same hand-off: it serves "remote client programs such as Autoplot" and, after installation, says to "copy the following URI into the Autoplot address bar" (`vap+das2server:https://localhost/das/server`), read at das2py-server `3236c0f42df288fbf3c6e1190663dc581e944bee`. It is listed beside dasFlex because a das2 server a user meets is deployed from either package (rule 7); earlier refreshes had not weighed it.
 
 *Weighed and not added: the VESPA planetary-data portal. Its 2026 presentation
 (https://doi.org/10.5281/zenodo.23264149) says the portal connects distributed services "to analysis
@@ -696,8 +710,8 @@ In-repository alternatives (`Autoplot/src/logoA16x16.png`, `icon.png`, `smallSpl
 - Autoplot's authoritative source migrated from SourceForge SVN to
   `https://github.com/autoplot/autoplot` in June 2025. The former Field 3 value was a release page,
   not a source repository.
-- The current published release is `v2026a_9` dated 2026-11-12, built from Autoplot `6455ad60e`
-  and das2java `580c7d2c2`. Repository head contains later, unreleased work, so Field 12 describes the
+- The current published release is `v2026a_10` dated 2026-12-04, built from Autoplot `2d9259ddc`
+  and das2java `7c4565500`. Repository head contains later, unreleased work, so Field 12 describes the
   published release rather than head.
 - The final author set contains six credited people. A prior sentence fragment recorded as
   `"the Autoplot development"` / `"team"` was removed because it was neither a person nor an
