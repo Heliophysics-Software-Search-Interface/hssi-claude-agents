@@ -4,11 +4,11 @@
 **Repository:** https://github.com/JouleCai/geospacelab
 **Source Revision:** 213bbc22d47a5254584581b06692cb7e2cb65d76
 **Extraction Date:** 2026-07-29
-**Validation Date:** 2026-08-26
+**Validation Date:** 2026-12-10
 **Validation Status:** PASS
 
-> **Field 12 is a bare version number.** The stored value is `v0.14.15`. Rendered HSSI output
-> prefixes it with the software name (`GeospaceLAB - v0.14.15`); that prefix is presentation
+> **Field 12 is a bare version number.** The stored value is `v0.15.0`. Rendered HSSI output
+> prefixes it with the software name (`GeospaceLAB - v0.15.0`); that prefix is presentation
 > only and is not part of the version metadata.
 
 ---
@@ -92,6 +92,14 @@
 - *Coordinate Transforms:Mission-Specific* — `LEOToolbox.trajectory_local_unit_vector` and `overlay_cross_track_vector` build an along-/cross-track satellite frame, but it is a generic LEO-relative frame, not a mission- or instrument-specific frame (no SPICE kernels, attitude, or FOV modelling). Borderline; excluded as the more defensible call.
 - *Mission-related* (all subcategories) — GeospaceLAB is an independent analysis framework, not part of any mission ground system or science data pipeline.
 - *Servers and Environments* (all subcategories) — no Dockerfile, no MPI/`mpi4py`, no server or HPC job code.
+- *Modules added in v0.15.0 that do not work or add nothing new* (read at `7591a5fef077882d23039575e52491b64394d647`, the v0.15.0 code) — none adds a capability, so no field takes a value from them:
+  - the ESA multi-mission thermosphere products `datahub/sources/esa_eo/swarm/multimission/{champ,goce,grace,gracefo}/{dns_acc,wnd_acc}` each import `champ_facility`, `goce_facility`, `grace_facility` or `gracefo_facility` from `esa_eo/swarm/__init__.py`, which defines only `swarm_facility`, so none of the eight can be imported (the TU Delft modules already provide CHAMP, GOCE, GRACE and GRACE-FO density and wind);
+  - `esa_eo/swarm/l2daily/pc1_mag/__init__.py` is a copy of the TIX_TMS dataset (`'product': 'TIX_TMS'`, importing the `tix_tms` loader and downloader), not a Pc1 wave product;
+  - `jhuapl/ampere/fitted/` only loads AMPERE fitted files the user supplies (`'allow_download': False`, no downloader, and constructor fallbacks still naming DMSP/SSUSI), adding nothing beyond the AMPERE support already recorded;
+  - `cdaweb/dmsp/ssusi/sdrdisk/` repeats the JHUAPL SDR-disk reader (it imports the `jhuapl` loader and downloader) beside the existing `cdaweb/dmsp/ssusi/sdr_disk/`, and `cdaweb/dmsp/downloader.py` defines an `__init__` without `self`;
+  - `cs/geo_utilities.py::convert_local_az_el_range_to_geo` converts its inputs to radians and returns nothing;
+  - the underscore-prefixed Swarm directories (`l1b/_mag_lr`, `l1b/_mag_hr`, `advanced/_efi_lp_hm`, `advanced/_efi_tct02`, `l2daily/_dns_pod`, `l2daily/_dns_afcc`, `l2daily/_fac_tms`, `l2daily/dns_acc_`) and `l2daily/tix_tms copy/` are copies of existing products.
+  A later update should recheck the multi-mission products and `pc1_mag`; once they import and load, they bear on Fields 17, 31 and 32.
 
 ### 5. Related Region (MANDATORY)
 **Values:**
@@ -159,21 +167,26 @@
 ### 12. Version (RECOMMENDED)
 
 #### Latest Version
-- **Version Number:** v0.14.15
-- **Version Date:** 2026-05-29
-- **Version Description:** Support for 30 Swarm data products, with separate GeospaceLAB-Swarm documentation at https://geospacelab-swarm.readthedocs.io/en/latest/; improved dependency compatibility.
-- **Version PID:** https://doi.org/10.5281/zenodo.20439561
+- **Version Number:** v0.15.0
+- **Version Date:** 2026-12-09
+- **Version Description:** Not found
+- **Version PID:** Not found
 
-**Source — four authoritative sources agree:**
-1. **Zenodo API** (primary, used for the version PID): resolving the concept record `5377318` returns latest record `20439561`, `metadata.version = "v0.14.15"`, `publication_date = 2026-05-29`.
-2. **DataCite API** for `10.5281/zenodo.20439561`: `version = "v0.14.15"`, `dates = [{date: "2026-05-29", dateType: "Issued"}]`, `IsVersionOf 10.5281/zenodo.5377318`, `IsSupplementTo https://github.com/JouleCai/geospacelab/tree/v0.14.15`.
-3. **PyPI**: `info.version = 0.14.15`, sdist/wheel uploaded 2026-05-29T06:20:02.
-4. **Git tags in this repository**: `v0.14.15` is the newest tag, dated 2026-05-29; `geospacelab/__init__.py` declares `__version__ = "0.14.15"`.
+**Source — a PyPI-only release.** PyPI lists `0.15.0` (`geospacelab-0.15.0-py3-none-any.whl` uploaded 2026-12-09T08:52:29Z, `geospacelab-0.15.0.tar.gz` 08:52:31Z), neither file yanked and not a pre-release, so it is a release under Field 12 rule 3 although nothing else records it: the repository has no `v0.15.0` tag and no GitHub release (the newest of each is still `v0.14.15`), and the Zenodo concept `5377318` has no deposit after `20439561` (v0.14.15), as DataCite's concept record confirms (`version: v0.14.15`).
 
-The version description follows the Zenodo/DataCite release abstract for v0.14.15. The version PID is the **version-specific** DOI (`zenodo.20439561`), not the concept DOI. The version number is a bare string, `v0.14.15`; the software-name prefix in rendered HSSI output is presentation only.
+**The code is on `master`.** The release is the `master` head `7591a5fef077882d23039575e52491b64394d647` (2026-12-09T08:41:26Z), whose `geospacelab/__init__.py` declares `__version__ = "0.15.0"` (the bump is in `1e0c32e`). Every one of the 546 files in the sdist's `geospacelab/` tree is byte-identical to that commit; the files under `geospacelab/` that the sdist leaves out are data files, notes, figures, a notebook and a `MANIFEST.in`, none of them a Python module. The repository therefore does not lag the release, and other fields read for v0.15.0 cite `7591a5f`.
+
+- **Number** — written with the `v` prefix the stored number has always carried (rule 3), although PyPI writes `0.15.0`.
+- **Date** — with no release object and no tag, the release event is the PyPI upload: 2026-12-09 UTC (rule 7). The head commit, 11 minutes earlier, falls on the same UTC day.
+- **Description** — empty under rule 16. v0.15.0 has no release title, release body or changelog entry (the repository keeps no changelog), and the five commits from `v0.14.15` to `7591a5f` are titled `updates` and `update`. A summary composed from the diff would be a curator's account, which rule 15 never records; the v0.14.15 description is not carried onto the new number (rule 10).
+- **PID** — empty under rule 18: no Zenodo deposit exists for v0.15.0. The concept DOI is Field 2's value, never this one.
+
+HSSI held v0.14.15 (2026-05-29, PID `https://doi.org/10.5281/zenodo.20439561`, description from the v0.14.15 Zenodo/DataCite abstract) until this update.
+
+**For a later update:** if a `v0.15.0` tag, GitHub release or Zenodo deposit appears, fill the description from that release's own notes and the PID from the deposit, keeping the number and date (*Correcting the same release*).
 
 #### Release history
-- The preceding recorded version was `v0.11.0` (2025-06-13, PID `https://doi.org/10.5281/zenodo.15656924`). Releases since: v0.12.0 (2026-01-30), v0.13.0 (2026-02-20), v0.14.0 (2026-05-18), v0.14.13 (2026-05-28), v0.14.14 and v0.14.15 (2026-05-29).
+- Releases after `v0.11.0` (2025-06-13, PID `https://doi.org/10.5281/zenodo.15656924`): v0.12.0 (2026-01-30), v0.13.0 (2026-02-20), v0.14.0 (2026-05-18), v0.14.13 (2026-05-28), v0.14.14 and v0.14.15 (2026-05-29), each tagged and deposited on Zenodo; then v0.15.0 (2026-12-09), on PyPI only.
 - `CITATION.cff` is stale at `version: 0.5.10` / `date-released: 2023-02-15` and is **not** the version source for this record. (Upstream repository observation.)
 
 ### 13. Programming Language (RECOMMENDED)
@@ -196,6 +209,7 @@ The version description follows the Zenodo/DataCite release abstract for v0.14.1
 
 **Source:** DataCite `rightsList[0].rights` for the v0.14.15 DOI supplies this license and `rightsIdentifier: bsd-3-clause` under the SPDX scheme. Corroborated by the repository `LICENSE` file and `setup.py` (`license='BSD 3-Clause License'`).
 **SPDX Identifier:** BSD-3-Clause
+**Not GeospaceLAB's license:** the MIT `LICENSE` at `geospacelab/wrapper/geopack/LICENSE` ("Copyright (c) 2018 Sheng Tian", added in v0.15.0 at `7591a5f`) belongs to the vendored copy of the third-party geopack package (Field 29); the top-level `LICENSE` and `setup.py` are unchanged.
 
 ---
 
@@ -228,6 +242,7 @@ The version description follows the Zenodo/DataCite release abstract for v0.14.1
 - magnetosphere
 - omni
 - plotting
+- pyhc package
 - python
 - space
 - space physics
@@ -257,6 +272,7 @@ The version description follows the Zenodo/DataCite release abstract for v0.14.1
 - `all-sky imager` — `datahub/sources/nipr/asc/tro_wmi/`.
 - `coordinate transformation` — `geospacelab/cs/` and the geopack transform wrappers.
 - `hapi`, `vires` — `datahub/sources/esa_eo/swarm/loader.py::load_from_HAPI` / `load_from_VirES`.
+- `pyhc package` — the PyHC package marker (Field 16 rule 15): GeospaceLAB is listed in the PyHC registry's `_data/projects.yml` (read 2026-12-10). HSSI already carries it; earlier versions of this record omitted it.
 
 **Dropped from the 2025-10-09 file (with reason):** `spaceweather` — a near-duplicate of the live keyword `space weather`, which is already present. Adding it would create a redundant vocabulary row.
 
@@ -353,11 +369,11 @@ The version description follows the Zenodo/DataCite release abstract for v0.14.1
 **Source:** Repository, registry and PyHC evidence supports `Active` under the repostatus.org definition.
 
 **Evidence:**
-- **Release cadence** — six releases in the eight months preceding this extraction: v0.12.0 (2026-01-30), v0.13.0 (2026-02-20), v0.14.0 (2026-05-18), v0.14.13 (2026-05-28), v0.14.14 and v0.14.15 (2026-05-29); 77 releases on PyPI in total. The most recent commit on `master` is `213bbc2`, dated 2026-06-30.
+- **Dated anchors** — the last commit on the default branch `master` is `7591a5f`, 2026-12-09; the latest release is v0.15.0, uploaded to PyPI on 2026-12-09, preceded by v0.12.0 (2026-01-30), v0.13.0 (2026-02-20), v0.14.0 (2026-05-18), v0.14.13 (2026-05-28), v0.14.14 and v0.14.15 (2026-05-29). The repository is not archived, and the README carries no repostatus.org badge.
 - **`setup.py` classifier** — `Development Status :: 4 - Beta`, i.e. a usable released state (not `3 - Alpha`, which would suggest WIP). Actively updated: the classifier list now covers Python 3.12/3.13/3.14 and `python_requires='>=3.12'`.
 - **PyHC** — GeospaceLAB is listed in the PyHC *community* package registry with `software_maturity: Good`, and `community`, `documentation`, `testing`, `python3` and `license` all rated `Good`. The repository runs the `heliophysicsPy/pyhc-actions` PHEP 3 compliance and PyHC environment-compatibility workflows on every push and quarterly.
 
-Per repostatus.org, "Active" = *reached a stable, usable state and is being actively developed*, which the above satisfies. (The README's legacy line "The current version is a pre-released version" is contradicted by 77 PyPI releases and the Beta classifier, and is not treated as authoritative.)
+Per repostatus.org, "Active" = *reached a stable, usable state and is being actively developed*, which the above satisfies. (The README's legacy line "The current version is a pre-released version" is contradicted by the project's run of PyPI releases since 2021 and the Beta classifier, and is not treated as authoritative.)
 
 ### 24. Documentation (RECOMMENDED)
 **Value:** https://geospacelab.readthedocs.io/en/latest/
@@ -431,11 +447,86 @@ One award number is recorded per entry because an award title may have only one 
 ### 27. Related Publications (OPTIONAL)
 **Values:**
 - https://doi.org/10.1029/2020JA028808
+- https://doi.org/10.1029/2022JA030987
+- https://doi.org/10.1029/2023GL103816
+- https://doi.org/10.1029/2023JA032354
+- https://doi.org/10.3847/1538-4357/ad307a
+- https://doi.org/10.1029/2024JA032819
+- https://doi.org/10.1029/2024GL110772
+- https://doi.org/10.1029/2024GL111246
+- https://doi.org/10.1029/2024GL111793
+- https://doi.org/10.1029/2025JA034422
+- https://doi.org/10.1029/2025GL118286
+- https://doi.org/10.1029/2025JA034495
+- https://doi.org/10.1029/2026JA035276
+- https://doi.org/10.1029/2026JA035472
+- https://doi.org/10.1016/j.polar.2026.101443
 
+#### The HiLDA paper presented in the README
 **Source:** README "Example 4" and the 2025-10-09 file; DOI verified against Crossref.
-**Full citation:** Cai, L., Aikio, A. T., Kullen, A., Deng, Y., Zhang, Y., Zhang, S.-R., Virtanen, I., & Vanhamäki, H. (2021). DMSP Observations of High-Latitude Dayside Aurora (HiLDA). *Journal of Geophysical Research: Space Physics*.
+**Full citation:** Cai, L., Kullen, A., Zhang, Y., Karlsson, T., & Vaivads, A. (2021). DMSP Observations of High-Latitude Dayside Aurora (HiLDA). *Journal of Geophysical Research: Space Physics*, 126(4), e2020JA028808. Earlier versions of this record gave the author list of the Field 14 paper here (Cai, Aikio, Kullen, Deng, Zhang, Zhang, Virtanen, Vanhamäki); Crossref lists the five authors above.
 **Why it belongs here:** README Example 4 is presented as a reproduction of a figure from this paper ("This is an example showing the HiLDA aurora in the dayside polar cap region (see also DMSP observations of the HiLDA aurora (Cai et al., JGR, 2021))"), i.e. a publication whose science the package demonstrably supports. It is distinct from the Field 14 reference publication.
 **Also searched, nothing further found:** `docs/citation.rst`, `docs/index.rst`, `docs/user/`, `docs/dev/`, the `examples/` tree, DataCite `relatedIdentifiers` for both DOIs (only `IsVersionOf` and `IsSupplementTo` to the GitHub tag), and the Zenodo record's `related_identifiers`.
+
+#### Publications that use GeospaceLAB (Field 27 rule 5)
+Rule 5 lists a paper whose own results are built with the software. Two kinds of paper are listed here. Each says in its data availability or Open Research statement, its acknowledgments, its methods text or a figure caption how GeospaceLAB was used.
+- **Studies whose core data GeospaceLAB collected, processed or visualized throughout.**
+- **Papers by groups with no GeospaceLAB developer among their authors that credit the software with a specific figure or with managing and visualizing their data:** Venugopal et al. 2024, Sorathia et al. 2024, Feng et al. 2024 and Bag & Singh 2025. Their use is thinner, but they show a searcher that the package is used beyond its developers' circle, as far as planetary science in the Venugopal paper. In-group papers with the same thin use show nothing the core studies do not.
+
+Papers weighed and not added are recorded under *Weighed and not added*, with their statements:
+- one credited with data access only (Panasenko et al.);
+- a review whose only credit is a one-line acknowledgment (He et al.);
+- single-step or context-map uses in papers co-authored by the developer (Geethakumari et al. 2024 and 2026, Oyama et al., Wang et al. 2025 and 2026).
+
+Listing those would make a visitor sift through incidental uses. This was judged paper by paper.
+
+The record a later refresh needs: the ten core studies are all co-authored by GeospaceLAB's developer Lei Cai, two with him as first author. The four other listed papers, and Panasenko et al. and He et al. among those not added, have no GeospaceLAB developer among their authors. Rule 5 gives authorship no weight as a qualification, and none of the listed papers is about the software (rule 3 does not apply). Here authorship decided only whether a thin use adds anything for a searcher.
+
+**How each paper was read.** Every DOI resolves, and titles and authors were read from Crossref. Each quotation is the paper's own sentence. Sources:
+- AGU/Wiley articles: the publisher's full text, or the open repository copy named.
+- He et al. 2026 and Sorathia et al. 2024: the ADS acknowledgments index.
+- Panasenko et al. 2025: an ADS body-text fragment.
+
+- **https://doi.org/10.1029/2022JA030987.** Kullen, A., Thor, S., & Cai, L. (2023). The Question of Transpolar Arc Conjugacy: New Results From Comparing Solar Wind Data and Dipole Tilt Distribution of Five Different Datasets. *JGR Space Physics*, 128(1). Methods: "The SSUSI image data have been processed and visualized using the Python package GeospaceLAB (Cai et al., 2022)." Data Availability Statement: the SSUSI auroral product was "processed by GeospaceLAB version v0.5.2".
+- **https://doi.org/10.1029/2023GL103816.** Thor, S., Kullen, A., Cai, L., Katrougkalou, M. C., & Zhang, Y. (2023). Interhemispheric Conjugacy of Multiple Transpolar Arcs. *GRL*, 50(10). Data Availability Statement: the arc events "have been processed with GeospaceLAB (https://github.com/JouleCai/geospacelab), a python package for managing and visualizing data in space physics (Cai et al., 2022)."
+- **https://doi.org/10.1029/2023JA032354.** Wang, X., Cai, L., Aikio, A., et al. (2024). Ionospheric Conductances Due To Electron and Ion Precipitations: A Comparison Between EISCAT and DMSP Estimates. *JGR Space Physics*, 129(2). Open Research: "The open source Python package GeospaceLAB is used to search for EISCAT-DMSP conjugate events and to visualize the data (Cai et al., 2022)."
+- **https://doi.org/10.3847/1538-4357/ad307a.** Venugopal, I., Thampi, S. V., Bhaskar, A., & Venkataraman, V. (2024). Enhanced Oxygen Ion Outflow at Earth and Mars due to the Concurrent Impact of a Stream Interaction Region. *ApJ*, 966(1), 126. Read in the IOP open-access PDF. Figure 6 caption: "The plots are generated using the python package GeospaceLAB (Cai et al. 2022)."
+- **https://doi.org/10.1029/2024JA032819.** Cai, L., Aikio, A., Oyama, S., et al. (2024). Effect of Polar Cap Patches on the High‐Latitude Upper Thermospheric Winds. *JGR Space Physics*, 129(8). Read in the Uppsala University DiVA copy. Methods: "The open‐source Python package GeospaceLAB (Cai et al., 2022) is used to collect, analyze, and visualized the data in this study."
+- **https://doi.org/10.1029/2024GL110772.** Sorathia, K. A., Shumko, M., Sciola, A., et al. (2024). Identifying the Magnetospheric Drivers of Giant Undulations: Global Modeling of the Evolving Inner Magnetosphere and Its Auroral Manifestations. *GRL*, 51(16). Acknowledgments: "This research has made use of aurora‐asi‐lib (Shumko et al., 2022) and GeospaceLAB (Cai, 2024) open‐source Python packages to manage and visualize data in space physics."
+- **https://doi.org/10.1029/2024GL111246.** Katrougkalou, M. C., Kullen, A., Cai, L., Roth, L., & Zhang, Y. (2024). Transpolar Arcs Are Not Always Cusp‐Aligned: Evidence of HiLDA‐Aligned Arcs. *GRL*, 51(21). Methods: "The data were visualized with the help of GeospaceLAB (Cai et al., 2022)."
+- **https://doi.org/10.1029/2024GL111793.** Feng, H., Han, D., Teng, S., et al. (2024). In Situ Observational Evidence of the Polar Cap Arc at 1500 MLT (15MLT‐PCA) Associated With the Lobe Reconnection. *GRL*, 51(22). Results: "Figure 1d overlays the distribution of field-aligned current (FAC) from AMPERE, and the map was created using an open-source Python package called GeospaceLAB (Cai et al., 2022)."
+- **https://doi.org/10.1029/2025JA034422.** Mekuriaw, M. L., Aikio, A. T., Cai, L., et al. (2025). Comparison of F‐Region Ion Velocities Measured by Swarm Satellites and EISCAT Radars. *JGR Space Physics*, 130(10). Read in the Uppsala University DiVA copy. Data Availability Statement: "The open source package GeospaceLAB is used to check the conjugate events and visualize the EISCAT, DMSP, and AMPERE data (Cai et al., 2022)."
+- **https://doi.org/10.1029/2025GL118286.** Bag, T., & Singh, V. (2025). The Mother's Day Storm of 2024 Triggered the Strongest Nighttime Radiative Emission of the SABER Era. *GRL*, 52(20). Data availability: GeospaceLAB "is used for generating AMPERE field-aligned-current and TEC map".
+- **https://doi.org/10.1029/2025JA034495.** Cai, L., Aikio, A., Geethakumari, G. P., et al. (2026). Ionosphere‐Thermosphere Coupling in the Northern Polar Region During the May 2024 Geomagnetic Superstorm. *JGR Space Physics*, 131(2). Open Research: "The open source Python package GeospaceLAB is used to manage the data and generate the plots in this study".
+- **https://doi.org/10.1029/2026JA035276.** Kullen, A., Katrougkalou, M. C., Holmen, C., Thor, S., Cai, L., Roth, L., & Zhang, Y. (2026). IMF By and Dipole Tilt Control of the Auroral Cusp and Electron Aurora in the Dayside Polar Cap During Multiple Transpolar Arcs—A Statistical Study. *JGR Space Physics*, 131(8). Read in the ETH Research Collection copy (`https://doi.org/10.3929/ethz-c-000805988`). Availability Statement: "The DMSP SUSSI images, DMSP particle data and OMNI IMF measurements were processed and visualized using the Python package GeospaceLAB (Cai et al., 2022)." ("SUSSI" is the paper's spelling.)
+- **https://doi.org/10.1029/2026JA035472.** Katrougkalou, M. C., Kullen, A., Cai, L., Roth, L., & Zhang, Y. (2026). Dayside Polar Cap Aurora and Their Connection to NBZ Currents. *JGR Space Physics*, 131(8). Open Research: "The events have been processed with GeospaceLAB, a python package for managing and visualizing data in space physics (Cai et al., 2022) (https://github.com/JouleCai/geospacelab)."
+- **https://doi.org/10.1016/j.polar.2026.101443.** Nishino, M. N., Hosokawa, K., Cai, L., Hasegawa, H., Miyashita, Y., Zhang, Y., & Paxton, L. J. (2026). High-latitude dayside aurora (HiLDA) formation under strongly northward IMF and low Alfvén Mach number solar wind. *Polar Science*, 50, 101443. The version of record's text is unreachable (publisher page blocked; no ADS full text). The usage statement was therefore read in its ESS Open Archive preprint, `https://doi.org/10.22541/essoar.15002436/v1`, posted 2026-04-27, which Crossref links to this record (`is-preprint-of` / `has-preprint`). Its Data Availability Statement says the DMSP SSUSI, SSJ/5, SSIES and SSM-Boom data "were processed using GeospaceLAB v0.8.9, an open-source Python package for managing and visualizing space-physic data (Cai, 2021b; Cai et al., 2022)." The published paper is listed rather than the preprint, for three reasons: a searcher wants the published paper; the two are the same work; and a data availability statement naming the processing software is not text that peer review removes. The preprint is not listed separately.
+
+#### Weighed and not added
+- **https://doi.org/10.1029/2023SW003728** — not listed: its credited use is the context TEC maps of one figure and the supplement, beside a study of Fabry–Perot thermospheric winds. Oyama, S., Vanhamäki, H., Cai, L., et al. (2024). Thermospheric Wind Response to March 2023 Storm: Largest Wind Ever Observed With a Fabry‐Perot Interferometer in Tromsø, Norway Since 2009. *Space Weather*, 22(3). Data availability: "The open-source Python package GeospaceLAB (Cai et al., 2022) is used for generating Figure 4 and Figures S1–S5 in Supporting Information S1 with the TEC maps".
+- **https://doi.org/10.1029/2024JA033192** — not listed: GeospaceLAB performed one step, projecting the TEC maps into AACGM coordinates. Geethakumari, G. P., Aikio, A. T., Cai, L., et al. (2024). Total Electron Content Variations During an HSS/SIR‐Driven Geomagnetic Storm at High and Mid Latitudes. *JGR Space Physics*, 129(12). Read in the Virginia Tech repository copy. Data Availability Statement: "The TEC maps were projected in AACGM coordinate system using GeospaceLab".
+- **https://doi.org/10.1029/2024JA033574** — not listed: its credited use is the context TEC maps and auroral images, beside a study of Chinese Meridian Project neutral-wind observations. Wang, X., Aa, E., Chen, Y., et al. (2025). Midlatitude Neutral Wind Response During the Mother's Day Super‐Intense Geomagnetic Storm in 2024 Using Observations From the Chinese Meridian Project. *JGR Space Physics*, 130(4). Methods: "The open-source Python package GeospaceLAB is used to visualize GNSS TEC from the Madrigal dataset and DMSP/SSUSI LBHL auroral images (Cai et al., 2022)."
+- **https://doi.org/10.1016/j.jastp.2025.106555** — not listed: GeospaceLAB is credited with data access only, and only a fragment of the sentence was readable. Panasenko, S., Skipa, V., Aksonova, K., Bogomaz, O., & Domnin, I. (2025). Observations of traveling ionospheric disturbances over Ukraine during geospace storm using single GNSS receiver. *J. Atmos. Sol.-Terr. Phys.*, 274, 106555. The publisher's page is not reachable. ADS returns only a fragment of the methods sentence, cut off at its end: "We employed the open source GeospaceLAB Python framework ( Cai et al., 2022 ) to fetch data from various open-access databases an…". That much is a methods statement that the data the paper analyses were retrieved with GeospaceLAB.
+- **https://doi.org/10.1029/2025JA034562** — not listed: GeospaceLAB performed one step, projecting the TEC maps into AACGM coordinates. Geethakumari, G. P., Aikio, A. T., Cai, L., et al. (2026). Role of Large‐Scale Traveling Ionospheric Disturbances in the Positive Storm Phase Observed by the Millstone Hill Radar and GNSS TEC Measurements. *JGR Space Physics*, 131(1). Data Availability Statement: "The TEC maps were projected in AACGM coordinate system using GeospaceLAB (L. Cai, 2025)."
+- **https://doi.org/10.1029/2025JA034708** — not listed: GeospaceLAB visualized one DMSP particle dataset among the paper's sources. Wang, X., Aa, E., Wang, J., Cai, L., et al. (2026). Response of Thermospheric Neutral Density and Joule Heating to Intense Geomagnetic Storms Driven by Complex Interplanetary Structures. *JGR Space Physics*, 131(8). Open Research, the article's only mention: "The open source Python package GeospaceLAB (Cai et al., 2022) is used to visualize energetic precipitating ions and electrons onboard DMSP F16, F17, and F18 satellites."
+- **https://doi.org/10.1016/j.asr.2026.07.103** — not listed: a review whose only credit is a one-line acknowledgment. He, L., An, X., Zou, J., Yin, S., Wang, C., Du, W., & Zhao, Y. (2026). A review on mechanisms and characteristics of global ionospheric disturbances during the May 2024 super geomagnetic storm. *Advances in Space Research*, 78(7), 7546–7569. A peer-reviewed review article. Acknowledgments: "This study utilizes GeospaceLAB ( Cai et al., 2022 ) and gcmprocpy for data processing and visualization." The body is unreachable, but rule 5 accepts the acknowledgments as the place for this credit.
+- **https://doi.org/10.1051/swsc/2026018** — Iochem, P., et al. (2026), *J. Space Weather Space Clim.*, 16, 23. Acknowledgments: "The open source Python package GeospaceLAB (https://github.com/JouleCai/geospacelab) is used to search EISCAT campaigns and check the quicklook plots (Cai et al., 2022)." This is deliberate credit, but for finding and screening campaigns, not for producing the paper's results, so rule 5 does not fire. This is the closest call in the list; Wang et al. 2024 above, which also searches for events, is included because it also visualizes its data with the package.
+- **https://doi.org/10.1007/s10712-026-09953-8** — Baddeley, L., et al. (2026), *Surveys in Geophysics*, 47(6), a review. GeospaceLAB is named only as an example of a data package: "such as GeospaceLAB for thermosphere–ionosphere observations (Cai et al. 2022)." Rule 6.
+- **https://doi.org/10.3390/rs17203417** — Papini, E., et al. (2025), CSESpy, *Remote Sensing*, 17(20). GeospaceLAB is named only as a candidate for future integration, plus a bibliography entry (L'Aquila repository copy). Rule 6.
+- **https://doi.org/10.14201/adcaij.33385** — Rovetto R., C. A., et al. (2025), sea-turtle trajectory prediction, *ADCAIJ*, 14. A bibliography entry only. Rule 6.
+- **https://doi.org/10.1093/astrogeo/atae031** — Sanchez-Cano, B., et al. (2024), "A bigger broader Autumn MIST", *Astronomy & Geophysics*, 65(3). Crossref's abstract describes it as a report on a meeting, which is not an eligible publication type (rule 1). Its GeospaceLAB sentence was not readable (publisher page blocked; no ADS highlight), and the type alone decides it.
+- **Holmen & Wang, "Cusp Aurora Appearing at the Dayside tip of Transpolar Arcs - Dependence on IMF and Dipole Tilt"** — a KTH bachelor's thesis (Semantic Scholar CorpusId 271870862). It has no DOI, and its only link, `https://www.kth.se/polopoly_fs/1.1346131.1719310293!/KEx_Holmen%20_Wang.pdf`, returns 404, so it has no permanent public landing page (rule 1). Its text was not readable.
+- **https://doi.org/10.3390/atoms7010035** — Koepke, M. E. (2019), *Atoms*, 7(1), 35. A spurious ADS full-text match: the article predates GeospaceLAB and its text never names it.
+
+**Literature search (2026-12-10), from GeospaceLAB's first release (2021) on.**
+
+Queries:
+- ADS/SciX, all years: `full:"GeospaceLAB"`, `ack:"GeospaceLAB"`, `citations(doi:"10.3389/fspas.2022.1023163")`, and citations of the concept DOI `10.5281/zenodo.5377318` and of the three Zenodo software records ADS indexes (`2024zndo..10708338C`, `2025zndo..14645911C`, `2026zndo...5377318C`). Together these return the Field 14 paper, the three software records and 25 articles.
+- The Semantic Scholar and OpenAlex citation lists for the Field 14 paper. These add the Polar Science paper, the sea-turtle paper and the bachelor's thesis.
+
+Controls: a nonsense token returns 0 records, and `full:"pysat"` returns hits.
+
+Every article found is listed above, either as a value or as weighed and not added. The project's own files were searched too (see above).
 
 ### 28. Related Datasets (OPTIONAL)
 **Values:**
@@ -477,6 +568,8 @@ One award number is recorded per entry because an award title may have only one 
 - **cartopy** — proposed by the 2025-10-09 file. Tier A generic infrastructure (map projection/plotting); would be equally at home outside heliophysics. Excluded from both Fields 29 and 30.
 - **numpy, scipy, pandas, matplotlib, requests, beautifulsoup4, tqdm, natsort, toml, keyring, palettable, cython, h5py, netCDF4** — all `install_requires` entries, all generic scientific-Python or I/O plumbing. Being a dependency is not relatedness. Excluded.
 - A rejected Field 30 candidate was **not** relocated here; the same exclusion applies to both fields.
+
+**geopack is also vendored.** v0.15.0 adds a copy of the upstream geopack package under `geospacelab/wrapper/geopack/geopack/` (with its MIT `LICENSE`, Sheng Tian), read at `7591a5f`. `cs/_geo.py` still imports the installed `geopack` first and falls back to `geospacelab.wrapper.geopack`, and `setup.py` still requires `geopack>=1.0.12`, so the relationship recorded above is unchanged.
 
 ### 30. Interoperable Software (OPTIONAL)
 **Values:**
@@ -586,7 +679,7 @@ One award number is recorded per entry because an award title may have only one 
 - **International Monitor for Auroral Geomagnetic Effects** — `sources/fmi/image/ie/` (downloader, loader, `variable_config`) retrieves the IMAGE magnetometer network's electrojet (IE/IL/IU) indices from FMI. Unique row. Note the vocabulary also contains a same-acronym but entirely different mission, "Imager for Magnetopause-to-Aurora Global Exploration" (`SMWG/Observatory/IMAGE`); the two full names are wholly distinct, so recording the full name plus identifier removes any ambiguity. The NASA IMAGE mission is **not** supported by this software and is not listed.
 
 **Notes on the retained rows:**
-- **AMPERE** is recorded here, not in Field 31. AMPERE is an observatory-class entity — a network experiment, not an instrument — and its SPASE identity is an Observatory path, `https://spase-metadata.org/SMWG/Observatory/AMPERE`; the association therefore belongs in Related Observatories. It was previously carried in Field 31 against a row that had been mis-typed as an instrument, which put the association in the wrong field. GeospaceLAB reads the JHUAPL AMPERE fitted field-aligned-current product (`sources/jhuapl/ampere/{fitted,grd}`).
+- **AMPERE** is recorded here, not in Field 31. AMPERE is an observatory-class entity — a network experiment, not an instrument — and its SPASE identity is an Observatory path, `https://spase-metadata.org/SMWG/Observatory/AMPERE`; the association therefore belongs in Related Observatories. It was previously carried in Field 31 against a row that had been mis-typed as an instrument, which put the association in the wrong field. GeospaceLAB reads the JHUAPL AMPERE fitted field-aligned-current product through `sources/jhuapl/ampere/grd`; v0.15.0 restored its automatic download from `https://ampere.jhuapl.edu/services` (`jhuapl/ampere/downloader.py` and `grd/downloader.py` at `7591a5f`), which the previous release had disabled in favour of manual download. The `jhuapl/ampere/fitted/` module that v0.15.0 also adds only loads files the user supplies (see Field 4).
 - **Swarm** — the record's stored display name is `Swarm : ESA mission`, which is how the upstream SPASE registry names it. The odd punctuation is upstream-faithful and deliberately kept; the identifier `https://spase-metadata.org/CNES/Observatory/CDPP-AMDA/SWARM` is the durable half of the value.
 - **CHAMP** is the only retained value whose `name` is not unique in the vocabulary (two rows: `SMWG/Observatory/CHAMP` and `IUGONET/Observatory/RISH/CHAMP/CHAMP`). Because live HSSI already binds it to a specific identifier and that identifier is carried through unchanged, no collision arises. Evidence: `sources/tud/champ/{dns_acc,wnd_acc}`.
 - **GRACE** — `sources/tud/grace/{dns_acc,wnd_acc}`. **GOCE** — `sources/tud/goce/{dns_acc,wnd_acc,dns_wnd_acc_v01}`. **SuperDARN** — `sources/superdarn/potmap`. **DMSP** — mission-level record covering the SSUSI, SSJ, SSIES and SSM products (see Field 31). **EISCAT** — umbrella record covering the Tromsø and Svalbard radars (see Field 31).
@@ -629,4 +722,4 @@ These concern systems outside this record and are noted for whoever maintains th
 
 1. **SPASE vocabulary gaps.** Three facilities this software genuinely supports cannot be represented: the EISCAT Svalbard Radar 32 m / 42 m antenna pair (representable only by asserting a distinction the software does not make); Poker Flat ISR and Resolute Bay ISR North (no radar record exists, only co-located magnetometer observatories); and GRACE Follow-On (`sources/tud/grace_fo/`), which has no record of any type. The Swarm accelerometer likewise has no instrument record. Worth reporting to SPASE.
 2. **Instrument display in HSSI.** Rendered HSSI output lists related instruments by name only. The Swarm instrument records share a name across the three satellites, so four names will each appear three times with no indication of the satellite. The stored identifiers are distinct; this is a display characteristic worth raising with the HSSI maintainers.
-3. **GeospaceLAB repository.** The README's built-in-data-sources table advertises `UTA/GITM/2DALL` and `UTA/GITM/3DALL`, which have never been shipped, and an `AMPEREDashboard` that is not implemented. `CITATION.cff` is stale at v0.5.10 / 2023-02-15 against a current release of v0.14.15. `visualization/plotly/ipanel.py`, `datahub.save_to_cdf` and `datahub.save_to_pickle` are unimplemented stubs.
+3. **GeospaceLAB repository.** The README's built-in-data-sources table advertises `UTA/GITM/2DALL` and `UTA/GITM/3DALL`, which have never been shipped, and an `AMPEREDashboard` that is not implemented. `CITATION.cff` is stale at v0.5.10 / 2023-02-15 against a current release of v0.15.0, and v0.15.0 has no git tag, GitHub release or Zenodo deposit. `visualization/plotly/ipanel.py`, `datahub.save_to_cdf` and `datahub.save_to_pickle` are unimplemented stubs. In v0.15.0 the eight `esa_eo/swarm/multimission` modules import facility objects that `esa_eo/swarm/__init__.py` does not define, so they cannot be imported (see Field 4).
