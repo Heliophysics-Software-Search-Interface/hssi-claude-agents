@@ -2,16 +2,20 @@
 
 **HSSI Software ID:** 7bd65217-fdbe-4945-a657-496a494fff48
 **Repository:** https://github.com/spacepy/spacepy
-**Source Revision:** cb983af96e06265dc35463e0d725a11eaf0682a6
-**Extraction Date:** 2026-08-12
-**Validation Date:** 2026-11-03
+**Source Revision:** 18ec3f7ba31c0a3df0cd991fb5c1bbc705543721
+**Extraction Date:** 2026-12-14
+**Validation Date:** 2026-12-14
 **Validation Status:** PASS
 
-**Scope note.** Evidence below is drawn from the pinned source revision (authored 2026-03-15, the
-newest commit on the repository's default branch), from the two reference publications, and from
-external authorities (Zenodo, ORCID, ROR). SpacePy's most recent public release remains **0.7.0**
-(2024-11-08); `pyproject.toml` at this revision declares `version = "0.8.0a0"`, which is an
-in-development marker and not a released version. Three questions were settled earlier and remain
+**Scope note.** Evidence below is drawn from the source revision above, the commit the
+`release-0.8.0` tag points at (authored 2026-12-11), from the two reference publications, and from
+external authorities (Zenodo, DataCite, ORCID, ROR, ADS). The default branch's one later commit,
+`a075441b`, only moves the version markers to the next development cycle (`0.9.0a0`). SpacePy's most
+recent public release is **0.8.0**, published 2026-12-12 (UTC). Fields whose evidence changed in the
+0.8.0 release were re-read at the new revision. The changes between the dossier's earlier source
+revision, `cb983af96e06265dc35463e0d725a11eaf0682a6` (a post-0.7.0 commit of 2026-03-15), and the tag
+were compared file by file, so evidence a section cites from a file those changes left untouched holds
+at the new revision as well. Three questions were settled earlier and remain
 settled: how the license is represented (Field 15), the author-name form for Brian Larsen (Field 6),
 and the exclusion of generic dependencies from Interoperable Software (Field 30). The reasoning for
 each is recorded in its own field.
@@ -28,14 +32,15 @@ each is recorded in its own field.
 https://doi.org/10.5281/zenodo.3252523
 
 Zenodo **concept** DOI, which always resolves to the newest release. It is the identifier the
-README badge and `CITATION.cff` both point at, and Zenodo's record for the 0.7.0 release
-(10.5281/zenodo.14057789) names it as its `conceptdoi`. The version-specific DOI is deliberately
+README badge and `CITATION.cff` both point at, and Zenodo's record for the 0.8.0 release
+(10.5281/zenodo.25109683), like the 0.7.0 record (10.5281/zenodo.14057789) before it, names it as its
+`conceptdoi`. The version-specific DOI is deliberately
 kept in Field 12 rather than here, so that this field does not go stale on each release.
 
 ### 3. Code Repository (MANDATORY)
 https://github.com/spacepy/spacepy
 
-### 4. Software Functionality (MANDATORY)
+### 4. Software Functionality (RECOMMENDED)
 - Coordinate Transforms
 - Coordinate Transforms: Magnetospheric
 - Data Processing and Analysis
@@ -105,6 +110,18 @@ subcategory under Mission-related or Servers and Environments, and neither paren
   when it is not supplied. This is a model driven by observational data, which is what the
   subcategory denotes.
 
+**The 0.8.0 release, read against this list.** It adds no capability outside the categories above and
+removes none of them. `spacepy.irbempy.trace_fieldline`, new in 0.8.0, returns the whole traced field
+line (GEO coordinates and the local field along it) from IRBEM's `trace_field_line2_1`, and two new
+external-field options, `TS07D2017` (the 2017 version of Tsyganenko and Sitnov 2007) and
+`T89CBOBERG` (T89c with the Boberg 1995 extension), are accepted by every `irbempy` entry point; both
+strengthen the Field-line Tracing and Empirical claims. `spacepy.pybats.IdlFile` now reads
+ASCII-formatted, multi-frame `.outs` files as it already read binary ones, and
+`spacepy.pybats.ram.PlasmaBoundary` reads its files again after a fix. The removals
+(`toolbox.timeout_check_call`, and `spacepy.plot.apionly`, which had no effect) and the deprecation of
+`pybats.NgdcIndex` touch no claimed category. The sandbox is still absent from `pyproject.toml`'s
+installed packages at the tag, so Data Assimilation stays rejected for the reason below.
+
 **Considered and not selected.**
 
 - *Data Processing and Analysis: Data Assimilation* — the `data_assimilation`, `radbelt` and
@@ -162,7 +179,7 @@ subcategory under Mission-related or Servers and Environments, and neither paren
   external codes (BATS-R-US, RAM-SCB, RIM, GITM, PWOM, DGCPM); the simulation itself is SWMF's.
   This is recorded instead as interoperability with SWMF in Field 30.
 
-### 5. Related Region (MANDATORY)
+### 5. Related Region (RECOMMENDED)
 - Earth Magnetosphere
 - Earth Inner Magnetosphere
 - Earth Outer Magnetosphere
@@ -222,7 +239,7 @@ it.
   inputs to the Tsyganenko-Sitnov external field model as a whole, not a tail-specific analysis
   capability, and the package has no magnetotail-specific module or diagnostic.
 - *Earth Magnetosheath* — the only sheath-adjacent reference is `Doc/source/omni.rst` explaining
-  that OMNI data are "propagated to Earth's bow shock nose", which describes the provenance of an
+  that OMNI processing "propagates the data to Earth's bow shock nose", which describes the provenance of an
   input dataset rather than a magnetosheath capability.
 - *Corona, Chromosphere, Photosphere, Solar Interior, Solar Environment, Heliosheath, and the
   per-planet magnetosphere terms (Jupiter, Saturn, Mars, Uranus, Neptune)* — no supporting code.
@@ -245,6 +262,8 @@ it.
   - **Author Identifier:** https://orcid.org/0000-0002-0590-1022
   - **Affiliation:** University of Michigan
     - Affiliation Identifier: https://ror.org/00jmfr291
+  - **Affiliation:** The University of Texas at Arlington
+    - Affiliation Identifier: https://ror.org/019kgqr73
 
 - **Author:** Brian Larsen
   - **Author Identifier:** https://orcid.org/0000-0003-4515-0208
@@ -323,9 +342,10 @@ it.
   - **Affiliation:** Los Alamos National Laboratory
     - Affiliation Identifier: https://ror.org/01e41cf67
 
-**Composition.** Eighteen authors, matching `CITATION.cff`, Zenodo's 18 creators for the 0.7.0
-release, and the citation block in `Doc/source/index.rst`. No author in those authoritative lists
-has been dropped.
+**Composition.** Eighteen authors, matching `CITATION.cff`, Zenodo's 18 creators for the 0.7.0 and
+0.8.0 releases (the two creator lists are identical), and the citation block in
+`Doc/source/index.rst`. None of those three sources changed in the 0.8.0 release, and no author in
+them has been dropped.
 
 **Name preservation (settled).** The middle-initial form **Brian A. Larsen** appears in Zenodo's
 creator list and in two places in the repository — `CITATION.cff:25-26` and the "To cite the code
@@ -341,6 +361,13 @@ one author name that *was* changed away from its stored HSSI value is Lutz Rasta
 for treating that case differently is recorded with his entry below.
 
 **Affiliations and identifiers established from primary sources, with their evidence.**
+
+- **Daniel T. Welling — University of Michigan, and The University of Texas at Arlington.** SpacePy's
+  own sources give Michigan: his `CITATION.cff` affiliation, his Zenodo creator affiliation, and his
+  `dwelling@umich.edu` address in `pyproject.toml`'s `maintainers`. His Person record in HSSI is shared
+  with the SWMF entry, whose dossier records The University of Texas at Arlington for him, and the
+  record carries both organizations. A stored affiliation on a shared record stays (Field 6 rule 17),
+  so both are listed here; nothing in SpacePy's sources contradicts either.
 
 - **Michael Hirsch — Boston University and Scivision, Inc.** His commit in this repository is authored under the
   GitHub account `scivision`, which independently corroborates the association. Scivision, Inc. has
@@ -391,7 +418,7 @@ for treating that case differently is recorded with his entry below.
   "Rastatter" that HSSI previously stored. Four sources support "Rastaetter": the registered name on
   his ORCID record (which carries "Lutz Rastatter" only as an other-name); the author name on each of
   his two commits here, one as `Lutz Rastaetter` from a `@nasa.gov` address and one as `RASTAETTER`;
-  and the spelling SpacePy's own documentation uses at `Doc/source/release_notes.rst:254`.
+  and the spelling SpacePy's own documentation uses at `Doc/source/release_notes.rst:295`.
 
   The repository spells it "Rastatter" in **two** places, and a future refresh will meet both:
   `CITATION.cff:55` (`family-names: Rastatter`) and `Doc/source/index.rst:53`
@@ -427,8 +454,8 @@ identity-aware union of the three authoritative sources — the stored HSSI auth
 `CITATION.cff`, and Zenodo's creators for the release. Commit history alone does not add an author,
 because the project curates its own credit list. The contributors below are recorded so a later
 refresh does not re-derive the question from the commit log. Together with the eighteen credited
-authors, they account for every distinct **commit-author** identity in the repository's history at
-this revision; the remaining identities all resolve to credited authors committing under more than
+authors, they account for every distinct **commit-author** identity in the repository's history up
+to the 0.8.0 tag; the remaining identities all resolve to credited authors committing under more than
 one name or address.
 
 - **Yiqun Yu — not added.** She has seven commits in this repository (five as `yiqun@lanl.gov`, two
@@ -456,11 +483,23 @@ one name or address.
   `Doc/source/publications.rst`: **Qusai Al Shidi** (`me@qalshidi.science`, one commit
   `455629088076fe65dee41618f1e55110cbae10c0`, 2025-08-22, "Fix `make install` line for cdf");
   **Macdara Ó Murchú** (`m4cd4r4@gmail.com`, two commits in March 2026 fixing a
-  `parse_filename_time` crash — one of which is the pinned source revision of this dossier);
+  `parse_filename_time` crash — one of which, `cb983af9`, was this dossier's source revision before
+  the 0.8.0 release);
   **Jaap Vermeulen** (`jaap@lanl.gov`, two build-system commits in 2017); **Scott E Lasley**
   (`slasley@umd.edu`, one 2016 commit removing a non-ASCII character that broke f2py); and
   **u117089** (an opaque identity with no email address, one 2011 commit whose message is signed
   "[SKM]", indicating Steve Morley applied it on their behalf).
+- **Commit authors first seen in the 0.8.0 release — not added**, for the same reasons: none is
+  named in `CITATION.cff`, `Doc/source/index.rst` or Zenodo's 0.8.0 creator list. **Ian DesJardin**
+  (`imdesjardin@gmail.com`, 13 commits dated 2025-08-22 to 2025-12-10, the ASCII multi-frame
+  `pybats.IdlFile` reader and its tests); **Sammy Dabbas** (`dabbassammy@gmail.com`, one 2026-07-05
+  commit fixing `irbempy.Shieldose2`, which the 0.8.0 release notes acknowledge with "Thanks Sammy
+  Dabbas" — an acknowledgment, which no author source turns into authorship); **billism** (a GitHub
+  noreply identity, three November 2026 commits speeding up the closest-time search in
+  `ctrans.convert_multitime`); **karlhillx** (one 2026-06-02 docstring fix); and **sapols** (two
+  February 2026 commits adding the PyHC Actions CI workflow, a CI-integration contribution). The
+  identity `mengel <mengel@lanl.gov>`, author of the `irbempy.trace_fieldline` commit that the
+  release notes credit with "Thanks Miles Engel", is the credited author Miles A. Engel.
 
   Note that the GitHub handle `spacecataz` (`dantwelling@gmail.com`) is **not** an uncredited
   contributor — it is one of Daniel T. Welling's several commit identities, and he is already a
@@ -512,8 +551,8 @@ SpacePy
 ### 8. Description (MANDATORY)
 SpacePy is a Python package for the space sciences that makes data analysis, modeling, and visualization easier. It supports obtaining OMNI and Qin-Denton data; reading and writing NASA CDF, HDF5, and JSON-headed ASCII; publication-quality plotting; superposed epoch, association, and bootstrap analyses; empirical plasmapause, magnetopause, Lmax, and radiation-belt models; coordinate and time conversion; IRBEM magnetic-field tracing and L-star calculations; IGRF; the LANLstar neural-network model; AE9/AP9 output; and PyBats analysis and visualization of SWMF, BATS-R-US, RAM-SCB, and GITM output.
 
-This wording is an accurate summary of the package at 0.7.0 and at the pinned revision; each
-capability it names is served by a module that ships in the release. One phrase deserves a note, so
+This wording is an accurate summary of the package at 0.8.0, as it was at 0.7.0; each capability it
+names is served by a module that ships in the release. One phrase deserves a note, so
 it is not later read as a claim about a module that no longer ships: "radiation-belt models" is
 served by `spacepy.ae9ap9` — which `Doc/source/capabilities.rst` describes as supporting "the AE9/AP9
 empirical radiation belt model" — together with the LANLstar neural-network L* model, both named
@@ -538,56 +577,74 @@ publication (SciPy 2010 Proceedings, published 2011); and GitHub's repository-cr
 - **Publisher Identifier:** https://zenodo.org
 
 ### 12. Version (RECOMMENDED)
-- **Version Number:** 0.7.0
-- **Version Date:** 2024-11-08
-- **Version PID:** https://doi.org/10.5281/zenodo.14057789
+- **Version Number:** 0.8.0
+- **Version Date:** 2026-12-12
+- **Version PID:** https://doi.org/10.5281/zenodo.25109683
 - **Version Description:**
 
 ```
 Please see the full release notes at https://spacepy.github.io/release_notes.html
 
-Binary wheels are now provided for Linux on 64-bit ARM, intended for Raspberry Pi.
-
 There are no changes to dependencies, minimum versions, or installation process with this release.
 
 ## New Features
-`help` now supports searching the documentation.
+`pycdf.CDF.leapsecond_lastupdated` was added to allow reading and setting the last update of the leapsecond table in a CDF.
 
-## Dependency requirements
-Numpy 2.0 is now fully supported. 
+`pybats.IdlFile` now reads ascii-formated .outs files and can switch between frames identically to binary counterparts. 
 
-Numpy and f2py are no longer required to build SpacePy.  Binary wheels are no longer tied to numpy or Python version.
-
-Sphinx 4.0 is now required to build the documentation; this is not a concern for most users.
-
-Support for Python 3.6 has been removed due to inability to test. Python 3.7 is the oldest supported Python; as a result, Astropy 2.0 is the oldest supported Astropy (if using Astropy).
+Added `irbempy.trace_fieldline`. Thanks Miles Engel.
 
 ## Deprecations and removals
-`toolbox.timeout_check_call` is deprecated as redundant to using `subprocess.check_call` with the `timeout` argument.
+`pybats.NgdcIndex` was deprecated.
 
-The `irbempy.irbempylib` module has been removed. This was the old internal interface to the IRBEM library and was not intended for public use.
+`toolbox.timeout_check_call` was removed.
 
-The `data_assimilation`, `radbelt`, and `spacepy_EnKF` modules have been moved to the "sandbox". These modules were undertested and minimally documented.
+`spacepy.plot.apionly` was removed.
 
 ## Major bugfixes
-`irbempy.find_Bmirror` now correctly returns one `Bmirr` per input pitch angle instead of ignoring all but the first.
+Reading and updating of the configuration file has been fixed. This should address issues with importing spacepy concurrently in multiple processes and threads.
+
+Several small issues in `ae9ap9` were fixed, relating to plotting and reading files with non-MJD timestamps.
+
+`irbempy.Shieldose2` no longer requires the trapped and solar (untrapped) proton spectra to have the same number of energy
+points. Thanks Sammy Dabbas.
+
+Fixed errors when trying to load `pybats.ram.PlasmaBoundary` files.
 
 ## Other changes
-Operations on `dmarray` which return a scalar value will now return a numpy array scalar rather than the base Python type. This is consistent with the behavior of `numpy.ndarray`. `dmarray` also supports assigning to its `dtype` and `shape`. Together these changes should make `dmarray` a much closer drop-in replacement for `numpy.ndarray`.
+The IGRF provided with SpacePy has been updated to the newly-released IGRF14.
 
-Warnings issued by SpacePy are now associated with the line of the calling code, not with the SpacePy code itself.
+The IRBEM library bundled with SpacePy has been updated to reflect the new version of IGRF along with recent updates and bugfixes. 
+
+The check for out-of-date leapseconds in `time` has been removed,.
 ```
 
-The description above is the full 0.7.0 release-notes text. An earlier version of this file carried a
-condensed paraphrase instead, which dropped the deprecations, the bugfix and the `dmarray` changes;
-the full text supersedes it and should be preserved intact rather than re-summarised.
+**Number.** `0.8.0` is the newest GitHub release (`release-0.8.0`, published 2026-12-12T01:25:46Z, not
+marked pre-release), the newest git tag in creation order, and the newest PyPI version (files uploaded
+2026-12-12, none yanked); `pyproject.toml` and `setup.py` at the tag declare `0.8.0`, and the tagged
+commit is on the default branch. The number is written bare, as the stored 0.7.0 was; the catalogue
+display `SpacePy - 0.8.0` prefixes the software name for presentation only. HSSI held 0.7.0
+(2024-11-08, `https://doi.org/10.5281/zenodo.14057789`) until the 0.8.0 release was recorded.
 
-**Version number form.** The number is `0.7.0`. The catalogue display `SpacePy - 0.7.0` prefixes
-the software name for presentation; the canonical version value remains the bare number.
+**Date.** 2026-12-12 is the UTC day the GitHub release was published, corroborated by the PyPI upload
+(2026-12-12T01:14Z) and the Zenodo deposit's `publication_date` (2026-12-12). The release notes heading
+reads "0.8.0 (2026-12-11)" and the tagged commit is dated 2026-12-11 19:49 -0500; both are the
+maintainers' local date, which in UTC is already 2026-12-12. A later refresh should not move the date
+back to the 11th.
 
-0.7.0 is the newest GitHub release (published 2024-11-08), the newest git tag (`release-0.7.0`), and
-the newest PyPI version. `pyproject.toml` declares `0.8.0a0`, an in-development marker, not a
-release.
+**PID.** Zenodo record 25109683 is the 0.8.0 deposit: its `version` is `release-0.8.0`, it carries
+`IsSupplementTo https://github.com/spacepy/spacepy/tree/release-0.8.0`, its `conceptdoi` is Field 2's
+`10.5281/zenodo.3252523`, and DataCite lists it under that concept's `HasVersion`.
+
+**Description.** The GitHub release's title is empty, so the description comes from the release body,
+with each kept item verbatim (only the line endings are normalised; the stray `,.` at the end and the
+line break inside the `Shieldose2` item are the release's own). Three items were trimmed as not
+user-facing: the `# 0.8.0 (2026-12-11)` heading, which repeats the version beside a local date that
+differs from the release date; "Mac binaries for x86_64 (Intel) are now built on ARM (Apple Silicon)
+under Rosetta.", a note on how the wheels are built; and "`spacepy_testing.add_build_to_path` was
+removed.", a helper in the test suite's `tests/spacepy_testing.py`, not in the installed package. Every
+other item is kept, including the pointer to the full release notes and the note that dependencies and
+installation are unchanged, as the 0.7.0 description kept them.
 
 ### 13. Programming Language (RECOMMENDED)
 - C
@@ -596,8 +653,11 @@ release.
 - Python 3.x
 
 Python is the primary language. C sources live in `spacepy/libspacepy`. The bundled, modified
-IRBEMlib (`spacepy/irbempy/irbem-lib-20241214-8279aa9`) is predominantly fixed-format Fortran 77 but
-uses Fortran 90 features such as `!`-prefixed line comments, so both dialects are listed. The
+IRBEMlib (`spacepy/irbempy/irbem-lib-20261127-b334492`, upstream IRBEM as of 2026-11-27, which 0.8.0
+bundles in place of the 2024-12-14 snapshot) is predominantly fixed-format Fortran 77 but uses
+Fortran 90 features such as `!`-prefixed line comments, so both dialects are listed. The IRBEM
+update in 0.8.0 adds one source file, `Tsyganenko89_Boberg.f`, also fixed-format, and the bundle still holds
+one C file. The
 project classifiers list "Programming Language :: C" and "Programming Language :: Fortran"; SoMEF's
 language detection likewise reports Python, C and Fortran. The later Fortran standards available in
 the controlled list (Fortran 2003, 2008, 2023) are not claimed — no evidence of those language
@@ -630,7 +690,7 @@ field empty, so the field is empty by decision, not by omission.
 **Standing recommendation:** add Python Software Foundation License 2.0 to HSSI's controlled license
 vocabulary; this field can then be populated correctly.
 
-**Do not adopt Zenodo's license value.** Zenodo's record for the 0.7.0 release states
+**Do not adopt Zenodo's license value.** Zenodo's records for the 0.7.0 and 0.8.0 releases state
 `{"id": "cc-by-4.0"}`. That is wrong for SpacePy — `LICENSE.md` is the PSF-derived Triad license —
 and it is a particularly easy error to import, because *Creative Commons Attribution 4.0
 International* does exist in HSSI's vocabulary and would be accepted without complaint. Any future
@@ -663,6 +723,7 @@ component, not to SpacePy as a whole.
 - Physics
 - Plasma
 - Plotting
+- Pyhc Package
 - Python
 - Radiation Belts
 - Reference Data
@@ -686,6 +747,12 @@ are **not** GitHub topics — they come from `pyproject.toml`'s `keywords`
 (`magnetosphere`, `plasma`, `physics`, `space`, `solar.wind`, `space.weather`,
 `magnetohydrodynamics`). All of these are already covered by the list above; `python3` was not
 added separately as a near-duplicate of `Python`.
+
+**`pyhc package` is included as the PyHC package marker** (Field 16 rule 15). SpacePy is listed in
+the PyHC registry's `_data/projects_core.yml`, and the README at the tag calls it "a core package of
+the Python in Heliophysics Community (PyHC)". Every PyHC package carries this exact keyword so that
+`keyword:"pyhc package"` finds them all; HSSI already stores it for SpacePy, though no SpacePy source
+lists it.
 
 **`Heliosphere` is included** because it is PyHC's own literal term for this package, it exists as a
 row in the live Keyword vocabulary, it expresses a concept none of the other keywords carries, and
@@ -774,7 +841,8 @@ exercises in code; if the documentation reference is ever updated, removal becom
   therefore an explicitly handled case, not an incidental one. The PyHC registry entry also carries
   the `csv` keyword.
 - **Other** — SWMF/BATS-R-US binary and ASCII `*.out`/`*.outs` output, RAM-SCB output, DGCPM, RIM,
-  PWOM and GITM files, and the AE9/AP9 text products.
+  PWOM and GITM files, and the AE9/AP9 text products. Since 0.8.0, `pybats.IdlFile` reads
+  ASCII-formatted multi-frame `.outs` files as fully as binary ones, which these values already cover.
 
 **IDL.sav is kept, on the second of two readings.** SpacePy itself never calls `scipy.io.readsav`,
 and no `.sav` handling exists in the package. The earlier basis for this value — a mention of `scipy.io.readsav`
@@ -817,8 +885,12 @@ deliberate.
 - Mac
 - Windows
 
-`pyproject.toml` classifiers list MacOS X, Microsoft Windows, POSIX and POSIX :: Linux, and CI runs
-on all three platforms. `Solaris` and `Other` are not claimed despite the generic POSIX classifier,
+`pyproject.toml` classifiers list MacOS X, Microsoft Windows, POSIX and POSIX :: Linux. The 0.8.0
+release publishes wheels for all three (`manylinux` x86_64 and aarch64, `macosx`, `win_amd64`), and
+the project's release scripts install and test those wheels on each
+(`developer/scripts/test_linux_wheels.sh`, `test_mac_wheels.sh`, `test_win_wheels.cmd`). The GitHub
+Actions CI (`.github/workflows/ci.yml`) runs on Ubuntu only, at the tag and at the earlier source
+revision alike; an earlier wording of this field said CI ran on all three platforms, which it did not. `Solaris` and `Other` are not claimed despite the generic POSIX classifier,
 as no evidence of testing or support on those platforms exists.
 `Operating System Independent` is inapplicable — SpacePy ships compiled C and Fortran components and
 platform-specific binary wheels.
@@ -829,8 +901,21 @@ platform-specific binary wheels.
 - x86-64
 
 The 0.7.0 release notes lead with "Binary wheels are now provided for Linux on 64-bit ARM, intended
-for Raspberry Pi"; macOS wheels cover Apple Silicon; x86-64 is supported across all three operating
-systems. `ppc64le`, `GPU`, `HPC or HEC`, `Sun (SPARC)`, `Other` and `CPU Independent` are not
+for Raspberry Pi", and 0.8.0 again publishes `manylinux` aarch64 and x86_64 wheels; x86-64 is
+supported across all three operating systems (`win_amd64` and the macOS x86_64 wheels too).
+
+**Apple Silicon arm64 is kept, with a caveat about 0.8.0.** 0.7.0 published a `macosx_11_0_arm64`
+wheel, and `Doc/source/install_mac.rst` at the tag still states that "Binary wheels are provided for
+both x86_64 (Intel) and 64-bit ARM (Apple Silicon, e.g. M1/M2/M3)" and that "ARM binaries are built on
+MacOS 12 (Monterey) on M2"; `DISTRIBUTE` documents the Apple Silicon build. The 0.8.0 release,
+however, published no arm64 macOS wheel on PyPI or on GitHub: its two macOS wheels are tagged
+`macosx_10_9_x86_64` and `macosx_11_0_x86_64`, and the extension modules in both are x86_64 binaries.
+The `macosx_11_0` wheel also bundles an arm64 `libcdf.dylib`, which points to a failed Apple Silicon
+build rather than a decision to drop the platform, and the release notes announce no such decision.
+On an Apple Silicon Mac, 0.8.0 installs from the source distribution or runs as x86_64 under Rosetta,
+and 0.7.0's arm64 wheel remains on PyPI. The row stands on the documented build (Field 21 rule 5). If
+a later release still publishes no arm64 macOS wheel, or the documentation stops claiming one, remove
+it. `ppc64le`, `GPU`, `HPC or HEC`, `Sun (SPARC)`, `Other` and `CPU Independent` are not
 claimed — no wheels, CI targets or documentation support them.
 
 ### 22. Related Phenomena (OPTIONAL)
@@ -865,8 +950,9 @@ reflects the vocabulary's coverage, not a gap in the software.
 ### 23. Development Status (RECOMMENDED)
 Active
 
-Commits continue through March 2026 on the default branch; releases are ongoing; the PyHC registry
-rates SpacePy's Software Maturity as "Good". The `pyproject.toml` classifier
+The latest commit on the default branch is dated 2026-12-11 and the latest release, 0.8.0, was
+published 2026-12-12; the repository is not archived and no status badge or status statement
+overrides recency. The PyHC registry rates SpacePy's Software Maturity as "Good". The `pyproject.toml` classifier
 "Development Status :: 4 - Beta" describes API maturity rather than project activity and is not the
 basis for this value.
 
@@ -928,49 +1014,37 @@ the rejected one, so a later refresh does not reopen it.
 - **Award Title:** Enhancing Heliophysics Python Library Interoperability by Adapting Common Data Models
   - **Award Number:** 80NSSC21K0304
   - **Funder:** National Aeronautics and Space Administration
+- **Award Title:** Van Allen Probes Radiation Belt Storm Probe, Energetic particle, Composition, and Thermal plasma suite
+  - **Award Number:** 967399
+  - **Funder:** Johns Hopkins University Applied Physics Laboratory
+- **Award Title:** Parker Solar Probe Integrated Science Investigation of the Sun
+  - **Award Number:** 136435
+  - **Funder:** Johns Hopkins University Applied Physics Laboratory
 
 This field was previously empty on the basis that no award was documented; the reference
 publication's Funding section (quoted in full in Field 25) supplies one. It is the only support
 instrument in that statement for which the paper gives an actual award **title**, quoted there in
 full. The title is 85 characters, within HSSI's 128-character limit for an award name.
 
-**Other support instruments named in the same statement, not entered as awards.** The paper names
-each of the two JHU/APL contracts below by the mission or investigation it funded rather than by an
-award title, so no title was entered for them; the TODO after the list covers them. The third, the
-Los Alamos contract, is treated after that TODO. Their numbers are preserved here as durable evidence
-of how SpacePy was funded:
+**The two JHU/APL contracts.** The same Funding statement credits SpacePy development to two mission
+contracts issued by Johns Hopkins University Applied Physics Laboratory: contract **967399**, under
+NASA prime contract **NAS5-01072**, for the Van Allen Probes Energetic particle, Composition, and
+Thermal plasma (ECT) suite; and contract **136435**, under NASA prime contract **NNN06AA01C**, for the
+Parker Solar Probe Integrated Science Investigation of the Sun. The paper names neither by an award
+title, so each takes the source's own name for the program it funded (Field 26 rule 9, second
+option): these are descriptive titles, not official award titles, and should not be "corrected" to
+empty. Both are nested numbers, and the source does not say which one represents the award. The
+JHU/APL numbers are recorded because APL issued the contracts and is the funder recorded in Field 25.
+HSSI already held Award rows for both numbers, first recorded for dbprocessing, each with Johns
+Hopkins University Applied Physics Laboratory as funder and with the titles above, so this entry
+binds those rows and their stored titles. Recording `NNN06AA01C` instead was considered and rejected:
+it is the NASA prime of the Parker Solar Probe contract, and it would bind a row titled `National
+Aeronautics and Space Administration contract` with NASA as funder. HSSI listed only the
+`80NSSC21K0304` award until the 0.8.0 release was recorded, when these two were added.
 
-- Van Allen Probes RBSP Energetic particle, Composition, and Thermal plasma (ECT) suite —
-  JHU/APL contract **967399**, under NASA prime contract **NAS5-01072**.
-- Parker Solar Probe Integrated Science Investigation of the Sun —
-  JHU/APL contract **136435**, under NASA prime contract **NNN06AA01C**.
-- Los Alamos National Laboratory — United States Government contract **89233218CNA000001**
-  (DOE; LANL operated by Triad National Security, LLC).
-
-Note that two of these carry nested numbers (a JHU/APL contract under a NASA prime contract), so
-even the choice of which number represents "the award" is not determined by the source.
-
-**TODO for the next Updater — an award is missing from this dossier and HSSI:** the two JHU/APL
-contracts above, `967399` and `136435`, which the paper's Funding section (quoted under Field 25)
-credits with supporting SpacePy development; their funder is Johns Hopkins University Applied Physics
-Laboratory, recorded in Field 25 for exactly this reason. They were left out only because the paper
-names them by mission rather than by an award title, which Field 26 rule 9 does not treat as a bar:
-the source's own name for the award or program is its second option, after the funder's award record,
-and the descriptive label `<funder full name> grant` is the last, recorded here as not the official
-title. Which number stands for "the award" in these nested cases is a choice the source leaves open
-(note above); this dossier follows the JHU/APL numbers because Field 25 records JHU/APL as the funder
-and production's existing rows for them already use them. Production's Award rows (read 2026-11-03)
-already hold both numbers, each with Johns Hopkins University Applied Physics Laboratory as funder
-and the paper's mission name as its title, so attaching them reuses the rows and keeps those titles;
-among the visible production entries only dbprocessing lists them, so a change to either row would
-show on dbprocessing too. `NNN06AA01C` is the NASA prime of the Parker Solar Probe contract; choosing
-it instead would bind a production row titled `National Aeronautics and Space Administration
-contract` (funder NASA), which only PyThea lists. The stored list is the entry's complete set
-(rule 7), so the update sends the recorded `80NSSC21K0304` award with them. Adding them is a Field
-25/26 value change for the Updater's normal cycle, with the checks re-run first.
-
-The Los Alamos contract `89233218CNA000001` is not part of that TODO, and it is not omitted for lack
-of a title. It is the laboratory's own management-and-operating contract, an employer's institutional
+The Los Alamos contract `89233218CNA000001` (United States Government contract for Los Alamos
+National Laboratory, operated by Triad National Security, LLC for the Department of Energy) is not
+recorded, and not for lack of a title. It is the laboratory's own management-and-operating contract, an employer's institutional
 agreement of the kind Field 26 rule 3 excludes; dbprocessing declines to record the same contract as
 a government-rights notice rather than a research award for the software, and RAM-SCB calls it
 institutional support.
@@ -983,12 +1057,12 @@ institutional support.
 
 **Papers describing SpacePy.**
 
-- https://doi.org/10.25080/Majora-92bf1922-012 — Morley, S. K., Koller, J., Welling, D. T.,
-  Larsen, B. A., Henderson, M. G., & Niehof, J. T. (2011). SpacePy — A Python-based library of tools
-  for the space sciences. *Proceedings of the 9th Python in Science Conference (SciPy 2010)*, 67–72.
-- https://doi.org/10.3389/fspas.2022.1023612 — Niehof, J. T., Morley, S. K., Welling, D. T., &
-  Larsen, B. A. (2022). The SpacePy space science package at 12 years. *Frontiers in Astronomy and
-  Space Sciences*, 9.
+- https://doi.org/10.25080/Majora-92bf1922-00c — Morley, S. K., Welling, D. T., Koller, J., Larsen,
+  B. A., Henderson, M. G., & Niehof, J. T. (2010). SpacePy — A Python-based library of tools for the
+  space sciences. *Proceedings of the 9th Python in Science Conference (SciPy 2010)*, 67–72.
+- https://doi.org/10.5194/gmd-5-277-2012 — Welling, D. T., Koller, J., & Camporeale, E. (2012).
+  Verification of SpacePy's radial diffusion radiation belt model. *Geoscientific Model Development*,
+  5(2), 277–287.
 
 **Papers that use SpacePy, from the developers' own curated list.**
 
@@ -1022,9 +1096,10 @@ list and is authoritative for this field alongside `CITATION.cff`. Its opening s
 publications have been prepared using SpacePy. If you have published a paper using SpacePy, contact
 the SpacePy team to be added to this list", which is exactly the curation this field's definition
 asks for — publications that "describe, cite, or use the software that the software developer
-prioritizes". The first six entries above are the whole of its "Papers using SpacePy →
-Peer-reviewed papers" section; the seventh is the sole DOI-bearing entry in its "Papers using
-SpacePy → Other publications and presentations" section.
+prioritizes". The seven papers in the second list above are the whole of its "Papers using SpacePy →
+Peer-reviewed papers" section and the sole DOI-bearing entry in its "Papers using SpacePy → Other
+publications and presentations" section; that part of the page changed in 0.8.0 only by moving its
+links from `dx.doi.org` to `doi.org`.
 
 Author, title, year and journal agree between each DOI's registered metadata and the docs page. Two
 harmless discrepancies are worth recording so they are not mistaken for errors later: the docs page
@@ -1032,46 +1107,130 @@ gives the Jordanova et al. page range as 2687-2695 where the publisher registers
 OSTI record for the technical report lists two organizational "authors" (USDOE NNSA and Los Alamos
 National Laboratory) alongside the two human authors, Niehof and Morley, whom the docs page names.
 
-**The "Papers about SpacePy" section contributes nothing further, and that is a finding rather than
-an omission.** Its peer-reviewed subsection contains only the SciPy 2010 paper, already recorded
-above, and links to it by PDF rather than by DOI. Its "Other publications and presentations"
-subsection holds three items — the 2012 AGU abstract "Space Science with the SpacePy Toolkit", a 2010
-tri-fold, and a 2010 GEM Summer Workshop poster — none of which carries a DOI, so none is recordable
-in this field.
+**The SciPy 2010 paper is recorded by its own DOI, `10.25080/Majora-92bf1922-00c`.** Crossref
+registers that DOI as a `proceedings-article` titled "SpacePy - A Python-based Library of Tools for the
+Space Sciences" (pages 67–72), with the six authors above, and it resolves to the article page. The DOI
+this field held until the 0.8.0 release was recorded, `10.25080/Majora-92bf1922-012`, is the one
+`CITATION.cff` gives for the paper, but Crossref registers it as the whole `proceedings` volume,
+"Proceedings of the 9th Python in Science Conference", with no authors, and it resolves to the volume
+index. It had been kept because `CITATION.cff` published it; at the 0.8.0 tag the developers' own
+"Papers about SpacePy" list links the paper as `pdf <https://doi.org/10.25080/Majora-92bf1922-00c>` and
+the volume separately as `full proceedings <https://doi.org/10.25080/Majora-92bf1922-012>`, which
+settles which DOI is the paper's. `CITATION.cff` at the tag still gives `-012`; a later refresh should
+not restore it from there. The per-article PDF is at
+`https://proceedings.scipy.org/articles/Majora-92bf1922-00c.pdf` when the text is needed.
 
-The two package papers listed first are general references in `CITATION.cff` and in the README's
-BibTeX block. The 2022 article is additionally recorded as the Reference Publication (Field 14); it
-appears in both fields because it is both the preferred citation and a publication describing the
-software.
+**The 2022 Frontiers article is not listed here.** It is the Reference Publication (Field 14), and a
+paper recorded there is not repeated in this field (Field 27 rule 2). An earlier version of this field
+listed it in both, on the grounds that it is both the preferred citation and a paper describing the
+software; the rule supersedes that. Its arXiv preprint, `10.48550/arXiv.2208.10447`, is the same
+paper and is not listed either.
 
-**Reaching the 2011 article text.** The DOI recorded above, `10.25080/Majora-92bf1922-012`, is the
-one `CITATION.cff` publishes and is retained as the value; note, though, that it resolves to the
-volume index `https://proceedings.scipy.org/articles/proceedings-2010` rather than to the article.
-The legacy `conference.scipy.org/proceedings/scipy2010/morley.html` URL is still served, as a small
-stub reading "This content has moved" that carries a `meta http-equiv="refresh"` to a **different**
-DOI suffix, `https://doi.org/10.25080/Majora-92bf1922-00c`. That one lands on the specific article
-page `https://proceedings.scipy.org/articles/Majora-92bf1922-00c`, titled "SpacePy - A Python-based
-Library of Tools for the Space Sciences", with a per-article PDF at
-`https://proceedings.scipy.org/articles/Majora-92bf1922-00c.pdf`. Use that per-article PDF rather
-than the collected-volume PDF (`https://proceedings.scipy.org/articles/proceedings-2010.pdf`,
-article at pages 67–72) when the text is needed.
+**Welling, Koller & Camporeale (2012) is listed as the developers' own paper about SpacePy** (Field 27
+rule 3). Two of its authors are SpacePy authors, and its subject is SpacePy's `RadBelt` radial
+diffusion model, which it introduces as "a new, open-source version of the Dynamic Radiation
+Environment Assimilation Model (DREAM)" and verifies. That model is the `spacepy.radbelt` module,
+which 0.7.0 moved to the sandbox (see Field 4, Data Assimilation): the paper describes a component of
+SpacePy that is still in the repository but is no longer installed with the package.
+
+**The "Papers about SpacePy" section adds nothing beyond the SciPy 2010 paper.** Its peer-reviewed
+subsection contains only that paper. Its "Other publications and presentations" subsection holds three
+items — the 2012 AGU abstract "Space Science with the SpacePy Toolkit", a 2010 tri-fold, and a 2010
+GEM Summer Workshop poster — none of which carries a DOI or a permanent landing page, and the abstract
+is not an eligible publication type in any case.
+
+**Literature search (ADS/SciX, DataCite and Zenodo, 2026-12-14).** Titles and abstracts naming
+SpacePy, the developers' own records, and the papers acknowledging or mentioning SpacePy were searched.
+
+- *Widely used, so no user papers are added* (Field 27 rule 5). ADS indexes several dozen papers whose
+  acknowledgments name SpacePy and more than a hundred records that mention it in their full text, and
+  the newest entry in the developers' own list of users is from 2020. A list of further users would
+  tell a searcher nothing; the curated list above is kept as it stands (rule 7). Papers of 2026 whose
+  acknowledgments ADS indexes as naming SpacePy, weighed and not added on that ground, include Desta (2026, *Earth, Planets and Space*,
+  `10.1186/s40623-026-02569-7`), Desta, Strauss & Engelbrecht (2026, *JGR Space Physics*,
+  `10.1029/2025JA034564`) and Cribb et al. (2026, *Frontiers in Astronomy and Space
+  Sciences*, `10.3389/fspas.2026.1953664`).
+- *Weigel, Shih, Ringuette et al. (2026), "Coordinate Systems and Transforms in Space Physics: Terms,
+  Definitions, Implementations, and Recommendations for Reproducibility"* (*JGR Space Physics*,
+  `10.1029/2026JA035196`) compares coordinate-system definitions and their implementations in online
+  resources, software packages and journal articles, and names SpacePy in its full text. It is a
+  community paper about coordinate systems, not about
+  SpacePy, so it is not listed (rule 6), although one co-author, Albert Y. Shih, is a SpacePy author.
+- *Not eligible publication types* (rule 1): the AGU Fall Meeting abstracts "Space Science with the
+  SpacePy Toolkit" (2012, IN53C-1746), "SpacePy: Space Physics in the Scientific Python Community"
+  (2018, IN11B-0627) and "Increasing Heliophysics Python Library Interoperability Through Datamodel
+  Adapters" (2022, SH42E-2339); the 2014 Astrophysics Source Code Library record for SpacePy, which
+  is a software record; and Zenodo `10.5281/zenodo.10904473`, "SpacePy Cusp Energetic Particle example
+  data", a dataset for a tutorial in the separate `spacepy/examples` repository.
+
+**The DASH 2023 slide deck is considered and not listed.** Zenodo `10.5281/zenodo.8417509`, Morley &
+Niehof (2023), "SpacePy Coordinate Transformations: Capability, Approach, and Interoperability", is the
+developers' own presentation about SpacePy at the Data, Analysis, and Software in Heliophysics (DASH)
+2023 meeting, deposited as a five-slide `.pptx` described as "Overview slides for discussion session".
+Field 27 admits a slide deck only when it reads as a standalone document, and this one does not
+(decided 2026-12-14 after the slides were read): after the title slide, its four slides are bullet
+points on SpacePy's coordinate-transformation capability, its pure-Python and IRBEM backends,
+conversion to and from Astropy's `SkyCoord`, and SpacePy's sufficiency and distinction relative to
+Astropy, and the figure on its third slide is credited "Figure from Niehof et al., 2022", the
+Reference Publication (Field 14).
+A later refresh should not re-propose it.
 
 ### 28. Related Datasets (OPTIONAL)
-Not found
+- https://doi.org/10.48322/1shr-ht18
+- https://virbo.org/QinDenton
+- https://doi.org/10.17593/14515-74000
+- https://doi.org/10.17593/15031-54800
+- https://doi.org/10.5880/Kp.0001
+- https://doi.org/10.5281/zenodo.14733740
+- https://doi.org/10.5281/zenodo.14218973
 
-SpacePy consumes data from several external sources — the OMNI2 hourly database at SPDF, the
-Qin-Denton derived solar-wind database served by the Van Allen Probes ECT science operations centre,
-the USNO leap-second table, AE9/AP9 model output, and SWMF-family simulation output — but none of
-these is published with a dataset DOI that the repository cites, and the repository nowhere
-identifies a dataset as related to the software in the sense this field intends. The reference
-publication's Data Availability Statement points only to the article's supplementary material and
-names no dataset.
+| Entry | Dataset | How SpacePy reads it |
+|---|---|---|
+| `10.48322/1shr-ht18` | OMNI Hourly Data Set (NASA SPDF). Its SPASE record lists `https://spdf.gsfc.nasa.gov/pub/data/omni/omni_cdaweb/hourly/`, exactly the `omni2_url` default in `spacepy/__init__.py` | `spacepy.toolbox.update(omni2=True)` downloads it (`_get_cdaweb_omni2`); `spacepy.omni.get_omni(..., dbase='OMNI2hourly')` reads it |
+| `https://virbo.org/QinDenton` | Qin-Denton solar-wind and Tsyganenko-driver data (ViRBO, the Virtual Radiation Belt Observatory, which `Doc/source/omni.rst` names as maintaining it; no DOI, so ViRBO's dataset page, the link `omni.rst` itself gives) | `toolbox.update(omni=True)` fetches it from `qindenton_url` and `qd_daily_url`; `get_omni`'s default `dbase='QDhourly'` reads it, and it drives the empirical and Tsyganenko-field functions (Field 4, Data Guided) |
+| `10.17593/14515-74000` | Dst Index (World Data Center for Geomagnetism, Kyoto) | `spacepy.pybats.kyoto.fetch('dst', …)` → `KyotoDst` |
+| `10.17593/15031-54800` | AE Index (WDC Kyoto) | `kyoto.fetch('ae', …)` → `KyotoAe` |
+| `10.5880/Kp.0001` | Geomagnetic Kp index (GFZ Data Services) | `kyoto.fetch('kp', …)` → `KyotoKp`, retrieved through WDC Kyoto's Kp service; Kyoto's Kp page says the index has been derived and distributed by GFZ Potsdam since January 1997 |
+| `10.5281/zenodo.14733740` | TS07D Dynamic Coefficient Files (concept DOI; the deposit says the files "were formerly hosted on the Van Allen Probes Science Gateway") | `spacepy.irbempy.updateTS07Coeffs` downloads the dynamic coefficients the `TS07` external-field option needs from that gateway's `coeffs_v02/` tree; SpacePy ships the static shielding coefficients in `spacepy/data/TS07D/TAIL_PAR`, and the deposit carries a set of them as `TAIL_PAR.zip` |
+| `10.5281/zenodo.14218973` | IGRF-14 (International Association of Geomagnetism and Aeronomy) | `spacepy/data/igrf14coeffs.txt`, read by `spacepy.igrf`; the shipped file is byte-identical (MD5 `3606931c15c9234d9ba8e2e91b729cb0`) to the `igrf14coeffs.txt` in this release |
+
+**Why the field is no longer empty.** It was empty until the 0.8.0 release was recorded, on the
+reasoning that none of SpacePy's inputs is published with a dataset DOI that the repository cites. That
+is not the test: a dataset the software is built to read is related to it (Field 28 rule 3), and a
+coefficient file it ships is recorded at the exact release shipped (rule 4), whether or not the
+repository cites an identifier. Each entry above maps to a dedicated reader, downloader or shipped file.
+
+**Choices within the entries.** IGRF-14 has two releases under concept `10.5281/zenodo.14012302`:
+record 14012303 (2024-11-22) and record 14218973 (2024-11-25). Their `igrf14coeffs.txt` files are
+identical and they differ only in `IGRF14.shc`, which SpacePy does not ship, so the current release,
+14218973, is recorded; it is not the concept DOI, because rule 4 fixes the release shipped. The TS07D
+coefficients are recorded by the concept DOI, the series-level identifier of a deposit that adds
+versions. The Kp index is recorded by GFZ's DOI although SpacePy reads it from Kyoto, because GFZ
+produces the index that Kyoto's service lists.
+
+**Weighed and not recorded.**
+
+- *ASY/SYM indices* — `kyoto.fetch('sym', …)` → `KyotoSym` reads them, but the WDS data-DOI listing
+  for WDC Kyoto's `10.17593` prefix carries Dst, AE, Wp and one magnetotelluric dataset and no ASY/SYM
+  entry, and Kyoto's only ASY/SYM
+  page is its plot-and-output query service, not a dataset landing page.
+- *The USNO leap-second table* (`tai-utc.dat`, shipped in `spacepy/data/` and refreshed from
+  `leapsec_url`) and *the PSD database* (`psddata_url`, `http://spacepy.lanl.gov/repository/psd_dat.sqlite`)
+  — each is a single file with no DOI or dataset landing page.
+- *LANLstar's trained networks* (`spacepy/data/LANLstar/`) and *`SEA_epochs_OMNI.txt`* — files
+  SpacePy itself ships with no published identifier.
+- *NGDC-style index files* (`pybats.NgdcIndex`, deprecated in 0.8.0) — read from files the user
+  supplies; no dataset is fetched.
+- *AE9/AP9 and SWMF-family output* — model output the user generates, not a published dataset.
+- The reference publication's Data Availability Statement points only to the article's supplementary
+  material and names no dataset.
 
 ### 29. Related Software (OPTIONAL)
 - https://github.com/MAVENSDC/cdflib — pure-Python NASA CDF library; a same-purpose alternative to
   `spacepy.pycdf`, useful for distinguishing the two.
 - https://github.com/PRBEM/IRBEM — the IRBEM library, bundled in modified form under
-  `spacepy/irbempy/` and wrapped by `spacepy.irbempy`; a domain-specific dependency.
+  `spacepy/irbempy/` and wrapped by `spacepy.irbempy`; a domain-specific dependency. 0.8.0 bundles
+  the upstream repository as of 2026-11-27 (commit `b334492`).
 - https://github.com/spacepy/dbprocessing — companion data-processing framework from the same
   SpacePy organization.
 - https://github.com/sunpy/sunpy — sister heliophysics Python package; like SpacePy, a PyHC core
@@ -1203,7 +1362,7 @@ the observatory level. Field 31 stays empty.
 ### 33. Logo (OPTIONAL)
 https://raw.githubusercontent.com/spacepy/spacepy/cb983af96e06265dc35463e0d725a11eaf0682a6/Doc/source/_static/spacepy_logo.jpg
 
-The canonical logo asset in the repository, recorded as a raw URL pinned to the commit above rather
+The canonical logo asset in the repository, recorded as a raw URL pinned to the commit shown in the URL above rather
 than tracking the default branch — a branch reference breaks silently on any upstream rename, move or
 deletion, and a redesign should be recorded by a refresh rather than inherited unannounced. The PyHC registry points at
 the rendered documentation copy (`https://spacepy.github.io/_static/spacepy_logo.jpg`), which is the
