@@ -2,25 +2,30 @@
 
 **HSSI Software ID:** cf629d4b-a92c-4f53-9e6b-79248dc99489
 **Repository:** https://github.com/GFZ/SWVO
-**Source Revision:** dcade30361a1aac6babc47917eacd25eec662d8b
-**Extraction Date:** 2026-12-11
-**Validation Date:** 2026-12-11
+**Source Revision:** 25fa808984f172b11d1b51e367e7bfa613dd60fe
+**Extraction Date:** 2026-12-15
+**Validation Date:** 2026-12-15
 **Validation Status:** PASS
 
 ---
 
 ## Scope note — read this before interpreting the evidence
 
-1. **The pinned revision is the 1.3.0 release commit** (`dcade30`, "version: bump version 1.2.9 ->
-   1.3.0", the commit tag `1.3.0` points at), so every capability cited below is released code. The
-   record was first prepared at `1d95887`, six commits after 1.2.9. What `git log 1d95887..1.3.0` added
-   that the record reads: a SOLAR-1 solar-wind reader (`91b3783`, "feat: add solar1",
+1. **The pinned revision is the 1.3.1 release commit** (`25fa808`, "version: bump version 1.3.0 ->
+   1.3.1", the commit tag `1.3.1` points at), so every capability cited below is released code. Release
+   1.3.1 changed how the package loads, not what it does. Its one functional code change (`6ab8eec`,
+   #181) makes `swvo/io/__init__.py` import the reader subpackages on first access, through a new
+   `lazy-loader` dependency, instead of all at once when `swvo` is imported. The list of subpackages it
+   loads this way also names `symh`, which the 1.3.0 import list left out. The rest of `git log 1.3.0..1.3.1` is the
+   version bump, a CI fix and pre-commit dependency updates. No reader, data source, file format, output
+   or documentation page changed, so the sections that rest on those were not re-derived from 1.3.0, and
+   every line citation below holds at the pin.
+
+   Release 1.3.0 had changed more: a SOLAR-1 solar-wind reader (`91b3783`, "feat: add solar1",
    `swvo/io/solar_wind/solar1.py`); SWPC real-time-feed support for the ACE reader through a base class
    it shares with SOLAR-1 (`a8e91dd`, "Ace l1 lead time", `swvo/io/solar_wind/rtsw.py`), which also lets
    the combined solar-wind series keep the propagated L1 lead time past "now"; and a Kp fix (`0170395`,
-   "fix Niemegk API call") that lets the GFZ web service supply preliminary as well as definitive Kp. The
-   rest of the range is the version bump and automated pre-commit dependency updates. Sections whose
-   evidence that range did not touch were not re-derived; every line citation below holds at the pin.
+   "fix Niemegk API call") that lets the GFZ web service supply preliminary as well as definitive Kp.
 
 2. **The repository history predates the public project.** The first commit (`f817da5`, 2021-02-05,
    Ruggero Vasile) belongs to an internal GFZ GitLab project whose package was called `data_management`
@@ -94,14 +99,15 @@ SWVO has no software DOI. The no-DOI proof:
 - **Creator-keyed Zenodo search** (`metadata.creators.person_or_org.name:` and
   `…identifiers.identifier:`): `"Jhawar, Sahil"` → BibQuest (an unrelated tool), the EL-PASO software
   deposit (concept `10.5281/zenodo.20760790`, Field 29) and SWVO Test Data;
-  `"Sahil Jhawar"` → reuseify and GFZ/EL_PASO; `"Haas, Bernhard"` and Haas's ORCID → radiation-belt
+  `"Sahil Jhawar"` → reuseify and, when older versions are included, GFZ/EL_PASO;
+  `"Haas, Bernhard"` and Haas's ORCID → radiation-belt
   datasets and figures, EL-PASO Test Data, SWVO Test Data and PINE2025 (a plasmasphere-model software
   deposit, not SWVO); `"Vasile, Ruggero"` → a 2022 VTEC
   neural-network code deposit; `"Bianco, Stefano"` → that same deposit, PINE2025 and records of other
   people. None is a deposit of SWVO's code. Positive control: SWVO Test Data is returned by both the
   title route and the creator route; negative control: a nonsense creator name returns zero. The title
-  and creator searches were repeated for the 1.3.0 release (2026-12-11) and found no deposit of SWVO's
-  code.
+  and creator searches were last run on 2026-12-15, after the 1.3.1 release, and found no deposit of
+  SWVO's code.
 
 With no Zenodo DOI identifying the software, Field 11 falls to the repository host.
 
@@ -109,7 +115,7 @@ With no Zenodo DOI identifying the software, Field 11 falls to the repository ho
 https://github.com/GFZ/SWVO
 
 The clone's `origin` remote, the GitHub API (`full_name` `GFZ/SWVO`, `html_url`
-`https://github.com/GFZ/SWVO`, not archived, not a fork), `pyproject.toml:56` (`Homepage`),
+`https://github.com/GFZ/SWVO`, not archived, not a fork), `pyproject.toml:57` (`Homepage`),
 `CITATION.cff:13` (`repository-code`) and the PyHC registry `code:` all agree (rule 7). GitHub also
 serves the lower-case path `https://github.com/GFZ/swvo` as the same repository; the canonical
 `full_name` spelling is recorded.
@@ -471,7 +477,7 @@ corrected (rule 5): the README's `BSG: KpBGS` (`README.md:53`) is written `BGS: 
 
 **The SOLAR-1 line (rule 3).** Release 1.3.0 added a SOLAR-1 entry for the `SWSOLAR1` class to the
 README's solar-wind source list, between IMAP and OMNI (`91b3783`). HSSI held the 1.2.9 form of the
-section, without that line, until this update. The stored text was therefore an earlier revision of the
+section, without that line, until the 1.3.0 release update. The stored text was therefore an earlier revision of the
 project's own section missing a supported spacecraft source, so the project's current line is adopted in
 the README's position and every other word is kept.
 
@@ -526,35 +532,32 @@ names GFZ as the software's publisher or distributor (rule 3 needs such a statem
 is not the publisher). PyPI is a distribution channel, never the publisher (rule 6).
 
 ### 12. Version (RECOMMENDED)
-- **Version Number:** 1.3.0
-- **Version Date:** 2026-12-10
-- **Version Description:**
-  - fix solar wind variable handling
-  - Ace l1 lead time
-  - feat: add solar1
+- **Version Number:** 1.3.1
+- **Version Date:** 2026-12-14
+- **Version Description:** use lazy_loader to cut import times
 - **Version PID:** Not found
 
-**Number.** The newest release (rule 3): tag `1.3.0` (whose commit is the pin), GitHub release named
-`v1.3.0` (not a pre-release), PyPI `swvo` 1.3.0 (wheel `swvo-1.3.0-py3-none-any.whl` and sdist, neither
-yanked), and the declared version at the tag (`swvo/__init__.py`, `pyproject.toml:103`, `CITATION.cff`
-`version`). It replaces 1.2.9 (released 2026-10-16), which HSSI held until this update. Recorded without
-the `v`, as the tag, PyPI and package metadata write it, the form 1.2.9 was also stored in. Release
-history: 1.0.0, 1.1.0, 1.2.0–1.2.9 and 1.3.0, with pre-releases 1.2.2rc0–rc2 and 1.2.7rc0–rc1 that never
-count (rule 2); one tag is spelled `v1.2.6` while every other is bare. `1.2.9` is an ancestor of `1.3.0`.
+**Number.** The newest release (rule 3): tag `1.3.1` (whose commit is the pin), GitHub release named
+`v1.3.1` (not a pre-release), PyPI `swvo` 1.3.1 (wheel `swvo-1.3.1-py3-none-any.whl` and sdist, neither
+yanked), and the declared version at the tag (`swvo/__init__.py`, `pyproject.toml:104`, `CITATION.cff`
+`version`). It replaces 1.3.0 (released 2026-12-10), which HSSI held until this update. Recorded without
+the `v`, as the tag, PyPI and package metadata write it, the form 1.3.0 was also stored in. Release
+history: 1.0.0, 1.1.0, 1.2.0–1.2.9, 1.3.0 and 1.3.1, with pre-releases 1.2.2rc0–rc2 and 1.2.7rc0–rc1 that
+never count (rule 2); one tag is spelled `v1.2.6` while every other is bare. `1.3.0` is an ancestor of
+`1.3.1`.
 
-**Date.** GitHub release `published_at` 2026-12-10T09:28:44Z; the PyPI upload (09:29:09Z) and the tagged
-commit (2026-12-10 10:26 +01:00) fall on the same UTC day.
+**Date.** GitHub release `published_at` 2026-12-14T13:16:01Z; the PyPI upload (13:16:22Z) and the tagged
+commit (2026-12-14 14:15 +01:00) fall on the same UTC day.
 
-**Description.** The release body's "What's Changed" items (rules 13–15), trimmed whole, with each
-trailing "by @sahiljhawar in https://github.com/GFZ/SWVO/pull/N" credit dropped and the items' own words
-unchanged. Kept: the fix to how solar-wind variables are combined from several sources (#161, `e1201f8`),
-the ACE real-time lead-time change (#172, `a8e91dd`, which adds SWPC's real-time feed to the ACE reader
-and keeps the propagated L1 lead time in the combined series) and the new SOLAR-1 reader (#175,
-`91b3783`). Dropped: "Docs/add standalone presentation" (#163, a docs page) and the "Full Changelog"
-compare link (a pointer). The release title `v1.3.0` is only the tag, and `docs/changelog.rst` renders the
-GitHub releases rather than writing its own entries. "Ace l1 lead time" is terse, but rule 15 forbids
-rewording it and its subject (ACE, at L1) reads plainly to the site's audience, so rule 16 does not empty
-the description.
+**Description.** The release body's only "What's Changed" item (#181, `6ab8eec`), with its trailing "by
+@sahiljhawar in https://github.com/GFZ/SWVO/pull/181" credit dropped and its own words unchanged (rules
+13–15). It stays because a user notices it: `import swvo` no longer loads every reader and its
+dependencies at once, so it is changed behaviour rather than a refactor (rule 14). Although it names the
+library used, "cut import times" reads plainly without project context, so rule 16 does not empty the
+description. Dropped: the "Full Changelog" compare link (a pointer). The release title `v1.3.1` is only
+the tag, and `docs/changelog.rst` renders the GitHub releases rather than writing its own entries. The
+1.3.0 description (solar-wind variable handling, the ACE L1 lead time, the SOLAR-1 reader) belongs to
+that release and is not carried over (rule 10).
 
 **PID.** No Zenodo or other deposit of SWVO's code exists (Field 2), so no version DOI exists (rule 18).
 
@@ -801,18 +804,18 @@ Substorms have no row (their keyword is in Field 16).
 Active
 
 No successor pointer, archive flag, repostatus badge or status statement (rules 1–4). The software has
-stable releases on PyPI (1.0.0 through 1.3.0). The latest release, 1.3.0, is dated 2026-12-10, and the
-last commit on the default branch `main` (`93e2d50`, a dependency update) is dated 2026-12-11 — both
-within six months of the 2026-12-11 check (rule 6).
+stable releases on PyPI (1.0.0 through 1.3.1). The latest release, 1.3.1, and the last commit on the
+default branch `main` (`25fa808`, that release's version bump) are both dated 2026-12-14, within six
+months of the 2026-12-15 check (rule 6).
 
 ### 24. Documentation (RECOMMENDED)
 https://swvo.readthedocs.io/en/latest/
 
-The project's own Sphinx site (rule 3), named in `pyproject.toml:57` (`Documentation`), `CITATION.cff:14`
+The project's own Sphinx site (rule 3), named in `pyproject.toml:58` (`Documentation`), `CITATION.cff:14`
 (`url`), the README's Read the Docs badge, the GitHub repository `homepage`, PyPI's `project_urls` and the
 PyHC registry `docs:`, and built from `.readthedocs.yaml` and `docs/conf.py` in the pinned tree. It
-serves this package's documentation (page title "Welcome to swvo documentation! — swvo 1.3.0
-documentation" on 2026-12-11) and carries
+serves this package's documentation (page title "Welcome to swvo documentation! — swvo 1.3.1
+documentation" on 2026-12-15) and carries
 the README's installation section plus the API reference, the solar-wind example notebook, the
 changelog, pages on OMNI variables, SuperMAG indices and substorm catalogues, and a page embedding the
 project's talk slides (`docs/presentation.rst`). `/en/latest/` is the
@@ -913,13 +916,14 @@ its code (rule 4). Weighed and not added:
   of packages newly added to the PyHC ecosystem; a passing mention in a slide deck about the PyHC
   community, not about or using SWVO (rules 1 and 6).
 
-Literature search for the 1.3.0 release, 2026-12-11 (papers since the 2026-11-03 search): ADS
-`full:"SWVO"` returns only unrelated records that use the string; `full:"GFZ/SWVO"`,
-`full:"swvo.readthedocs"` and `ack:"SWVO"` return nothing; the ADS publication lists of Jhawar and Haas
-since 2026-11 hold the EL-PASO article and meeting abstracts (rule 1); OpenAlex `fulltext.search:SWVO`
-finds, among unrelated string matches, only SWVO Test Data (Field 28), the PyHC presentation and the
-VERB-3D preprint recorded above; Crossref and Semantic Scholar searches find nothing further.
-Controls: a nonsense token returns zero in ADS and OpenAlex, and `full:"EL-PASO"` finds the EL-PASO article.
+Latest literature search, 2026-12-15, after the 1.3.1 release (Semantic Scholar was last searched on
+2026-12-11): ADS `full:"SWVO"` returns only unrelated records that use the string; `full:"GFZ/SWVO"`,
+`full:"swvo.readthedocs"` and `ack:"SWVO"` return nothing; of Jhawar's and Haas's publications ADS dates
+since 2026-11, only the EL-PASO article is in this field's scope, and it is weighed above; OpenAlex
+`fulltext.search:SWVO` finds, among unrelated string matches, only SWVO Test Data (Field 28), the PyHC
+presentation and the VERB-3D preprint recorded above, which still has no version of record at Crossref;
+Crossref and Semantic Scholar searches find nothing further. Controls: a nonsense token returns zero in
+ADS and OpenAlex, and `full:"EL-PASO"` finds the EL-PASO article.
 
 ### 28. Related Datasets (OPTIONAL)
 - https://doi.org/10.48322/1shr-ht18
@@ -1013,7 +1017,7 @@ Considered and excluded: **sunpy** and **astropy** — used inside one reader fo
 no exchange);
 **xarray**, **netCDF4**, **mat73**, **scipy**, **numpy**, **pandas**, **matplotlib**, **requests**,
 **beautifulsoup4**, **wget**, **tqdm**, **rich**, **richpool**, **icecream**, **distance**,
-**python-dateutil** — Tier A or generic infrastructure (rule 1); **csem-midl** — a single-service client
+**python-dateutil**, **lazy-loader** — Tier A or generic infrastructure (rule 1); **csem-midl** — a single-service client
 library, whose relation is the exchange recorded in Field 30 (rules 3 and 5); **reuseify** — Sahil
 Jhawar's REUSE-compliance tool, a development dependency; similar-purpose PyHC tools — the project names
 no alternatives (rule 9); GFZ's downstream forecast systems named on the project's slides (KpML, PINE,
@@ -1065,7 +1069,7 @@ Magnetometer") and `…/CDPP-AMDA/DSCOVR/FC` ("PlasmaProbe").
 
 Note: **IMAP MAG and SWAPI** (read by `SWIMAP` from the I-ALiRT API, `swvo/io/solar_wind/imap.py:47-48`)
 are genuinely supported but omitted (rule 21): the vocabulary has no row for either instrument or for
-the IMAP observatory (checked 2026-11-03 and again 2026-12-11), so no substitution is possible (rule
+the IMAP observatory (last checked 2026-12-15), so no substitution is possible (rule
 20). Sweep: the name, abbreviation, identifier and definition columns for the token `IMAP`, for
 "Interstellar Mapping", `SWAPI` and `I-ALiRT`; the only `IMAP` hits are Interball spacecraft rows
 (`IMAP-3` magnetometers on Interball-2 and Interball-Auroral, an Interball-1 ion instrument). Controls:
@@ -1074,7 +1078,7 @@ once IMAP enters the vocabulary.
 
 Note: **SOLAR-1 MAG and SWiPS** (read by `SWSOLAR1` since 1.3.0, the magnetometer's Level 3 and the
 plasma sensor's Level 2 products, `swvo/io/solar_wind/solar1.py:80,87`) are genuinely supported but
-omitted for the same reason (rule 21): on 2026-12-11 no row matched `SOLAR-1`, `SOL-1`, `SWFO`,
+omitted for the same reason (rule 21): on 2026-12-15 no row matched `SOLAR-1`, `SOL-1`, `SWFO`,
 "Space Weather Follow", "Lagrange 1" or `SWiPS` in any of the four columns, for an instrument or for the
 spacecraft. A later refresh should re-check once SOLAR-1 enters the vocabulary.
 
