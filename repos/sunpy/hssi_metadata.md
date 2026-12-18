@@ -4,14 +4,16 @@
 **Repository:** https://github.com/sunpy/sunpy
 **Source Revision:** ed70935fa156a05f81926e4a2f4a0ea25dc37f36
 **Extraction Date:** 2026-08-13
-**Validation Date:** 2026-11-03
+**Validation Date:** 2026-12-18
 **Validation Status:** PASS
 **Scope note.** sunpy is a general-purpose solar-physics library whose instrument coverage lives in
 data-driven subpackages (`sunpy/map/sources/`, `sunpy/timeseries/sources/`, `sunpy/net/`) rather than
 in the README. Read the instrument, data-source and functionality evidence below as coming from those
 module trees at the pinned revision, not from project prose. Where a value here replaces or corrects an
 earlier one, the note records what the earlier value was and why it was superseded, so a later refresh
-does not re-propose it.
+does not re-propose it. sunpy releases from release branches, so the default branch's head runs ahead of
+the latest release; evidence read at a later revision than the Source Revision above (the release tag
+or the default branch's head) names that revision beside it.
 
 ---
 
@@ -25,10 +27,11 @@ does not re-propose it.
 - **DOI:** https://doi.org/10.5281/zenodo.591887
 - Source: Zenodo concept DOI covering all versions, cited as the software citation in `CITATION.rst`
   (`.. _Zenodo DOI: https://doi.org/10.5281/zenodo.591887`) and confirmed against the DataCite record,
-  which resolves and, read on 2026-11-02, reports `version: v8.0.1`, `publicationYear: 2026`.
-- The concept DOI is correct here rather than a version DOI: it always resolves to the newest release,
-  which is what a software-level persistent identifier should do. The v8.0.1 version-specific DOI is
-  recorded separately in Field 12 (Version PID), which is where a per-release identifier belongs.
+  which resolves and, read on 2026-12-18, reports `version: v8.0.1`, `publicationYear: 2026`.
+- The concept DOI is correct here rather than a version DOI: it always resolves to the newest
+  deposited release, which is what a software-level persistent identifier should do. A per-release
+  identifier belongs in Field 12 (Version PID); the current release, 8.0.2, has no deposit of its own,
+  so Field 12 carries none (see there).
 
 ### 3. Code Repository (MANDATORY)
 - **URL:** https://github.com/sunpy/sunpy
@@ -190,7 +193,12 @@ instrument's data *is*.
 
 
 ### 6. Authors (MANDATORY)
-- **SunPy Community** | Author Identifier: https://github.com/sunpy/sunpy/blob/main/CITATION.cff
+- **SunPy Community** *(organization author; no identifier)*
+  - *No identifier, and why:* Field 6 rule 25 identifies an organization author by its ROR, and ROR holds
+    no record for the SunPy Project or Community (a ROR affiliation match for `SunPy` returns nothing,
+    while `NumFOCUS` returns its record). A citation-file URL is not an author identifier. Earlier
+    versions of this file listed `https://github.com/sunpy/sunpy/blob/main/CITATION.cff` here, a value the
+    published record does not carry; do not restore it.
 
 1. **Stuart J. Mumford** | ORCID: https://orcid.org/0000-0003-4217-4642 | Aperio Software Ltd.
 2. **Nabil Freij** | ORCID: https://orcid.org/0000-0002-6253-082X | SETI Institute & Lockheed Martin Solar and Astrophysics Laboratory
@@ -541,14 +549,78 @@ instrument's data *is*.
 269. **Kevin Reardon**
 270. **Sabrina Savage**
 271. **Kolja Glogowski**
+272. **Pragyaan Gaur** | ORCID: https://orcid.org/0009-0009-4037-2478 | National Institute of Technology Agartala (https://ror.org/03swyrn62)
+273. **Bhuvan Somisetty** | ORCID: https://orcid.org/0009-0003-1932-1277 | Polaris School of Technology
+     - *Affiliation without identifier:* ROR has no record for the Polaris School of Technology (a ROR
+       v2 query and its affiliation matcher return only unrelated organizations, while the same query
+       set finds National Institute of Technology Agartala); the name is recorded without an identifier.
+274. **Eesh Saxena**
+275. **Harshvardhan Lokare** | ORCID: https://orcid.org/0009-0006-8650-2766
+     - *Name, ORCID and affiliation:* `.zenodo.json` gives the name `Harshvardhan Lokare` and the
+       identifier as the string `ORCID 0009-0006-8650-2766`, normalized here to the full URL; his commits
+       (`Harshwardhan <22harshavardhan22@gmail.com>`, GitHub account `Harshvardhan226510`) are mapped to
+       that name by this repository's `.mailmap`. The ORCID record's primary name is "Harshwardhan Lokare";
+       the project's spelling is recorded (Field 6 rule 12). No affiliation is recorded (rule 20): the
+       roster gives "NxtWave of Innovation in Advanced Technologies", which is neither the name of the
+       NxtWave Institute of Advanced Technologies nor any ROR record, and his ORCID employment names a
+       different institution, Ajeenkya DY Patil University (https://ror.org/02v423c65). Either may be
+       recorded once a source settles which institution he belongs to.
+276. **Ingo Michaelis** | ORCID: https://orcid.org/0000-0001-9741-4063 | GFZ Helmholtz Centre for Geosciences (https://ror.org/04z8jg394)
+     - *Identity:* the catalogue already holds this person under the same ORCID as an author of ApexPy;
+       his sunpy commits are by the GitHub account `ingomichaelis`, which this repository's `.mailmap`
+       maps to this name.
+277. **Karl M. Hill** | ORCID: https://orcid.org/0009-0002-6847-3368 | Jacobs (United States) (https://ror.org/05pmj3x43)
+     - *Name split and affiliation:* the ORCID record's structured name is given "Karl", family "Hill",
+       and it lists "Karl M. Hill" among its other names; the project's spelling is kept with the family
+       name the ORCID record gives. `.zenodo.json` gives the affiliation as "Jacobs, Chantilly, VA, USA",
+       and the ORCID record's current employment (from 2025) is Jacobs (United States), whose ROR display
+       name is recorded. His earlier employer, Science Systems and Applications at NASA Goddard Space
+       Flight Center (2017–2025), is not in the roster and is not recorded.
+278. **Mike German** | ORCID: https://orcid.org/0000-0002-5379-9173
+     - *Identity and name:* the catalogue already holds an identifier-less "Mike German" as an author of
+       PlasmaPy, whose `CITATION.cff` credits him with the GitHub alias `steps-re`; his sunpy commit
+       (749be0c1b, `mike@stepsventures.com`) is attributed by GitHub to the same account, so the two are
+       one person and his record takes the ORCID that `.zenodo.json` gives beside his name. The ORCID
+       record's primary name is "Michael German"; the stored and roster form "Mike German" matches the
+       project's source and is kept (rule 10).
+279. **Sahil Pojee**
+280. **Shaurya Mulik**
+281. **Shawn Polson** | ORCID: https://orcid.org/0000-0003-0619-5745
+     - *Identity:* the catalogue already holds this person under the same ORCID as an author of PlasmaPy
+       (GitHub account `sapols`, the account of his sunpy commit, dated 2026-08-27). The roster gives no
+       affiliation. His ORCID record lists the Laboratory for Atmospheric and Space Physics (Python in
+       Heliophysics Community, Tech Lead) with no start or end date, so it cannot be shown to cover the
+       period of his contribution and Field 6 rule 21 does not add it; none is recorded here. A dated
+       employment, or a project source naming the institution, would qualify it
+       (https://ror.org/01fcjzv38).
+282. **Soumyaranjan Dash** | ORCID: https://orcid.org/0000-0003-0103-6569 | National Solar Observatory (https://ror.org/00b9pg524)
+     - *Identity and ORCID source:* the roster gives the name alone. His sunpy commit is by the GitHub
+       account `sr-dash` (noreply address `51014191+sr-dash@users.noreply.github.com`), which owns the
+       repository of HelioFleet, an entry the catalogue credits to the Soumyaranjan Dash who carries
+       this ORCID (also an author of DKIST User Tools). The ORCID therefore comes from that existing
+       record, as Raphael Attié's does. A second, identifier-less "Soumyaranjan Dash" record exists in
+       the catalogue and serves no visible entry; this entry is bound to the identified record, not to it.
+     - *Affiliation source:* the roster gives none. His ORCID record lists the National Solar
+       Observatory (Brinson Postdoctoral Research Associate) from 2025 with no end date, which covers his
+       sunpy commit of 2026-08-20, so Field 6 rule 21 adds it with its ROR; no source conflicts with it
+       (rule 20). His earlier ORCID employment, the University of Hawai'i Institute for Astronomy
+       (2023–2025), ended before that commit and is not recorded.
 - Source: `CITATION.cff` names "The SunPy Community" as the group author, and the curated
-  `.zenodo.json` creator roster at revision ed70935 supplies the individual contributors and their
-  ORCIDs and affiliations, except where a note below records a different source. The `.zenodo.json` roster grew from 261 to 268 individuals since the
-  2026-06-10 extraction; the seven added entries (Jonas Sinjan, Herman le Roux, Aleksandr Burtovoi,
-  Yaocheng Chen, Giovanna Jerse, Daragh M. Hollman, Kumar Amityush) are numbers 262–268 above.
-  Nobody was dropped: every contributor recorded in the previous extraction is still present in the
-  current roster. With the "SunPy Community" group entry the full list is **272 author entries** —
-  the group author plus 271 individuals.
+  `.zenodo.json` creator roster supplies the individual contributors and their ORCIDs and
+  affiliations, except where a note below records a different source. The roster was read at revision
+  ed70935 for numbers 1–268 and at the default branch's head f652a3a9c1178e9767c3c4f540d58bb269fc4cb4
+  for numbers 272–282. The `.zenodo.json` roster grew from 261 to 268 individuals between the
+  2026-06-10 extraction and ed70935; those seven added entries (Jonas Sinjan, Herman le Roux,
+  Aleksandr Burtovoi, Yaocheng Chen, Giovanna Jerse, Daragh M. Hollman, Kumar Amityush) are numbers
+  262–268 above. At f652a3a9 it holds 279: the project added eleven contributors in its authorship
+  updates for the 8.1 release (pull requests #8956 and #9000, December 2026), recorded as numbers
+  272–282 in the roster's own order. They are authors at the default branch's head even though the
+  8.0.2 release, cut from the `8.0` branch, carries the unchanged ed70935 roster. The same updates
+  reorder a few existing creators (Simon Liedtke, Shane Maloney, Alasdair Wilson, Herman le Roux
+  among them); the stored order is kept and new authors are appended (Field 6 rule 29). Nobody was
+  dropped: every contributor recorded earlier is still present in the current roster. With the
+  "SunPy Community" group entry the full list is **283 author entries** — the group author plus 282
+  individuals.
 - **Numbers 269–271 (Kevin Reardon, Sabrina Savage, Kolja Glogowski) come from `CITATION.cff` alone**,
   and are recorded because the author list is the union of every authoritative source: HSSI's stored
   roster, this file, and `CITATION.cff`. Nobody is ever dropped for appearing in only one of them.
@@ -599,8 +671,9 @@ instrument's data *is*.
   name, "Technological University of the Shannon: Midlands Midwest". Departments, postal addresses and
   country suffixes are not part of these institutions' identities; do not restore the roster wording
   over any of the six. This is specific to these six entries; two further entries are covered by the
-  next note, and the general rule below governs the remainder of the roster, where the
-  `.zenodo.json` wording stands even when HSSI's organization row is named differently.
+  next note, Karl M. Hill's and Harshvardhan Lokare's own notes cover theirs, and the general rule below
+  governs the remainder of the roster, where the `.zenodo.json` wording stands even when HSSI's
+  organization row is named differently.
 - **Two further affiliations are recorded under their canonical institution names rather than the
   `.zenodo.json` wording, because the roster strings are alternate wordings of institutions this same
   author list already names in full.** Daniel F. Ryan's roster affiliation reads "University College
@@ -619,8 +692,7 @@ instrument's data *is*.
     institution, and it is not a correction waiting to be made. The Kharagpur ROR is cited here as
     evidence for the spelling only, not as a recorded affiliation identifier. Affiliations in this
     list are written as bare institution names except where a ROR is given in parentheses directly
-    after the name; the other identifiers on these lines are the authors' own ORCIDs and, for the
-    group author, its citation file.
+    after the name; the other identifiers on these lines are the authors' own ORCIDs.
   - *MSSL is a sub-unit of University College London, not a synonym for it.* The laboratory has no
     ROR record of its own, so an identifierless entry is its correct and complete form; do not invent
     an identifier for it. Neither should it be folded into University College London
@@ -636,8 +708,9 @@ instrument's data *is*.
   Differing institution names are the same story — HSSI's Organization table has its own canonical row
   names, which need not match the roster's wording, so a differently worded institution is not a
   correction waiting to be made. Where the roster supplies no affiliation, a blank entry here is the
-  complete and correct record, not a gap to fill from HSSI. Yaocheng Chen is the one deliberate
-  exception, for the reason given next.
+  complete and correct record, not a gap to fill from HSSI; an affiliation taken from the author's own
+  dated ORCID employment under Field 6 rule 21 (Soumyaranjan Dash's) is not filled from HSSI. Yaocheng
+  Chen is the one deliberate exception, for the reason given next.
 - **Yaocheng Chen's affiliation is a shared record, and the exception to the rule above.** The person
   already existed in HSSI under this same ORCID because another software entry lists them, and SunPy's
   own author addition is what produced the union now held: Korea Astronomy and Space Science Institute
@@ -733,44 +806,62 @@ instrument's data *is*.
 - Source: DataCite `publisher` for 10.5281/zenodo.591887.
 
 ### 12. Version (RECOMMENDED)
-- **Version Number:** v8.0.1
-- **Version Date:** 2026-10-09
-- **Version PID:** https://doi.org/10.5281/zenodo.23257912
+- **Version Number:** v8.0.2
+- **Version Date:** 2026-12-17
+- **Version PID:** Not found — no deposit exists for this release (see below)
 - **Version Description:**
-  - Fix bug in `sunpy.net.vso.vso.VSOClient` where unparsable times would cause a crash. Now unparsable times are replaced with a dummy value and the entry is masked, similar to how missing values are already treated.
-  - Fixed a bug that prevented our coordinates context managers from applying to threads spawned within them (e.g., for parallel processing).
-  - Fixed `sunpy.map.sources.SUITMap` modifying the `DATE-OBS` keyword rather than the `T_OBS` keyword used to construct the `.date` property.
-  - Fix debug logging so enabling it does not cause an error from the `sunpy.net.scraper.Scraper` due to `parse` using standard lib logging.
-  - Fixed `sunpy.map.GenericMap` occasionally returning properties such as `.wcs` built from out of date metadata. After editing `.meta`, accessing other attributes before `.wcs` could cause `.wcs` to be served from the cache rather than rebuilt.
-  - Fixed `sunpy.io.special.srs.read_srs` failing to read SRS files with both mixed-case column headers and sections containing `None`.
-- Source: the annotated tag `v8.0.1` (tagged 2026-10-08T21:37:47Z on commit
-  b97a28db6e47fbc38369fb49b59162fb7e310aee), the GitHub release `v8.0.1` (published
-  2026-10-09T08:05:01Z, not a pre-release), the PyPI upload of 8.0.1 (2026-10-08T22:06:26Z, not
-  yanked), and Zenodo record 23257912 (`version: v8.0.1`, `publication_date: 2026-10-09`,
-  `IsSupplementTo https://github.com/sunpy/sunpy/tree/v8.0.1`), whose parent is the concept DOI in
-  Field 2. Read on 2026-11-02; no later tag, GitHub release or PyPI upload exists.
-- **sunpy cuts its releases on release branches.** The `v8.0.1` commit sits on the `8.0` branch, cut
+  - Fixed a bug where calling `_repr_html_()` on a single-column `TimeSeries` raised a `TypeError`.
+  - Fixed `sunpy.net.fido_factory.UnifiedResponse.all_colnames` only returning column names from the first table in the response instead of all tables.
+  - Fixed `sunpy.map.GenericMap` silently ignoring a `unit` keyword argument passed to the constructor.
+  - Fixed incorrect WCS rotation matrices when coordinate axes use different angular units.
+  - Fixed `sunpy.physics.differential_rotation.differential_rotate` shifting the output of maps that do not cover the full disk by half a pixel on each axis.
+  - Fixed `sunpy.net.scraper.Scraper` to correctly handle local file URIs and URLs containing percent-encoded characters such as spaces.
+  - Lyra and NoRH timeseries data are now cast to small endian byte order on load to prevent a warning from pandas.
+  - Fixed a `TypeError` masking the original error when `sunpy.timeseries.TimeSeries` failed to download a URL and the server responded with an HTTP error (e.g. `urllib.error.HTTPError`), which cannot be re-created from a single message argument.
+- Source: the annotated tag `v8.0.2` (tagged 2026-12-17T16:37:58Z on commit
+  a6609dfa68ad688eaffb2b2113eaa748326b4303), the PyPI upload of 8.0.2 (2026-12-17T17:13:23Z, not
+  yanked; the same five `cp312-abi3` platform wheels, pure-Python wheel and sdist as 8.0.1), and the
+  `8.0.2 (2026-12-17)` section of `CHANGELOG.rst` at the tag. When this was read on 2026-12-18 the
+  project had published no GitHub release for `v8.0.2`, and the newest deposit under the concept DOI
+  (Field 2) was still the v8.0.1 record, Zenodo 23257912.
+- **sunpy cuts its releases on release branches.** The `v8.0.2` commit sits on the `8.0` branch, cut
   from `main` at the `v8.1dev` development marker (0429344b54992853f2ddbda1b093ea092e79f834), and is not
-  an ancestor of `main`. Release branches are normal here, so a release absent from `main`'s history
-  is still the current version. `main` after the release (edd0449c375ea109ec74bfe0f3fefc6781861e28,
-  2026-10-28) carries unreleased 8.1 work as towncrier fragments under `changelog/`; those are not
-  release notes, and nothing in them is recorded in any field until a release ships it.
-- **The date is the GitHub release's publication day**, which the Zenodo deposit shares. The release
-  was prepared the evening before: the 8.0.1 heading in `CHANGELOG.rst` reads `8.0.1 (2026-10-08)`,
-  and the tag and the PyPI upload both fall on 2026-10-08 UTC. Field 12 dates a release by its
-  published GitHub release, so 2026-10-09 stands; do not "correct" it to 2026-10-08.
-- **The description is the release's own Bug Fixes items, verbatim.** They are the six items under
-  "Bug Fixes" in the v8.0.1 release body, identical to the 8.0.1 section of `CHANGELOG.rst` at the tag.
-  The Sphinx roles and literals are written as markdown code spans (the leading `~` of a role is markup,
-  not a word) and each item's trailing pull-request link is dropped; the words are unchanged. Left out
-  whole as housekeeping a user does not meet: the Documentation item (corrected docstring parameter
-  names, #8705) and both Internal Changes items (expanded `METISMap` tests, #8683; removing the
-  deprecated `inplace` keyword of `pandas.DataFrame.sort_index` behind a `Pandas4Warning`, #8809).
-- **Supersedes v8.0.0 / 2026-06-30 / https://doi.org/10.5281/zenodo.21073705**, which HSSI held until
-  this update, together with a description of the 8.0.0 release. 8.0.1 is the bug-fix release of the
-  same 8.0 series, so that description does not carry over. Before 8.0.0, `v8.1dev` (a development
-  marker) and `v8.0.0rc1`/`v8.0.0rc2` (release candidates) were tagged; none is a release.
-- **Write the number as `v8.0.1`, with the leading `v` and no software-name prefix.** HSSI prefixes
+  an ancestor of `main`; it is a descendant of `v8.0.1`. Release branches are normal here, so a release
+  absent from `main`'s history is still the current version. On 2026-12-17 the project also tagged
+  `v8.1.0rc1` on the new `8.1` branch (a release candidate, uploaded to PyPI as `8.1.0rc1`) and
+  `v9.0dev` on `main` (a development marker); neither is a release (Field 12 rule 2), and `main`'s head
+  f652a3a9c1178e9767c3c4f540d58bb269fc4cb4 carries the unreleased 8.1 and 9.0 work. 8.0.2 is a newer
+  release of the current series, not a backport of a series the project has moved past: no 8.1.0 has
+  been released.
+- **The date is the tag's UTC day**, because there is no GitHub release to date it by; the PyPI upload
+  and the `CHANGELOG.rst` heading fall on the same day. If the project later publishes a GitHub
+  release for `v8.0.2`, its publication day becomes the date and the Zenodo deposit it triggers
+  becomes the Version PID — a correction of the same release, as happened with v8.0.1, whose release
+  was published the morning after its tag.
+- **The description is the release's own Bug Fixes items, verbatim.** They are the eight items under
+  "Bug Fixes" in the 8.0.2 section of `CHANGELOG.rst`, the release's only notes. The Sphinx roles and
+  literals are written as markdown code spans (a role's leading `~` or `.` is markup, not a word), the
+  last item's wrapped lines are joined, and each item's trailing pull-request link is dropped; the
+  words are unchanged, including the project's "small endian". Left out whole: the Documentation item
+  (documenting the inaccuracy of the synodic option of `sunpy.sun.models.differential_rotation`,
+  #8720), which is documentation housekeeping, and the Internal Changes item "Enable building Python
+  3.15 wheels" (#8930), a packaging chore — 8.0.2 ships the same `cp312-abi3` wheels as 8.0.1, which
+  already install on later Python versions, and the release adds Python 3.15 only to its classifiers
+  (Field 13).
+- **No Version PID.** A version DOI identifies exactly one release, and none exists for 8.0.2, so the
+  field is empty rather than carrying v8.0.1's DOI or the concept DOI.
+- **Supersedes v8.0.1 / 2026-10-09 / https://doi.org/10.5281/zenodo.23257912**, which HSSI held until
+  this update, together with the six bug-fix items of the 8.0.1 release. Before that it held v8.0.0
+  (2026-06-30, https://doi.org/10.5281/zenodo.21073705). `v8.1dev` (a development marker) and
+  `v8.0.0rc1`/`v8.0.0rc2` (release candidates) were tagged before 8.0.0; none is a release.
+- **What to check when 8.1.0 is released.** The 8.1 branch's towncrier fragments are not release notes,
+  and nothing in them is recorded until a release ships it. Those that bear on recorded fields:
+  `GenericMap` now inherits from `ndcube.NDCube` (Fields 29 and 30 already carry ndcube); new Fido
+  clients for Hinode SOT filtergraph and spectro-polarimeter data from the DARTS archive (Fields 17
+  and 31 already carry HTTP directories, mission-specific sources and Hinode SOT, which has no
+  sub-instrument rows); IGRF-14 as the default for the magnetospheric frames (Field 4 already carries
+  *Coordinate Transforms: Magnetospheric*); and GOES 19 added to the XRS client (Field 31).
+- **Write the number as `v8.0.2`, with the leading `v` and no software-name prefix.** HSSI prefixes
   the software name when it renders this field — the stored `SoftwareVersion.number` was `v7.1.2`
   while the record displayed `SunPy - v7.1.2`. The name and separator are added at render time and the
   `v` belongs to the value, so copying a rendered string back into this field would corrupt the record.
@@ -778,7 +869,8 @@ instrument's data *is*.
 ### 13. Programming Language (RECOMMENDED)
 - Python 3.x
 - C
-- Source: `pyproject.toml` (`requires-python = ">=3.12"`, classifiers for Python 3.11–3.14) and the C
+- Source: `pyproject.toml` (`requires-python = ">=3.12"`; classifiers for Python 3.12–3.15 and
+  `Python :: 3 :: Only` at `v8.0.2` and at `main` f652a3a9, where ed70935 listed 3.11–3.14) and the C
   extension under `sunpy/io/src/ana` built through `extension-helpers`. GitHub's language breakdown
   agrees on the two implementation languages by volume (Python ~2.50 MB, C ~77 kB).
 - GitHub also reports Xonsh, IDL and Shell. None is an implementation language: the IDL is a single
@@ -847,7 +939,7 @@ instrument's data *is*.
   values as these.
 - `pyhc package` is the PyHC package marker, which Field 16 rule 15 gives every official PyHC
   package, written exactly so. sunpy is listed in the PyHC registry's `_data/projects_core.yml` (as
-  `SunPy`; read 2026-11-02). HSSI held it before this dossier recorded it.
+  `SunPy`; read 2026-12-18). HSSI held it before this dossier recorded it.
 - `coronagraph`, `magnetogram`, `solar imaging` and `coronal holes` are recorded here although the
   earlier record omitted them, and each reuses a keyword row that already exists rather than minting a
   near-duplicate — the keyword list is an open vocabulary, where an unknown value is created rather
@@ -966,9 +1058,12 @@ instrument's data *is*.
 - x86-64
 - Apple Silicon arm64
 - Linux aarch64 or arm64
-- Source: the wheel targets in `.github/workflows/ci.yml` — `cp3{12,13,14}-manylinux*_x86_64`,
-  `cp3{12,13,14}-macosx_x86_64`, `cp3{12,13,14}-macosx_arm64`, `cp3{12,13,14}-win_amd64`, and
-  `cp3{12,13,14}-manylinux_aarch64` built on `runs-on: ubuntu-24.04-arm`.
+- Source: the wheel targets in `.github/workflows/ci.yml` at `v8.0.2` and at `main` f652a3a9 —
+  `cp{312,313,314,315}-manylinux*_x86_64`, `cp{312,313,314,315}-macosx_x86_64`,
+  `cp{312,313,314,315}-macosx_arm64`, `cp{312,313,314,315}-win_amd64`, and
+  `cp{312,313,314,315}-manylinux_aarch64` built on `runs-on: ubuntu-24.04-arm` (ed70935 built
+  `cp3{12,13,14}`). The 8.0.2 files on PyPI are `cp312-abi3` wheels for exactly these five
+  platform targets.
 - *Linux aarch64 or arm64* — the project publishes native aarch64 Linux wheels, which the earlier
   record did not reflect.
 
@@ -997,12 +1092,12 @@ instrument's data *is*.
 
 ### 23. Development Status (RECOMMENDED)
 - **Status:** Active
-- Source: the repostatus.org "Project Status: Active" badge in `README.rst`, present at `v8.0.1` and
-  at `main` edd0449c375ea109ec74bfe0f3fefc6781861e28, which is the project's own declaration and decides
-  the value; the v8.0.1 release on 2026-10-09; commits through 2026-10-28 on `main` (edd0449c3 is that
+- Source: the repostatus.org "Project Status: Active" badge in `README.rst`, present at `v8.0.2` and
+  at `main` f652a3a9c1178e9767c3c4f540d58bb269fc4cb4, which is the project's own declaration and decides
+  the value; the 8.0.2 release on 2026-12-17; commits through 2026-12-17 on `main` (f652a3a9 is that
   day's head); all six PyHC core quality ratings "Good"; `pyproject.toml` classifier
   `Development Status :: 5 - Production/Stable`; GitHub reports the repository as not archived
-  (read 2026-11-02).
+  (read 2026-12-18).
 
 ### 24. Documentation (RECOMMENDED)
 - **URL:** https://docs.sunpy.org
@@ -1023,8 +1118,16 @@ instrument's data *is*.
     SunPy's Data Downloader."
   - 2023 Frontiers 10:1076726, Funding — "WB, AS, and SM are supported by an award from the NASA
     Research Opportunities in Space and Earth Sciences (ROSES) Open-Source Tools, Frameworks, and
-    Libraries (OSTFL) program." OSTFL exists specifically to fund open-source scientific software, and
-    the three named recipients are sunpy maintainers, so this is development funding for sunpy itself.
+    Libraries (OSTFL) program." The sentence is phrased as support for three people, but the project's
+    own announcement of that award settles what it funds: the SunPy blog post "SunPy Awarded NASA
+    Grant" (sunpy.org, `posts/2021/2021-10-08_nasa_osftl_grant.rst`, dated 3 November 2021) says the
+    OSTFL proposal "Strengthening the Foundations of the SunPy Ecosystem" "sought funding for both the
+    core `sunpy` package and wider goals of the project", paying Albert Shih, Stuart Mumford and Will
+    Barnes — the paper's AS, SM and WB. That is development funding for sunpy itself (Field 26).
+  - NASA's other awards to the project, recorded in Field 26: the 2019 Heliophysics Data Environment
+    Enhancements grant announced in the SunPy blog post "SunPy awarded a NASA HDEE Grant" (5 June 2020)
+    as "awarded to a proposal submitted to support SunPy development", and the 2024 Heliophysics Tools
+    and Methods award whose proposal names "the core sunpy package" and its TimeSeries container.
   - NumFOCUS is additionally sunpy's fiscal sponsor, shown by the "Powered by NumFOCUS" badge in
     `README.rst` and stated in the 2023 paper: "The SunPy Project is sponsored by NumFOCUS".
   - Google's ROR display name is "Google (United States)"; the plain name used in the acknowledgment
@@ -1057,34 +1160,80 @@ instrument's data *is*.
   rather than a tokenization artifact).
 
 ### 26. Award Title (OPTIONAL)
-- **Award Title:** Improving the Usability of sunpy's Data Downloader
-- **Award Number:** Not found
-- Source: the 2023 Frontiers acknowledgments, which give the title in quotation marks — "We
-  acknowledge financial contributions from NumFOCUS for 'Improving the Usability of sunpy's Data
-  Downloader'". The 2020 paper describes the same grant in running prose ("from NumFocus for improving
-  the usability of SunPy's Data Downloader"); the 2023 quoted form is used because it is the award's
-  actual title. Neither paper gives an award number for it.
-- The NASA ROSES OSTFL award (Field 25) has no entry here yet. Neither paper states its title or
-  number (see the TODO below).
+- **Award Title:** Improving the Usability of sunpy's Data Downloader | **Award Number:** Not found | **Funder:** NumFOCUS
+- **Award Title:** Supporting and extending SunPy for the heliophysics community | **Award Number:** 80NSSC20K0724 | **Funder:** National Aeronautics and Space Administration
+- **Award Title:** Strengthening the Foundations of the SunPy Ecosystem | **Award Number:** 80NSSC22K1058 | **Funder:** National Aeronautics and Space Administration
+- **Award Title:** Unifying SunPy Analysis workflows across Solar and Heliospheric Data | **Award Number:** 24-HTM24-0010 | **Funder:** National Aeronautics and Space Administration
 
-**TODO for the next Updater — an award is missing from this dossier and HSSI:** the NASA ROSES
-Open-Source Tools, Frameworks, and Libraries (OSTFL) award that the 2023 Frontiers Funding statement
-credits to WB, AS and SM, funder the National Aeronautics and Space Administration (Field 25, which
-quotes the statement and treats it as development funding for sunpy itself). It was left out only
-because neither paper gives a title or number, which Field 26 rule 9 does not treat as a bar: the
-source's own name for the award or program is the second route, after the funder's award record, and
-the descriptive label `<funder full name> grant` the last, recorded here as not the official title.
-No award number is known, so nothing can bind by identifier, and an award sent without one binds an
-existing row whose name is the same (compared ignoring case). That closes the label route while no
-number is known: production's Award rows (read 2026-11-03) hold 14 rows named exactly
-`National Aeronautics and Space Administration grant`, each with its own number, and a title equal to
-Astropy's row `NASA ROSES-2020 E.7 Support for Open Source Tools, Frameworks, and Libraries`
-(`80NSSC22K0347`) would bind that one. Without a number the Updater needs the funder's award record
-or the source's own name. Field 25 reads the Funding statement, which is phrased as support for three
-authors, as development funding for sunpy itself, and this entry rests on that reading; a later pass
-that changes it changes this entry too. The stored list is the entry's complete set (rule 7), so the
-update sends the recorded `Improving the Usability of sunpy's Data Downloader` award with it. Adding
-it is a Field 25/26 value change for the Updater's normal cycle, with the checks re-run first.
+**Evidence for each award.**
+- *Improving the Usability of sunpy's Data Downloader* — the 2023 Frontiers acknowledgments give the
+  title in quotation marks: "We acknowledge financial contributions from NumFOCUS for 'Improving the
+  Usability of sunpy's Data Downloader'". The 2020 paper describes the same grant in running prose
+  ("from NumFocus for improving the usability of SunPy's Data Downloader"); the 2023 quoted form is
+  used because it is the award's actual title. Neither paper gives an award number for it.
+- *Supporting and extending SunPy for the heliophysics community* — NASA's 2019 Heliophysics Data
+  Environment Enhancements (HDEE) award to the project. The SunPy blog post "SunPy awarded a NASA HDEE
+  Grant" (sunpy.org, `posts/2020/2020-06-03_hdee_sunpy.md`, dated 5 June 2020) says the grant was
+  "awarded to a proposal submitted to support SunPy development" through ROSES-2019, with Jack Ireland as
+  PI and Andy Terrel of NumFOCUS as co-I, and that most of the code development would be done by a
+  developer hired through NumFOCUS. The title is the proposal's, from NASA's proposal record (ADS
+  `2019hdee.prop....8I`, Jack Ireland, NASA Goddard Space Flight Center; the record's publication field
+  reads "NASA Proposal ID. 19-HDEE19_2-0008"), whose abstract begins "The SunPy project provides basic infrastructure enabling solar and
+  heliospheric data analysis in the scientific Python environment. This proposal will support existing
+  SunPy functionality and extend it". The number is NASA's grant to NumFOCUS, 80NSSC20K0724
+  (USAspending, 2020-02-11 to 2023-02-10), whose description is that same opening sentence in capitals
+  with a citation inserted ("THE SUNPY PROJECT (SUNPY COMMUNITY ET AL. 2015) PROVIDES BASIC
+  INFRASTRUCTURE ENABLING SOLAR AND HELIOSPHERIC DATA ANALYSIS IN THE SCIENTIFIC PYTHON ENVIRONMENT.").
+  The match of proposal to grant rests on that text, the NumFOCUS recipient the blog post names, and
+  the timing; the grant number is recorded rather than the proposal number because it is NASA's
+  identifier for the award itself.
+- *Strengthening the Foundations of the SunPy Ecosystem* — the NASA ROSES OSTFL award that the 2023
+  Frontiers Funding statement credits to WB, AS and SM (Field 25). The SunPy blog post "SunPy Awarded
+  NASA Grant" (sunpy.org, `posts/2021/2021-10-08_nasa_osftl_grant.rst`, dated 3 November 2021) names
+  it: "As part of the NASA 'Open Source Tools, Frameworks, and Libraries' program, the SunPy proposal
+  'Strengthening the Foundations of the SunPy Ecosystem' has been funded for the next three years",
+  funding "both the core `sunpy` package and wider goals of the project". NASA's grant record is
+  80NSSC22K1058 (USAspending; recipient NumFOCUS, 2022-04-13 to 2025-04-12), described as
+  "STRENGTHENING THE FOUNDATIONS OF THE SUNPY ECOSYSTEM"; the blog post supplies the ordinary-case title
+  (Field 26 rule 10). Its start falls with the OSTFL grant Astropy received from the same ROSES-2020
+  call (80NSSC22K0347, to NumFOCUS, from 2022-03-01), and the post says the proposal was submitted in
+  January 2021.
+- *Unifying SunPy Analysis workflows across Solar and Heliospheric Data* — NASA's 2024 Heliophysics
+  Tools and Methods award, already recorded in the catalogue for ndcube under its NASA proposal ID
+  24-HTM24-0010, which is the identifier recorded here so the entry shares that record. NASA's proposal
+  record (ADS `2024htm..prop...10M`, Sarah Mueller, NumFOCUS, Inc.) states that the SunPy Project
+  "maintains several Python packages including the core sunpy package" and that the proposal "focuses
+  on expanding two key data containers, NDCube and TimeSeries" — sunpy's `sunpy.timeseries` — with
+  "targeted improvements to documentation, functionality, and interoperability of TimeSeries". The
+  proposal record names this software as a subject of the award, which qualifies it here as it
+  qualifies it for ndcube. No grant number is known for it (the ndcube dossier records the search).
+
+**How the NASA awards were found, and what was rejected.** The earlier record left the OSTFL award
+out because neither paper gives its title or number, and a descriptive `National Aeronautics and Space
+Administration grant` label sent without a number would have bound one of the catalogue's many rows
+of that name; a title equal to Astropy's `NASA ROSES-2020 E.7 Support for Open Source Tools,
+Frameworks, and Libraries` row would have bound Astropy's award. The grant records settle it instead.
+The search, run on 2026-12-18, covered USAspending's NASA grants whose description contains `sunpy`
+and ADS's NASA proposal records whose title contains `SunPy`. Besides the three NASA awards recorded
+above, it found:
+- `19-HDEE19_2-0018` (ADS `2019hdee.prop...18E`; grant 80NSSC20K0181 to the University Corporation for
+  Atmospheric Research), "SunPy support for multidimensional data and spectropolarimetric analysis" —
+  funds StokesPy, a separate affiliated package, and is recorded in the catalogue for StokesPy. Not
+  sunpy's.
+- `80NSSC25K7933` (Smithsonian Institution, 2025-06-01 to 2028-05-31), described as
+  "24-OSTFL24-0057 ENHANCING CONSISTENCY AND DISCOVERABILITY ACROSS THE SUNPY ECOSYSTEM" — a later OSTFL
+  award whose record names an ecosystem of packages rather than this package or the SunPy Project, whose
+  recipient is not the project's fiscal sponsor, and which no project statement describes. Not recorded;
+  a project statement that it funds sunpy would qualify it, under the title such a source gives.
+- `80NSSC21K0304` (Johns Hopkins University; adapters between SpacePy, NDCube/SunPy and HAPI data
+  models), `80NSSC20K0179` (Association of Universities for Research in Astronomy; a co-alignment
+  toolkit that relies on SunPy), `80NSSC19K1207` (Southwest Research Institute; an HMI
+  super-resolution module) and `80NSSC18K0027` (Lockheed Martin; SolarSoft support that engages with
+  SunPy) — each funds other software that uses or adapts sunpy, not sunpy.
+- The NASA Group Achievement Award to the SunPy development team (SunPy blog, 19 June 2024) is an honour,
+  not funding.
+
+These four awards are the entry's complete set of awards (rule 7).
 
 ---
 
@@ -1098,18 +1247,17 @@ it is a Field 25/26 value change for the Updater's normal cycle, with the checks
   solar data analysis" (The SunPy Community 2023, Frontiers in Astronomy and Space Sciences).
 - Source: the "Other SunPy publications" section of `CITATION.rst`, which lists exactly these three
   alongside the reference publication. At the pinned revision the list is exactly these three, and
-  all three DOIs resolve. `CITATION.rst` is unchanged at `v8.0.1` and at `main` edd0449c3.
+  all three DOIs resolve. `CITATION.rst` is unchanged at `v8.0.2` and at `main` f652a3a9.
 - **sunpy is widely used, so papers that merely use it are not listed** (Field 27 rule 5): a list of
   its users would tell a searcher nothing. Only publications about sunpy itself, or ones its citation
   guidance names, are candidates.
-- **Search for newer publications, run 2026-11-02 over entries since 2026-08-01.** ADS
-  `title:"sunpy"` returns nothing; ADS `abs:"sunpy"` (meeting abstracts excluded) returns two records;
-  Zenodo `title:sunpy` over publications from 2026-08-01 returns the v8.0.1 software deposit and one
-  poster. A nonsense title token returns 0 on both services. None is added:
+- **Search for newer publications, last run 2026-12-18 over entries since 2026-08-01.** ADS
+  `title:"sunpy"` and `abs:"sunpy"`, and Zenodo `title:sunpy`, each with a nonsense-token control. No
+  publication about sunpy appeared; the candidates considered and not added are:
   - https://doi.org/10.5281/zenodo.23059886 — Mansky, Inglis, Patel, Oien, Davey, Spencer and Ireland,
     "The Virtual Solar Observatory 2.0: New APIs, SunPy Integration and TAP Access" (poster, 2026). Its
     subject is the VSO 2.0 service. Its "SunPy client" is a `VSO2Client` imported from
-    `sunpy.net.vso2`, a module sunpy does not contain at `v8.0.1` or at `main` edd0449c3; the poster
+    `sunpy.net.vso2`, a module sunpy does not contain at `v8.0.2`, at `v8.1.0rc1` or at `main` f652a3a9; the poster
     builds on sunpy's `Fido` search and fetch, which is use (rule 5), not a publication about sunpy.
   - https://doi.org/10.1117/12.3104602 — Jerse et al., "From IDL to Python: a modular,
     standards-compliant re-engineering of the IBIS2.0 data-reduction pipeline" (SPIE, 2026). The IBIS
@@ -1117,6 +1265,9 @@ it is a Field 25/26 value change for the Updater's normal cycle, with the checks
   - https://doi.org/10.1007/978-3-031-36027-5_19 — Grycuk and Scherer, "Sun Magnetograms Retrieval
     from Vast Collections Through Small Hash Codes" (2023, newly indexed). A retrieval method whose
     abstract names sunpy; not about sunpy (rules 5–6).
+  - https://doi.org/10.1016/j.newast.2026.102554 — Shirke et al., "Analysis of solar flare and sunspots
+    on 4th Jan 2025 and their effects on space weather" (New Astronomy, 2026). A flare study whose
+    abstract names sunpy as a tool; use, not a publication about sunpy (rule 5).
 
 ### 28. Related Datasets (OPTIONAL)
 Not found
@@ -1239,7 +1390,7 @@ identifier is the de-duplication key. Grouped by platform, with the code evidenc
 - **Solar Ultraviolet Imager** — SPASE: https://spase-metadata.org/NOAA/Instrument/GOES/17/SUVI
 - **Solar Ultraviolet Imager** — SPASE: https://spase-metadata.org/NOAA/Instrument/GOES/18/SUVI
 
-**GOES XRS — `sunpy/timeseries/sources/goes.py` (`XRSTimeSeries`) and the `XRSClient`, whose supported list is `goes_number = [2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]`. The vocabulary contains XRS instrument rows for only four of those satellites, and all four are recorded. GOES 2, 6–12 and 16–18 have no XRS instrument row; their association is carried by the GOES observatory row in Field 32. The three GOES 13/14/15 rows share the name `Solar X-ray Sensor on GOES` and are distinguished only by identifier. The list is the same at `v8.0.1`. `main` after the release (edd0449c3) adds 19 to it, unreleased; the vocabulary has no GOES-19 XRS row (GOES 19 has only an observatory row and the SUVI row), so that addition changes nothing here when it ships unless such a row appears.**
+**GOES XRS — `sunpy/timeseries/sources/goes.py` (`XRSTimeSeries`) and the `XRSClient`, whose supported list is `goes_number = [2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]`. The vocabulary contains XRS instrument rows for only four of those satellites, and all four are recorded. GOES 2, 6–12 and 16–18 have no XRS instrument row; their association is carried by the GOES observatory row in Field 32. The three GOES 13/14/15 rows share the name `Solar X-ray Sensor on GOES` and are distinguished only by identifier. The list is the same at `v8.0.2`. `main` and the `v8.1.0rc1` release candidate add 19 to it, unreleased; the vocabulary has no GOES-19 XRS row (GOES 19 has only an observatory row and the SUVI row), so that addition changes nothing here when it ships unless such a row appears.**
 - **Solar X-ray Monitor on GOES 5** — SPASE: https://spase-metadata.org/SMWG/Instrument/GOES/5/XRS
 - **Solar X-ray Sensor on GOES** — SPASE: https://spase-metadata.org/SMWG/Instrument/GOES/13/XRS
 - **Solar X-ray Sensor on GOES** — SPASE: https://spase-metadata.org/SMWG/Instrument/GOES/14/XRS
