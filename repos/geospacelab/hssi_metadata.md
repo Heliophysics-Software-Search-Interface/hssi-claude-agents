@@ -4,11 +4,11 @@
 **Repository:** https://github.com/JouleCai/geospacelab
 **Source Revision:** 213bbc22d47a5254584581b06692cb7e2cb65d76
 **Extraction Date:** 2026-07-29
-**Validation Date:** 2026-12-10
+**Validation Date:** 2026-12-23
 **Validation Status:** PASS
 
-> **Field 12 is a bare version number.** The stored value is `v0.15.0`. Rendered HSSI output
-> prefixes it with the software name (`GeospaceLAB - v0.15.0`); that prefix is presentation
+> **Field 12 is a bare version number.** The stored value is `v0.15.1`. Rendered HSSI output
+> prefixes it with the software name (`GeospaceLAB - v0.15.1`); that prefix is presentation
 > only and is not part of the version metadata.
 
 ---
@@ -63,17 +63,17 @@
 
 **Evidence:**
 - *Coordinate Transforms* (+ *Ionospheric*, *Magnetospheric*): `geospacelab/cs/` defines `GEO`, `GEOD`, `GEOC` (spherical/Cartesian), `LENU` (local east-north-up), `AACGM`, `APEX`, dispatched by the public `cs.set_cs()`. Ionospheric: `_aacgm.py`, `_apex.py`, `Dataset.convert_to_APEX()` / `convert_to_AACGM()`, MLT/MLON mapping in the polar map panels. Magnetospheric: `geospacelab/wrapper/geopack/geopack.py` exposes `geogsm`, `gsmgse`, `smgsm`, `magsm`, `geomag`, `geigeo`, `gswgsm`, `geodgeo`, `sphcar` (GEO/GEI/MAG/SM/GSM/GSE).
-- *Data Processing and Analysis:Data Access and Retrieval*: 14 backend directories under `geospacelab/datahub/sources/`, of which 13 are active (cdaweb, esa_eo, fmi, gfz, isee, jhuapl, madrigal, ncei, nipr, superdarn, supermag, tud, wdc), each with `downloader.py` + `loader.py`, driven by `DataHub.dock()`. The fourteenth, `noaa`, contains only empty placeholder `__init__.py` files and is excluded throughout this record.
+- *Data Processing and Analysis:Data Access and Retrieval*: 14 backend directories under `geospacelab/datahub/sources/`, of which 13 are active (cdaweb, esa_eo, fmi, gfz, isee, jhuapl, madrigal, ncei, nipr, superdarn, supermag, tud, wdc), each with `downloader.py` + `loader.py`, driven by `DataHub.dock()`. v0.15.1 repaired one of them: `tud/downloader.py` (at `9038764`) now reads the TU Delft thermosphere server at `http://thermosphere.tudelft.nl/data`, whose directories (listed 2026-12-23) match the paths it builds for CHAMP, GOCE, GRACE and GRACE-FO; its Swarm download still fails (see Field 32). The fourteenth, `noaa`, contains only empty placeholder `__init__.py` files and is excluded throughout this record.
 - *Analysis*: `observatory/orbit/conjunction.py` (`conjunction_leo_to_site`, `calc_big_circle_distance`, `calc_el`, `calc_az`), `Dataset.get_conjunction_with_site()` (see `test/test_swarm/test_conjuctions.py`), `observatory/orbit/utilities.py::LEOToolbox.search_orbit_nodes` / `group_by_sector` / `trajectory_local_unit_vector`.
 - *Processing*: the `DataHub` / `Dataset` / `Variable` pipeline in `geospacelab/datahub/__init__.py`; post-load derivation hooks (`calc_lat_lon`, `add_GEO_LST`, `add_SC_sun_position`).
 - *Time Series Analysis*: `LEOToolbox.filter_by_time`, `smooth_along_track` / `smooth_savgol` (`scipy.signal.savgol_filter`), `Dataset.time_filter_by_range()`, automatic time-gap detection and adaptive time ticks in `visualization/mpl/axis_ticks.py`.
 - *Spectrogram* (processing) and *Spectrogram* (visualization): DMSP SSJ energy-channel spectrogram arrays are constructed in `datahub/sources/madrigal/satellites/dmsp/e/loader.py` (`ENERGY_CHANNEL_GRID` built from `CH_CTRL_ENER` half-spacing) and rendered by `TSPanel._retrieve_data_2d` / `overlay_pcolormesh`; EISCAT range-time-intensity quicklooks likewise.
-- *Data Processing and Analysis:2D Slices*: 2D field extraction and regridding via `toolbox/utilities/numpyarray.py::regridding_2d_xgaps` and `data_resample_2d`, producing the fixed-altitude 2D arrays that the polar map then renders. (Weakest of the retained values — see Notes.)
+- *Data Processing and Analysis:2D Slices*: 2D field extraction and regridding via `toolbox/utilities/numpyarray.py::regridding_2d_xgaps` and `data_resample_2d`, producing the fixed-altitude 2D arrays that the polar map then renders. (Weakest of the retained values.)
 - *Data Visualization* (+ *2D Graphics*, *Line Plots*, *Orbit Plots*): `visualization/mpl/` — `TSPanel.overlay_line` / `overlay_bar` / `overlay_pcolormesh`, `geomap/geopanels.py::PolarMapPanel.overlay_pcolormesh` / `overlay_contour` / `overlay_gridlines` / `overlay_coastlines` / `overlay_lands`; orbit: `overlay_sc_trajectory`, `overlay_cross_track_vector`, `overlay_sc_coloured_line`, `overlay_vectors`.
 
 **Further per-value evidence:**
 - *Data Processing and Analysis:Data Reduction* — `toolbox/utilities/binning.py` (`binning1d`, `binning1d_moving`), `numpyarray.py` (`data_resample`, `data_resample_2d`, `regridding_2d_xgaps`), `LEOToolbox.griddata_by_sector` / `griddata_by_sector_v2`, and the public `Dataset.gridding(...)` API with `along_track_binning_method='mean'`, `along_track_binning_step`, `y_grid_res`. Exercised end-to-end by `test/test_swarm/test_gridding.py` (`test_gridding_binning_FAC_TMS`, `test_gridding_interpolation_DNS_POD`). This is one of the capabilities added in the v0.12–v0.14 series.
-- *Data Processing and Analysis:Energy Spectra* — DMSP SSJ precipitating-particle products: `datahub/sources/madrigal/satellites/dmsp/e/loader.py` derives the energy-channel grid, and `variable_config.py` defines `JE_e`/`JE_i` ("Integrated energy flux of electrons/ions") and `E_e_MEAN`/`E_i_MEAN` ("Mean energy of electrons/ions"), plotted by `express/dmsp_dashboard.py`.
+- *Data Processing and Analysis:Energy Spectra* — DMSP SSJ precipitating-particle products: `datahub/sources/madrigal/satellites/dmsp/e/loader.py` derives the energy-channel grid, and `variable_config.py` defines `JE_e`/`JE_i` ("Integrated energy flux of electrons", "Integrated energy flux of ions") and `E_e_MEAN`/`E_i_MEAN` ("Mean energy of electrons", "Mean energy of ions"), plotted by `express/dmsp_dashboard.py`.
 - *Data Processing and Analysis:Field-line Tracing* — `wrapper/geopack/geopack.py::trace(xi, yi, zi, dir, rlim, r0, parmod, exname, inname)` with `step`/`rhand` RK integration, tracing through an external model (`t89`/`t96`/`t01`/`t04`) plus an internal IGRF field.
 - *Data Processing and Analysis:File Format Conversion* — downloaders retrieve one format and persist another: WDC Dst/AE/ASY-SYM fetch IAGA2002 ASCII then `save_to_netcdf()` (`datahub/sources/wdc/*/downloader.py`); the same ASCII-to-netCDF conversion is implemented for GFZ Kp/Ap, Hpo and SNF107, SuperDARN POTMAP, and SuperMAG indices/magnetometer.
 - *Data Processing and Analysis:Image Processing* — `datahub/sources/nipr/asc/tro_wmi/loader.py` reads all-sky camera JPG frames with `plt.imread` and extracts the 558 nm monochromatic channel; `tro_wmi/__init__.py::calc_lat_lon()` geolocates every image pixel by converting azimuth/elevation/range through `LENUSpherical` into GEO and then AACGM/APEX. DMSP SSUSI auroral images are gridded and regridded for map overlay (`overlay_pcolormesh(..., regridding=...)`).
@@ -92,8 +92,9 @@
 - *Coordinate Transforms:Mission-Specific* — `LEOToolbox.trajectory_local_unit_vector` and `overlay_cross_track_vector` build an along-/cross-track satellite frame, but it is a generic LEO-relative frame, not a mission- or instrument-specific frame (no SPICE kernels, attitude, or FOV modelling). Borderline; excluded as the more defensible call.
 - *Mission-related* (all subcategories) — GeospaceLAB is an independent analysis framework, not part of any mission ground system or science data pipeline.
 - *Servers and Environments* (all subcategories) — no Dockerfile, no MPI/`mpi4py`, no server or HPC job code.
-- *Modules added in v0.15.0 that do not work or add nothing new* (read at `7591a5fef077882d23039575e52491b64394d647`, the v0.15.0 code) — none adds a capability, so no field takes a value from them:
+- *Modules added in v0.15.0 that do not work or add nothing new* (read at `7591a5fef077882d23039575e52491b64394d647`, the v0.15.0 code; v0.15.1, `9038764763e4ae54142eb96432d9e1001f97d7d9`, changes none of them) — none adds a capability, so no field takes a value from them:
   - the ESA multi-mission thermosphere products `datahub/sources/esa_eo/swarm/multimission/{champ,goce,grace,gracefo}/{dns_acc,wnd_acc}` each import `champ_facility`, `goce_facility`, `grace_facility` or `gracefo_facility` from `esa_eo/swarm/__init__.py`, which defines only `swarm_facility`, so none of the eight can be imported (the TU Delft modules already provide CHAMP, GOCE, GRACE and GRACE-FO density and wind);
+  - `tud/goce/dns_wnd_acc/downloader.py` imports `Downloader` from `tud/downloader.py`, which defines only `TUDownloader`, so the module cannot be imported (`tud/goce/{dns_acc,wnd_acc}` provide the GOCE products; `dns_wnd_acc_v01` reads v01 files already on disk, but its automatic download fails the product check in `tud/downloader.py::_validate_product()`);
   - `esa_eo/swarm/l2daily/pc1_mag/__init__.py` is a copy of the TIX_TMS dataset (`'product': 'TIX_TMS'`, importing the `tix_tms` loader and downloader), not a Pc1 wave product;
   - `jhuapl/ampere/fitted/` only loads AMPERE fitted files the user supplies (`'allow_download': False`, no downloader, and constructor fallbacks still naming DMSP/SSUSI), adding nothing beyond the AMPERE support already recorded;
   - `cdaweb/dmsp/ssusi/sdrdisk/` repeats the JHUAPL SDR-disk reader (it imports the `jhuapl` loader and downloader) beside the existing `cdaweb/dmsp/ssusi/sdr_disk/`, and `cdaweb/dmsp/downloader.py` defines an `__init__` without `self`;
@@ -167,26 +168,24 @@
 ### 12. Version (RECOMMENDED)
 
 #### Latest Version
-- **Version Number:** v0.15.0
-- **Version Date:** 2026-12-09
-- **Version Description:** Not found
-- **Version PID:** Not found
+- **Version Number:** v0.15.1
+- **Version Date:** 2026-12-22
+- **Version Description:** Fix the connection to the TUDelft Thermosphere database (TOLEOS)
+- **Version PID:** https://doi.org/10.5281/zenodo.25513500
 
-**Source — a PyPI-only release.** PyPI lists `0.15.0` (`geospacelab-0.15.0-py3-none-any.whl` uploaded 2026-12-09T08:52:29Z, `geospacelab-0.15.0.tar.gz` 08:52:31Z), neither file yanked and not a pre-release, so it is a release under Field 12 rule 3 although nothing else records it: the repository has no `v0.15.0` tag and no GitHub release (the newest of each is still `v0.14.15`), and the Zenodo concept `5377318` has no deposit after `20439561` (v0.14.15), as DataCite's concept record confirms (`version: v0.14.15`).
+**Source:** GitHub release `v0.15.1` (published 2026-12-22T04:59:36Z, not a pre-release), on tag `v0.15.1`, which is commit `9038764763e4ae54142eb96432d9e1001f97d7d9` on `master`; its `geospacelab/__init__.py` declares `__version__ = "0.15.1"`. PyPI lists `0.15.1` (wheel uploaded 2026-12-22T04:45:36Z, neither file yanked), and every file in the sdist's `geospacelab/` tree is byte-identical to the tag. Other fields read for v0.15.1 cite `9038764`.
 
-**The code is on `master`.** The release is the `master` head `7591a5fef077882d23039575e52491b64394d647` (2026-12-09T08:41:26Z), whose `geospacelab/__init__.py` declares `__version__ = "0.15.0"` (the bump is in `1e0c32e`). Every one of the 546 files in the sdist's `geospacelab/` tree is byte-identical to that commit; the files under `geospacelab/` that the sdist leaves out are data files, notes, figures, a notebook and a `MANIFEST.in`, none of them a Python module. The repository therefore does not lag the release, and other fields read for v0.15.0 cite `7591a5f`.
+- **Number** — written with the `v` prefix the stored number has always carried (rule 3), as the tag writes it; PyPI writes `0.15.1`.
+- **Date** — the release's UTC day (rule 7). The PyPI upload, the tagged commit and the Zenodo deposit all fall on the same day.
+- **Description** — the release body verbatim, which is this one bullet without its list marker (rules 13–15). The release title is only the tag, and the repository keeps no changelog. "TOLEOS" is the release's own word; it appears nowhere in the code. The fix does not reach the Swarm products on that server (see Field 32), but the release's words are recorded as written.
+- **PID** — Zenodo record 25513500, the GitHub-integration deposit of this release: `version` `v0.15.1`, `isSupplementTo` `https://github.com/JouleCai/geospacelab/tree/v0.15.1`, and listed under `HasVersion` by the concept DOI (Field 2).
 
-- **Number** — written with the `v` prefix the stored number has always carried (rule 3), although PyPI writes `0.15.0`.
-- **Date** — with no release object and no tag, the release event is the PyPI upload: 2026-12-09 UTC (rule 7). The head commit, 11 minutes earlier, falls on the same UTC day.
-- **Description** — empty under rule 16. v0.15.0 has no release title, release body or changelog entry (the repository keeps no changelog), and the five commits from `v0.14.15` to `7591a5f` are titled `updates` and `update`. A summary composed from the diff would be a curator's account, which rule 15 never records; the v0.14.15 description is not carried onto the new number (rule 10).
-- **PID** — empty under rule 18: no Zenodo deposit exists for v0.15.0. The concept DOI is Field 2's value, never this one.
-
-HSSI held v0.14.15 (2026-05-29, PID `https://doi.org/10.5281/zenodo.20439561`, description from the v0.14.15 Zenodo/DataCite abstract) until this update.
-
-**For a later update:** if a `v0.15.0` tag, GitHub release or Zenodo deposit appears, fill the description from that release's own notes and the PID from the deposit, keeping the number and date (*Correcting the same release*).
+HSSI held v0.15.0 (2026-12-09, no description, no PID) until this update, and v0.14.15 (2026-05-29, PID `https://doi.org/10.5281/zenodo.20439561`) before that.
 
 #### Release history
-- Releases after `v0.11.0` (2025-06-13, PID `https://doi.org/10.5281/zenodo.15656924`): v0.12.0 (2026-01-30), v0.13.0 (2026-02-20), v0.14.0 (2026-05-18), v0.14.13 (2026-05-28), v0.14.14 and v0.14.15 (2026-05-29), each tagged and deposited on Zenodo; then v0.15.0 (2026-12-09), on PyPI only.
+- Releases after `v0.11.0` (2025-06-13, PID `https://doi.org/10.5281/zenodo.15656924`): v0.12.0 (2026-01-30), v0.13.0 (2026-02-20), v0.14.0 (2026-05-18), v0.14.13 (2026-05-28), v0.14.14 and v0.14.15 (2026-05-29), each tagged and deposited on Zenodo; then v0.15.0 (2026-12-09), on PyPI only; then v0.15.1 (2026-12-22), on GitHub, PyPI and Zenodo.
+- **v0.15.0 was a PyPI-only release.** Its files (uploaded 2026-12-09T08:52Z, not yanked) match commit `7591a5fef077882d23039575e52491b64394d647`, which declares `0.15.0`; no tag, GitHub release or Zenodo deposit for it was found (read 2026-12-10 and 2026-12-23). Fields that cite `7591a5f` were read at that code.
+- **Earlier tags are gone upstream.** On 2026-12-23 the GitHub repository offered `v0.15.1` as its only tag and only release; the tags and releases of earlier versions had been removed. Their commits remain on `master` and their Zenodo deposits remain, so compare against an earlier release by commit, not by tag.
 - `CITATION.cff` is stale at `version: 0.5.10` / `date-released: 2023-02-15` and is **not** the version source for this record. (Upstream repository observation.)
 
 ### 13. Programming Language (RECOMMENDED)
@@ -209,7 +208,8 @@ HSSI held v0.14.15 (2026-05-29, PID `https://doi.org/10.5281/zenodo.20439561`, d
 
 **Source:** DataCite `rightsList[0].rights` for the v0.14.15 DOI supplies this license and `rightsIdentifier: bsd-3-clause` under the SPDX scheme. Corroborated by the repository `LICENSE` file and `setup.py` (`license='BSD 3-Clause License'`).
 **SPDX Identifier:** BSD-3-Clause
-**Not GeospaceLAB's license:** the MIT `LICENSE` at `geospacelab/wrapper/geopack/LICENSE` ("Copyright (c) 2018 Sheng Tian", added in v0.15.0 at `7591a5f`) belongs to the vendored copy of the third-party geopack package (Field 29); the top-level `LICENSE` and `setup.py` are unchanged.
+**Not GeospaceLAB's license:** the MIT `LICENSE` at `geospacelab/wrapper/geopack/LICENSE` ("Copyright (c) 2018 Sheng Tian", added in v0.15.0 at `7591a5f`) belongs to the vendored copy of the third-party geopack package (Field 29).
+**Dropped classifier:** v0.15.1 removes `License :: OSI Approved :: BSD License` from `setup.py`. That is not a relicensing: `setup.py` keeps `license='BSD 3-Clause License'`, and the top-level `LICENSE` is unchanged at `9038764` and keeps the no-endorsement clause that makes it the 3-Clause text.
 
 ---
 
@@ -272,7 +272,7 @@ HSSI held v0.14.15 (2026-05-29, PID `https://doi.org/10.5281/zenodo.20439561`, d
 - `all-sky imager` — `datahub/sources/nipr/asc/tro_wmi/`.
 - `coordinate transformation` — `geospacelab/cs/` and the geopack transform wrappers.
 - `hapi`, `vires` — `datahub/sources/esa_eo/swarm/loader.py::load_from_HAPI` / `load_from_VirES`.
-- `pyhc package` — the PyHC package marker (Field 16 rule 15): GeospaceLAB is listed in the PyHC registry's `_data/projects.yml` (read 2026-12-10). HSSI already carries it; earlier versions of this record omitted it.
+- `pyhc package` — the PyHC package marker (Field 16 rule 15): GeospaceLAB is listed in the PyHC registry's `_data/projects.yml` (read 2026-12-23). HSSI already carries it; earlier versions of this record omitted it.
 
 **Dropped from the 2025-10-09 file (with reason):** `spaceweather` — a near-duplicate of the live keyword `space weather`, which is already present. Adding it would create a redundant vocabulary row.
 
@@ -369,7 +369,7 @@ HSSI held v0.14.15 (2026-05-29, PID `https://doi.org/10.5281/zenodo.20439561`, d
 **Source:** Repository, registry and PyHC evidence supports `Active` under the repostatus.org definition.
 
 **Evidence:**
-- **Dated anchors** — the last commit on the default branch `master` is `7591a5f`, 2026-12-09; the latest release is v0.15.0, uploaded to PyPI on 2026-12-09, preceded by v0.12.0 (2026-01-30), v0.13.0 (2026-02-20), v0.14.0 (2026-05-18), v0.14.13 (2026-05-28), v0.14.14 and v0.14.15 (2026-05-29). The repository is not archived, and the README carries no repostatus.org badge.
+- **Dated anchors** — the last commit on the default branch `master` is `9038764`, 2026-12-22; the latest release is v0.15.1, published 2026-12-22, preceded by v0.12.0 (2026-01-30), v0.13.0 (2026-02-20), v0.14.0 (2026-05-18), v0.14.13 (2026-05-28), v0.14.14 and v0.14.15 (2026-05-29), and v0.15.0 (2026-12-09). The repository is not archived, and the README carries no repostatus.org badge.
 - **`setup.py` classifier** — `Development Status :: 4 - Beta`, i.e. a usable released state (not `3 - Alpha`, which would suggest WIP). Actively updated: the classifier list now covers Python 3.12/3.13/3.14 and `python_requires='>=3.12'`.
 - **PyHC** — GeospaceLAB is listed in the PyHC *community* package registry with `software_maturity: Good`, and `community`, `documentation`, `testing`, `python3` and `license` all rated `Good`. The repository runs the `heliophysicsPy/pyhc-actions` PHEP 3 compliance and PyHC environment-compatibility workflows on every push and quarterly.
 
@@ -518,7 +518,7 @@ The record a later refresh needs: the ten core studies are all co-authored by Ge
 - **Holmen & Wang, "Cusp Aurora Appearing at the Dayside tip of Transpolar Arcs - Dependence on IMF and Dipole Tilt"** — a KTH bachelor's thesis (Semantic Scholar CorpusId 271870862). It has no DOI, and its only link, `https://www.kth.se/polopoly_fs/1.1346131.1719310293!/KEx_Holmen%20_Wang.pdf`, returns 404, so it has no permanent public landing page (rule 1). Its text was not readable.
 - **https://doi.org/10.3390/atoms7010035** — Koepke, M. E. (2019), *Atoms*, 7(1), 35. A spurious ADS full-text match: the article predates GeospaceLAB and its text never names it.
 
-**Literature search (2026-12-10), from GeospaceLAB's first release (2021) on.**
+**Literature search (2026-12-23), from GeospaceLAB's first release (2021) on.**
 
 Queries:
 - ADS/SciX, all years: `full:"GeospaceLAB"`, `ack:"GeospaceLAB"`, `citations(doi:"10.3389/fspas.2022.1023163")`, and citations of the concept DOI `10.5281/zenodo.5377318` and of the three Zenodo software records ADS indexes (`2024zndo..10708338C`, `2025zndo..14645911C`, `2026zndo...5377318C`). Together these return the Field 14 paper, the three software records and 25 articles.
@@ -674,7 +674,7 @@ Every article found is listed above, either as a value or as weighed and not add
 **Resolution:** As for Field 31, names are copied verbatim and records are matched by SPASE identifier rather than by name.
 
 **Per-value evidence:**
-- **Swarm Alpha / Bravo / Charlie** — `datahub/sources/tud/downloader.py` enumerates and asserts the complete constellation for the TU Delft accelerometer and precise-orbit-determination products: `_validate_sat_id()` line 155 sets `valid_sat_ids = ['A', 'B', 'C']` followed by `assert self.sat_id in valid_sat_ids`, and `_validate_product()` line 141 gates on `self.mission == 'Swarm' and self.sat_id in ['A', 'B', 'C']`. Per-satellite data is downloaded for each. The Swarm test suite makes 60 per-satellite instantiations (`sat_id='A'` ×39, `sat_id='C'` ×21), and the dual-satellite products `fac_tms_dual` / `fac_lls_dual` hard-code `sat_id='AC'`. These three records also carry the only per-satellite distinction visible in rendered HSSI output, since the Field 31 instrument records share names across satellites; and the Swarm accelerometer (`l2daily/dns_acc`, declared `'instrument': 'ACC'`) has no SPASE instrument record, so that support is representable only here.
+- **Swarm Alpha / Bravo / Charlie** — `datahub/sources/tud/downloader.py` enumerates and asserts the complete constellation for the TU Delft accelerometer and precise-orbit-determination products: `_validate_sat_id()` line 155 sets `valid_sat_ids = ['A', 'B', 'C']` followed by `assert self.sat_id in valid_sat_ids`, and `_validate_product()` line 141 gates on `self.mission == 'Swarm' and self.sat_id in ['A', 'B', 'C']`. At v0.15.1 (`9038764`) the automatic TU Delft download fails for Swarm: `_validate_mission_name()` sets `self.mission = 'Swarm'`, but the new `mission_dict` in the same file is keyed `'SWARM'`, so `search_from_http()` raises `KeyError`. TU Delft files already on disk still load, and the ESA Swarm products (Field 31) do not use this downloader, so all three rows stand. The Swarm test suite makes 60 per-satellite instantiations (`sat_id='A'` ×39, `sat_id='C'` ×21), and the dual-satellite products `fac_tms_dual` / `fac_lls_dual` hard-code `sat_id='AC'`. These three records also carry the only per-satellite distinction visible in rendered HSSI output, since the Field 31 instrument records share names across satellites; and the Swarm accelerometer (`l2daily/dns_acc`, declared `'instrument': 'ACC'`) has no SPASE instrument record, so that support is representable only here.
 - **SuperMAG** — `sources/supermag/{indices,magnetometer}` with `supermag_api.py`, `utilities.py` and the `SuperMAG_stations.dat` station list. Unique row.
 - **International Monitor for Auroral Geomagnetic Effects** — `sources/fmi/image/ie/` (downloader, loader, `variable_config`) retrieves the IMAGE magnetometer network's electrojet (IE/IL/IU) indices from FMI. Unique row. Note the vocabulary also contains a same-acronym but entirely different mission, "Imager for Magnetopause-to-Aurora Global Exploration" (`SMWG/Observatory/IMAGE`); the two full names are wholly distinct, so recording the full name plus identifier removes any ambiguity. The NASA IMAGE mission is **not** supported by this software and is not listed.
 
@@ -682,7 +682,7 @@ Every article found is listed above, either as a value or as weighed and not add
 - **AMPERE** is recorded here, not in Field 31. AMPERE is an observatory-class entity — a network experiment, not an instrument — and its SPASE identity is an Observatory path, `https://spase-metadata.org/SMWG/Observatory/AMPERE`; the association therefore belongs in Related Observatories. It was previously carried in Field 31 against a row that had been mis-typed as an instrument, which put the association in the wrong field. GeospaceLAB reads the JHUAPL AMPERE fitted field-aligned-current product through `sources/jhuapl/ampere/grd`; v0.15.0 restored its automatic download from `https://ampere.jhuapl.edu/services` (`jhuapl/ampere/downloader.py` and `grd/downloader.py` at `7591a5f`), which the previous release had disabled in favour of manual download. The `jhuapl/ampere/fitted/` module that v0.15.0 also adds only loads files the user supplies (see Field 4).
 - **Swarm** — the record's stored display name is `Swarm : ESA mission`, which is how the upstream SPASE registry names it. The odd punctuation is upstream-faithful and deliberately kept; the identifier `https://spase-metadata.org/CNES/Observatory/CDPP-AMDA/SWARM` is the durable half of the value.
 - **CHAMP** is the only retained value whose `name` is not unique in the vocabulary (two rows: `SMWG/Observatory/CHAMP` and `IUGONET/Observatory/RISH/CHAMP/CHAMP`). Because live HSSI already binds it to a specific identifier and that identifier is carried through unchanged, no collision arises. Evidence: `sources/tud/champ/{dns_acc,wnd_acc}`.
-- **GRACE** — `sources/tud/grace/{dns_acc,wnd_acc}`. **GOCE** — `sources/tud/goce/{dns_acc,wnd_acc,dns_wnd_acc_v01}`. **SuperDARN** — `sources/superdarn/potmap`. **DMSP** — mission-level record covering the SSUSI, SSJ, SSIES and SSM products (see Field 31). **EISCAT** — umbrella record covering the Tromsø and Svalbard radars (see Field 31).
+- **GRACE** — `sources/tud/grace/{dns_acc,wnd_acc}`. **GOCE** — `sources/tud/goce/{dns_acc,wnd_acc,dns_wnd_acc_v01}`. v0.15.1 repaired the automatic TU Delft download of the `dns_acc` and `wnd_acc` products for these two and CHAMP (see Field 4). **SuperDARN** — `sources/superdarn/potmap`. **DMSP** — mission-level record covering the SSUSI, SSJ, SSIES and SSM products (see Field 31). **EISCAT** — umbrella record covering the Tromsø and Svalbard radars (see Field 31).
 
 **Omitted, and why:**
 - **GRACE Follow-On (GRACE-FO)** — supported (`sources/tud/grace_fo/{dns_acc,wnd_acc}`), but no SPASE record of any type exists for the mission, in either the instrument or the observatory vocabulary. Omitted rather than free-typed. This is the one supported mission with no vocabulary representation at all.
@@ -694,8 +694,8 @@ Every article found is listed above, either as a value or as weighed and not add
 **Value:** https://raw.githubusercontent.com/JouleCai/geospacelab/213bbc22d47a5254584581b06692cb7e2cb65d76/docs/images/logo_v1_landscape_accent_colors.png
 
 **Source:** Same file the PyHC registry `logo` value and the top of README.md both point to
-(`docs/images/logo_v1_landscape_accent_colors.png`), pinned to the current `master` HEAD
-(`213bbc22d47a5254584581b06692cb7e2cb65d76`) via `raw.githubusercontent.com` rather than referenced
+(`docs/images/logo_v1_landscape_accent_colors.png`), pinned to commit
+`213bbc22d47a5254584581b06692cb7e2cb65d76` (the file is unchanged at v0.15.1) via `raw.githubusercontent.com` rather than referenced
 by branch name or GitHub's web viewer.
 
 **Corrected from a URL that never rendered.** Until this correction the record carried
@@ -722,4 +722,4 @@ These concern systems outside this record and are noted for whoever maintains th
 
 1. **SPASE vocabulary gaps.** Three facilities this software genuinely supports cannot be represented: the EISCAT Svalbard Radar 32 m / 42 m antenna pair (representable only by asserting a distinction the software does not make); Poker Flat ISR and Resolute Bay ISR North (no radar record exists, only co-located magnetometer observatories); and GRACE Follow-On (`sources/tud/grace_fo/`), which has no record of any type. The Swarm accelerometer likewise has no instrument record. Worth reporting to SPASE.
 2. **Instrument display in HSSI.** Rendered HSSI output lists related instruments by name only. The Swarm instrument records share a name across the three satellites, so four names will each appear three times with no indication of the satellite. The stored identifiers are distinct; this is a display characteristic worth raising with the HSSI maintainers.
-3. **GeospaceLAB repository.** The README's built-in-data-sources table advertises `UTA/GITM/2DALL` and `UTA/GITM/3DALL`, which have never been shipped, and an `AMPEREDashboard` that is not implemented. `CITATION.cff` is stale at v0.5.10 / 2023-02-15 against a current release of v0.15.0, and v0.15.0 has no git tag, GitHub release or Zenodo deposit. `visualization/plotly/ipanel.py`, `datahub.save_to_cdf` and `datahub.save_to_pickle` are unimplemented stubs. In v0.15.0 the eight `esa_eo/swarm/multimission` modules import facility objects that `esa_eo/swarm/__init__.py` does not define, so they cannot be imported (see Field 4).
+3. **GeospaceLAB repository.** The README's built-in-data-sources table advertises `UTA/GITM/2DALL` and `UTA/GITM/3DALL`, which have never been shipped, and an `AMPEREDashboard` that is not implemented. `CITATION.cff` is stale at v0.5.10 / 2023-02-15 against a current release of v0.15.1. `visualization/plotly/ipanel.py`, `datahub.save_to_cdf` and `datahub.save_to_pickle` are unimplemented stubs. In v0.15.0 and v0.15.1 the eight `esa_eo/swarm/multimission` modules import facility objects that `esa_eo/swarm/__init__.py` does not define, and `tud/goce/dns_wnd_acc` imports a class that `tud/downloader.py` does not define, so none of them can be imported (see Field 4). In v0.15.1 the TU Delft download fails for Swarm with a `KeyError` (see Field 32), and the automatic download for `tud/goce/dns_wnd_acc_v01` fails the same file's product check.
