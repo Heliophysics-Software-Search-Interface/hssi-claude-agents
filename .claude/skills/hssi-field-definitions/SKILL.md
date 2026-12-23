@@ -17,6 +17,7 @@ fields/01-submitter.md … fields/33-logo.md      one file per field, uniform se
 sources/vocabulary-authority.md                  live API wins; the ONLY field → model endpoint table
 sources/extraction-sources.md                    DataCite → Zenodo → SoMEF → PyHC cascade; literature routes
 sources/form-structure.md                        the form's three sections and requirement levels
+sources/phenomena-terms.md                       rough descriptions of the Field 22 terms; the ontology is the master
 ```
 
 ## How to use this skill
