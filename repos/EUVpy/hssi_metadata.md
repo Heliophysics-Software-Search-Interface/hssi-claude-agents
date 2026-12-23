@@ -4,12 +4,12 @@
 **Repository:** https://github.com/DanBrandt/EUVpy
 **Source Revision:** 52f72d874a616f4e75b2d2f37424b0c2e6de9eac
 **Extraction Date:** 2026-08-03
-**Validation Date:** 2026-11-03
+**Validation Date:** 2026-12-23
 **Validation Status:** PASS
 
 ---
 
-**Scope note.** Three facts change how the repository evidence below should be read.
+**Scope note.** Four facts change how the repository evidence below should be read.
 
 1. `.gitmodules` declares a submodule at
    `src/EUVpy/empiricalModels/models/HEUVAC/HEUVAC` pointing at
@@ -30,6 +30,13 @@
    exist under `src/`. All evidence cited below is drawn from `src/`, `tests/`, `docs/source/` and
    the repository root; nothing is drawn from `build/` or `docs/build/`. A future refresh should
    expect these directories to still be present and should not read their contents as current code.
+4. The published 1.0.1 files hold more than the tagged code. `setup.py` at `v1.0.1` (commit
+   `2e8e27c379599d013b4a4e20d8b1292ba61edcc3`) ships everything in the maintainer's `srcHeuvac/`
+   directory (`"EUVpy.empiricalModels.models.HEUVAC.srcHeuvac": ["*"]`), so the 1.0.1 wheel and sdist
+   carry `HEUVAC.exe`, `HEUVAC.o` and `HEUVAC-Driver.o`, compiled files that `.gitignore` keeps out of
+   the repository. The wheel's Python modules are identical to the tag's. The 1.0.0 wheel contained no
+   `srcHeuvac/` files at all, neither the Fortran source nor a binary. Fields 20 and 21 explain why
+   these compiled files change neither field.
 
 ---
 
@@ -59,7 +66,7 @@ Carried over from the existing HSSI record and confirmed correct: the base repos
 `https://github.com/DanBrandt/EUVpy/tree/1.0-prealpha`; both are branch/tag page URLs and neither is
 preferred here. The repository is public, not archived, and its default branch is `main`.
 
-### 4. Software Functionality (MANDATORY)
+### 4. Software Functionality (RECOMMENDED)
 - Data Processing and Analysis
 - Data Processing and Analysis: Analysis
 - Data Processing and Analysis: Data Access and Retrieval
@@ -101,7 +108,8 @@ evaluation. Each addition below is tied to specific code.
 - **Models and Simulations: Forward-Fitting** — `neuvac.neuvacFit()` optimises the six NEUVAC
   parameters per wavelength band against FISM2 irradiances with `scipy.optimize.curve_fit`, and
   `experiments/fitNeuvac.py` drives that fit; `experiments/uncIrradiance.py` fits residual
-  relationships the same way. This is forward-model parameter optimisation, not a physics solver.
+  relationships the same way. Since 1.0.1, `neuvacFit()` also reports each band's R-squared
+  (`src/EUVpy/NEUVAC/neuvac.py:411-413` at `2e8e27c`). This is forward-model parameter optimisation, not a physics solver.
 - **Data Processing and Analysis: Data Access and Retrieval** — `tools/processIrradiances.py:getIrr`
   downloads FISM2 daily, FISM2 standard-band, and TIMED/SEE Level 3 files from LASP;
   `tools/processIndices.py:getCLSF107` retrieves the CLS F10.7 file over FTP;
@@ -179,8 +187,11 @@ Considered and rejected, with reasons:
   `sklearn.gaussian_process.GaussianProcessRegressor` with an RBF kernel, computes
   `yMeanPred, yStdPred` - and then never assigns `cleanData`, so control falls through to
   `return cleanTimes, np.squeeze(cleanData)` and the call raises `UnboundLocalError`. That branch is
-  abandoned scaffolding, not a feature. The `'gam'` branch (`pygam.LinearGAM`, lines 238-247) does
-  work. But `imputeData` is never called anywhere in the live source tree: the only references under
+  abandoned scaffolding, not a feature. The `'gam'` branch (`pygam.LinearGAM`) does work, but since
+  1.0.1 only when the user installs the optional extra (`pip install 'EUVpy[gam]'`): `setup.py` moved
+  `pygam` from `install_requires` to `extras_require`, and without it the branch raises an
+  `ImportError` naming the extra (`toolbox.py:238-253` at `2e8e27c`). In any case `imputeData` is
+  never called anywhere in the live source tree: the only references under
   `src/` are the import at `tools/processIndices.py:18` and a commented-out call at
   `tools/processIndices.py:437`, and nothing in `tests/` exercises it. An active call does exist at
   `build/lib/EUVpy/tools/processIndices.py:377`, but that is the stale committed build artefact
@@ -188,11 +199,11 @@ Considered and rejected, with reasons:
   ML-adjacent surface is that one unreachable function: `sklearn.impute`,
   `sklearn.gaussian_process` and `pygam` appear in no other code under `src/` (the name `pygam`
   also occurs in the generated `src/EUVpy.egg-info` dependency listing, a packaging artefact, not
-  an import), and the only other
-  scikit-learn import is `sklearn.metrics.mean_squared_error` (`toolbox.py:20`), used once at
-  `toolbox.py:629` with `squared=False` to compute an RMSE. Substantively, NEUVAC is a least-squares
-  parameterization of F10.7 predictors against FISM2 irradiance (`neuvac.neuvacFit()` calling
-  `scipy.optimize.curve_fit` at `neuvac.py:357`) - curve fitting, not machine learning. A user
+  an import). The only other scikit-learn imports are two error metrics: `mean_squared_error`, used
+  once in `tools/toolbox.py` with `squared=False` to compute an RMSE, and, since 1.0.1, `r2_score`,
+  used in `neuvac.neuvacFit()` to report how well each band fits. Substantively, NEUVAC is a
+  least-squares parameterization of F10.7 predictors against FISM2 irradiance (`neuvac.neuvacFit()`
+  calling `scipy.optimize.curve_fit`) - curve fitting, not machine learning. A user
   filtering HSSI for ML/AI expects software in which a learned model does the work, and this entry
   would mislead them.
 
@@ -219,7 +230,7 @@ Considered and rejected, with reasons:
   `2D Slices`, `Spectrogram` — none of these plot types occurs; the package sets the interactive
   `Qt5Agg` backend and produces static Matplotlib figures.
 
-### 5. Related Region (MANDATORY)
+### 5. Related Region (RECOMMENDED)
 - Solar Environment
 - Earth Thermosphere
 - Earth Ionosphere
@@ -260,18 +271,19 @@ whose Crossref record gives `Daniel A. Brandt`, ORCID `0000-0003-3034-5440`, aff
 "Michigan Tech Research Institute - Michigan Technological University, Ann Arbor MI USA". The
 affiliation is current: his ORCID employment record lists Michigan Tech Research Institute,
 Research Scientist, from 2021-08-23 with no end date. `setup.py` gives
-`author="Daniel A. Brandt"`, `author_email="daabrand@mtu.edu"`, and he is the author of 53 of the
-repository's 63 commits. He commits under two addresses: 52 commits from `daabrand@mtu.edu` (51 as
+`author="Daniel A. Brandt"`, `author_email="daabrand@mtu.edu"`, and he is the author of 54 of the
+repository's 64 commits. He commits under two addresses: 53 commits from `daabrand@mtu.edu` (52 as
 `Daniel A. Brandt`, one as `Daniel Brandt`) and the initial commit 652ace7 from the personal address
 `Daniel Brandt <brandtadaniel@protonmail.com>`. Both addresses are recorded because a count keyed on
 `daabrand@mtu.edu` alone undercounts him by one and makes the initial commit look like a separate
 contributor's.
 
-The name form recorded here is given name `Daniel`, family name `Brandt`, while `setup.py`, the
-Crossref record for the reference publication, and the publication itself all credit the fuller form
-`Daniel A. Brandt`. `Daniel A. Brandt` is the correct target form, and that correction has not been
-applied to the recorded given and family name; a future refresh able to carry it through should
-apply it.
+The name form recorded here is given name `Daniel`, family name `Brandt`, and it stays. It is the
+primary name on his ORCID record and the creator name on the software's Zenodo deposit. `setup.py`,
+the Crossref record for the reference publication and the publication itself write `Daniel A. Brandt`;
+that is a style variant of the same name, not a correction, and the stored name is shared by every
+HSSI entry he appears on. `Daniel A. Brandt` is not a target form and should not be sent as a
+rename.
 
 **Author 2 — Aaron J. Ridley**
 - **Author Identifier:** https://orcid.org/0000-0001-6933-8534
@@ -451,7 +463,10 @@ citation requirement and then omitted it. The replacement keeps the maintainer's
 ("a Python wrapper for empirical solar EUV models", "for use primarily in thermosphere-ionosphere
 models") and every factual claim it made, adds the capabilities actually present in the code, states
 the assumptions the form asks for, and preserves the citation requirement as a pointer to the README
-rather than as a truncated fragment. Sources: README, `docs/source/index.rst`,
+rather than as a truncated fragment. The sentence that HEUVAC must be compiled once with gfortran
+stays at 1.0.1: the README and documentation still give that instruction, and the repository holds no
+compiled copy. The 1.0.1 PyPI files do include one, but it runs only on x86-64 Linux with the
+`libgfortran.so.5` runtime installed, and the project does not document it (Field 21). Sources: README, `docs/source/index.rst`,
 `docs/source/methods.rst`, `docs/source/examples.rst`, and the module docstrings named in Field 4.
 
 ### 9. Concise Description (OPTIONAL)
@@ -501,49 +516,45 @@ correct entry in exactly this situation. Zenodo has no ROR, so the organisation 
 `https://zenodo.org` is used, which is the form Field 11 prescribes as the fallback.
 
 ### 12. Version (RECOMMENDED)
-- **Version Number:** 1.0.0
-- **Version Date:** 2025-08-11
+- **Version Number:** 1.0.1
+- **Version Date:** 2026-12-21
 - **Version PID:** Not found
-- **Version Description:** First packaged release. EUVpy became installable from the Python Package
-  Index; the source tree was reorganised into a `src/` layout with pathlib-based resolution of
-  bundled data files; a pytest suite was added covering NEUVAC, the NEUVAC ensemble generator,
-  EUVAC, HEUVAC, SOLOMON, the solar-index processing tools, and the GITM output writer; all
-  docstrings were converted to numpydoc format; Sphinx documentation with four worked examples was
-  published on Read the Docs; an `install_heuvac.sh` helper was added to compile the HEUVAC Fortran
-  in one step; an Aether coefficient export was added; and an example Jupyter notebook was included.
+- **Version Description:** Release v1.0.1: optional pygam extra for Python 3.13 / SciPy >= 1.17 compatibility
 
-This replaces the stored version row, which recorded `Version 1.0-prealpha`, release date
-2024-09-04, and version PID `https://doi.org/10.5281/zenodo.13685579`. Three separate corrections
-are involved.
+**Number.** `1.0.1` is the newest release. The annotated tag `v1.0.1` points at commit
+`2e8e27c379599d013b4a4e20d8b1292ba61edcc3`, the head of `main`, whose `setup.py` declares
+`version="1.0.1"`, and PyPI holds the wheel and sdist, neither yanked. The number is written without
+the tag's `v`, as `setup.py`, PyPI and the previously stored value write it. `docs/source/conf.py`
+still declares `1.0.0`. No single list holds every release: `1.0.0` is on PyPI but was never tagged,
+and the only GitHub release object is the pre-release `1.0-prealpha`.
 
-1. **The number was stale.** `1.0.0` is the current release: `setup.py` declares
-   `version="1.0.0"`, `docs/source/conf.py` declares `version = '1.0.0'`, and PyPI published
-   `EUVpy 1.0.0` (both wheel and sdist) on 2025-08-11. `1.0-prealpha` remains the only git tag and
-   the only Zenodo version, but it is a year behind the released package.
-2. **The number contained the word "Version".** Field 12 stores a bare version identifier; the view
-   layer renders it as `<software name> - <number>`, so the stored value displayed as
-   "EUVpy - Version 1.0-prealpha". HSSI's convention is a bare number such as `1.0.0`; the stray
-   word was an artefact of the earlier entry rather than part of the version's name.
-3. **The version PID does not carry over.** `https://doi.org/10.5281/zenodo.13685579` is the
-   version DOI of `1.0-prealpha` specifically, and Zenodo has no record for `1.0.0` - the Zenodo
-   deposit was never refreshed for the packaged release. Attaching the prealpha DOI to `1.0.0`
-   would misidentify the artefact, and no other authoritative version-level identifier exists
-   (PyPI mints no DOI). The field is therefore left empty rather than filled with a near-match. The
-   all-versions concept DOI remains recorded in Field 2, so the DOI linkage is not lost.
+**Date.** With no GitHub release object, the date is the tag's: 2026-12-21T20:32:26Z. The tagged
+commit (2026-12-21T20:32:14Z) and the PyPI uploads (wheel 2026-12-21T20:39:20Z, sdist
+2026-12-21T20:40:19Z) fall on the same UTC day.
 
-Release date evidence: the PyPI upload timestamps are 2025-08-11T20:50:57Z (wheel) and
-2025-08-11T20:50:58Z (sdist), and the final commit of the release push is
-2025-08-11 18:02:02 -0400 (2025-08-11T22:02:02Z). Both fall on 2025-08-11.
+**Description.** The text is the annotated tag's message, whole and verbatim. It is the only release
+text the project wrote: 1.0.1 has no GitHub release and the repository has no changelog. The catalogue maintainer settled on it for this
+release on 2026-12-23. It tells a user something that matters, because `pygam` is no longer installed with the package, only with
+`pip install 'EUVpy[gam]'`. `pygam` releases for Python 3.13 require SciPy below 1.17, so the hard
+dependency had kept EUVpy from installing beside SciPy 1.17 or later there (repository issue #2).
+The commit subject ("Make pygam an optional extra ([gam]) and fix NumPy/pandas warnings for v1.0.1")
+is not used, since a description is not built from commit subjects. Other changes in the release, for reference: `getIrr()` reuses a FISM2 or TIMED/SEE file
+already on disk instead of downloading it again, `neuvacFit()` reports R-squared per band, and the
+PyPI files now include the HEUVAC directory and the residual-statistics pickles that the ensemble
+generator reads.
 
-Version description evidence: the 59 commits between the `1.0-prealpha` tag and the pinned revision,
-whose subjects document the packaging reorganisation ("First round of file structure reorganization
-in preparation for packaging", the merged `packaging` branch), the test suite ("Implemented structure
-for unit testing", "Completed inclusion of first pass of test cases"), the docstring conversion
-("Fixed all docstrings to adhere to numpydoc format"), the Read the Docs setup ("Added
-.readthedocs.yaml" and its follow-ups), `install_heuvac.sh` ("Added a bash script for installing
-HEUVAC automatically"), the Aether export, and the notebook ("Added jupyter notebook example"). No
-CHANGELOG or GitHub release exists for `1.0.0`, so the description is derived from that history
-rather than quoted from release notes.
+**PID.** Zenodo holds one version of this software, `https://doi.org/10.5281/zenodo.13685579`, which
+is `1.0-prealpha`. It must not be attached to a later release, and PyPI mints no DOI, so the field is
+empty. The all-versions concept DOI is in Field 2. Zenodo's GitHub integration mints a DOI only when a
+GitHub release is published, which the project has not done since the pre-alpha.
+
+**Superseded values.**
+
+- HSSI held `1.0.0` (release date 2025-08-11, no PID) until the 1.0.1 release update (2026-12). It was a real release: PyPI
+  uploads at 2025-08-11T20:50:57Z and 20:50:58Z. Its description was a curator's summary of the
+  commit history rather than the project's own words, so nothing of it is carried forward.
+- Before that HSSI held `Version 1.0-prealpha`, dated 2024-09-04, with the PID above. Field 12 stores
+  the bare number, because the page adds its own label, so the word "Version" was an error.
 
 ### 13. Programming Language (RECOMMENDED)
 - Python 3.x
@@ -555,7 +566,8 @@ rather than quoted from release notes.
 `Python 3.x`, `Fortran90`, `IDL` and `Other` are carried over from the existing HSSI record;
 `Fortran77` was added. Each of the five is justified by the tree, as set out below.
 
-- **Python 3.x** — 23 `.py` files under `src/EUVpy/`; `python_requires=">=3.7, <4"` with
+- **Python 3.x** — 23 `.py` files under `src/EUVpy/` (24 at 1.0.1, which adds an empty
+  `srcHeuvac/__init__.py`); `python_requires=">=3.7, <4"` with
   `Programming Language :: Python :: 3 :: Only`. This is the package's language. A repository-wide
   count returns 60 `.py` files, which is not the size of the package: the extra 37 are the 26
   duplicates under the stale committed `build/lib/EUVpy/` tree described in the scope note, the 8
@@ -616,7 +628,7 @@ rather than quoted from release notes.
   `tools/EUV/test.sh`, and the legacy Windows batch files `srcHeuvac/HEUVAC.bat` and
   `Delete-temp-files.bat`.
 
-### 14. Reference Publication (RECOMMENDED)
+### 14. Reference Publication (OPTIONAL)
 https://doi.org/10.1029/2024SW004043
 
 Brandt, D. A., & Ridley, A. J. (2024). "NEUVAC: Nonlinear Extreme Ultraviolet Irradiance Model for
@@ -665,10 +677,13 @@ component licence is a subdirectory notice, not the package licence.
 - f10.7
 - aeronomy
 - model-data comparison
+- pyhc package
 
 `extreme ultraviolet` and `solar terrestrial physics` are carried over from the existing HSSI
-record; the other five are additions, each justified below. All seven are lower case with one
-concept per entry, matching the convention of the two carried-over values.
+record; the next five are additions, each justified below. `pyhc package` is the marker every official
+PyHC package carries, so that a search can find them all: EUVpy is listed in the PyHC registry's
+`_data/projects.yml`. All eight are lower case with one concept per entry, matching the convention of
+the two carried-over values.
 
 Evidence: `space weather` — the reference publication frames NEUVAC for "operational space weather
 nowcasting and forecasting", and `docs/source/index.rst` describes the target models as those "used
@@ -690,6 +705,7 @@ metadata field:
   much more precision.
 - `solar` — PyHC lists it; too broad to add anything beyond Field 5's `Solar Environment`.
 - `euv` — a near-duplicate of `extreme ultraviolet`, which is already recorded.
+- `general`, `wrapper` — PyHC registry tags for scope and package type, not science subjects.
 - `ionosphere_thermosphere_mesosphere` — a PyHC-internal taxonomy token rather than a science
   keyword.
 - `spectra` — overlaps Field 4's `Energy Spectra`, which already carries the concept.
@@ -704,7 +720,8 @@ metadata field:
   `https://lasp.colorado.edu/eve/data_access/eve_data/fism/daily_hr_data/daily_data.nc`,
   `.../fism/daily_bands/daily_bands.nc`, and
   `https://lasp.colorado.edu/data/timed_see/level3/latest_see_L3_merged.ncdf` through
-  `tools/toolbox.py:urlObtain`; `tools/EUV/fism2_process.py:download_fism2` curls the LISIRD LaTiS
+  `tools/toolbox.py:urlObtain` (since 1.0.1, only when the file is not already on disk);
+  `tools/EUV/fism2_process.py:download_fism2` curls the LISIRD LaTiS
   endpoint `https://lasp.colorado.edu/lisird/latis/dap/fism_daily_hr.csv` (or `fism_flare_hr.csv`).
 - **FTP/FTPS Directories** — `tools/processIndices.py:getCLSF107` retrieves
   `ftp://ftpsedr.cls.fr/pub/previsol/solarflux/observation/radio_flux_adjusted_observation.txt` with
@@ -745,7 +762,8 @@ generic HTTP and FTP rows, so `Other` would add nothing.
 - **Other** — Python pickles are genuine runtime inputs, not just caches: `ensemble.py` passes
   `experiments/corMat.pkl` and `experiments/sigma_NEUVAC.pkl` (and their standard-band
   counterparts) into `neuvac.neuvacEUV`, which loads them through `toolbox.loadPickle` to perturb
-  the ensemble members. Pickle has no vocabulary row.
+  the ensemble members. The 1.0.1 PyPI files ship these pickles; the 1.0.0 wheel left them out.
+  Pickle has no vocabulary row.
 
 Considered and rejected: **HDF5**. `h5py>=3.9.0` appears in `requirements.txt` and h5py is listed in
 `autodoc_mock_imports` in `docs/source/conf.py`, but nothing in `src/EUVpy` imports or uses it -
@@ -789,10 +807,12 @@ and Mac as well" - which is an untested expectation rather than a claim of suppo
 for the systems the software can successfully be installed on. There is no CI at all in the
 repository (no `.github/` directory, no other CI configuration), so no automated evidence exists
 either. Two facts point the other way and are recorded so that a future refresh does not mistake
-them for new evidence: the published wheel is pure Python (`euvpy-1.0.0-py3-none-any.whl`), and
-`srcHeuvac/` still contains Windows batch files and Microsoft Visual C++ project files from the
+them for new evidence: the published wheels are tagged for any platform
+(`euvpy-1.0.1-py3-none-any.whl`), and `srcHeuvac/` still contains Windows batch files and Microsoft Visual C++ project files from the
 original HEUVAC distribution (`HEUVAC.bat`, `Delete-temp-files.bat`, `HEUVAC.dsp`, `HEUVAC.dsw`) -
-though those are legacy artefacts of Phil Richards' distribution, not EUVpy's own build path.
+though those are legacy artefacts of Phil Richards' distribution, not EUVpy's own build path. The
+platform tag on the 1.0.1 wheel is misleading as well: the one executable inside it, `HEUVAC.exe`, is a
+Linux program despite its suffix, which agrees with `Linux` alone.
 `Operating System Independent`
 was rejected outright: HEUVAC requires a local gfortran compilation step, and the package forces the
 `Qt5Agg` Matplotlib backend at import time in several modules, both of which are real
@@ -801,16 +821,25 @@ platform-dependent requirements.
 ### 21. CPU Architecture (RECOMMENDED)
 - CPU Independent
 
-Evidence: the distributed artefact is a pure-Python wheel (`euvpy-1.0.0-py3-none-any.whl`) with no
-compiled extension modules; nothing in the Python source touches architecture-specific code paths;
-and the one compiled component, HEUVAC, is portable fixed-form Fortran built from source on the
-user's machine by `gfortran -ffixed-line-length-132`, which is available on every architecture
-gfortran targets. No SIMD intrinsics, GPU kernels, or architecture-conditional builds exist.
+**CPU Independent** — the Python source has no architecture-specific code paths, and the one compiled
+component, HEUVAC, is portable fixed-form Fortran that users build on their own machine with
+`gfortran -ffixed-line-length-132`, which is available on every architecture gfortran targets. No SIMD
+intrinsics, GPU kernels, or architecture-conditional builds exist.
 
-Considered and rejected: `x86-64` and `Apple Silicon arm64` - naming specific architectures would
-imply a restriction the code does not have, and the Ubuntu-only testing recorded in Field 20 is an
-operating-system observation rather than an architecture one. `GPU` and `HPC or HEC` - no CUDA,
-OpenCL, MPI, or job-scheduler support anywhere.
+**`x86-64` was weighed and declined**, a decision the catalogue maintainer settled for this entry on
+2026-12-23. The 1.0.1 wheel and sdist do contain `srcHeuvac/HEUVAC.exe`, a 64-bit x86-64 ELF
+executable for GNU/Linux, beside its two x86-64 object files. It has the name `heuvac.py` runs
+(`os.system('./HEUVAC.exe')`), carries the executable permission in the wheel, and needs the
+`libgfortran.so.5` runtime and glibc 2.34 or later. But it reached PyPI through a catch-all packaging
+rule (scope note, item 4), is not in the repository, and is mentioned nowhere in the README or
+documentation. The documented route on every platform is still to compile HEUVAC from the bundled
+source, so the stray file does not make x86-64 an architecture the project targets. It is not a reason
+to propose `x86-64` again by itself. A deliberate, documented binary distribution would be a reason to
+look again.
+
+Considered and rejected: `Apple Silicon arm64` and `Linux aarch64 or arm64` - no published binary or
+documented build exists for either, and naming them would add nothing to `CPU Independent`. `GPU` and
+`HPC or HEC` - no CUDA, OpenCL, MPI, or job-scheduler support anywhere.
 
 ### 22. Related Phenomena (OPTIONAL)
 - Solar Flares
@@ -850,22 +879,21 @@ guidance directs.
 ### 23. Development Status (RECOMMENDED)
 Active
 
-Evidence for a project that has reached a usable state and is being developed: 63 commits from two
-contributors between 2024-08-29 and 2025-08-11; a released, pip-installable package on PyPI
-(`1.0.0`); a pytest suite of eight test modules covering all four models, the ensemble generator,
-the index tools and the GITM writer; published Sphinx documentation on Read the Docs with four
-worked examples; PyHC rates its documentation, testing, Python 3 support and licence all "Good"; and
-the README announces further work ("This approach will be replaced with a user-friendly console
-script in the next release of this package").
+Evidence for a project that has reached a usable state and is being developed: the last commit on the
+default branch is 2026-12-21 (`2e8e27c`), the same day `1.0.1` was tagged and published to PyPI; the
+releases are pip-installable; a pytest suite of eight test modules covers all four models, the
+ensemble generator, the index tools and the GITM writer; Sphinx documentation with four worked
+examples is published on Read the Docs; PyHC rates its documentation, testing, Python 3 support and
+licence all "Good"; and the README announces further work ("This approach will be replaced with a
+user-friendly console script in the next release of this package"). The repository is not archived,
+and neither the README nor the docs carry a status badge or a status statement.
 
 Considered and rejected:
 
-- `Inactive` — the last commit is 2025-08-11, roughly a year before the extraction date recorded in
-  the header, and the repository has no open issues and four stars. A year of quiet is consistent
-  with a small academic package between releases, and nothing signals that the authors have stopped:
-  no archive notice, no
-  deprecation, no maintainer-wanted message, and an announced next release. A future refresh that
-  finds continued silence and no new release should revisit this.
+- `Inactive` — the repository was quiet from 2025-08-11 to 2026-12-21, sixteen months between
+  releases. 1.0.1 ended that gap, and nothing signals that the authors have stopped: no archive
+  notice, no deprecation, no maintainer-wanted message. The dates to judge from next time are the last
+  commit and last release, both 2026-12-21.
 - `WIP` — the `setup.py` classifier is `Development Status :: 3 - Alpha` and PyHC rates software
   maturity only "Partially met", which argues the package is not yet mature. But repostatus.org
   defines WIP as having no stable, usable public release yet, and EUVpy has a public PyPI release
@@ -884,13 +912,20 @@ documentation", with the NEUVAC and GITM content present), and `https://euvpy.re
 redirects to it. The PyHC registry independently records the same URL as EUVpy's docs.
 
 Alternatives considered: `https://euvpy.readthedocs.io/` (resolves, but only by redirect, so the
-direct form is preferred) and `https://euvpy.readthedocs.io/en/stable/` (returns 404 - no `stable`
-version is activated on the project, so this form must not be used). No GitHub Pages site exists
+direct form is preferred) and `https://euvpy.readthedocs.io/en/stable/` (returns 404: Read the Docs
+activated a `stable` version for the `v1.0.1` tag, but it has never built, so this form must not be
+used). No GitHub Pages site exists
 (`https://danbrandt.github.io/EUVpy/` returns 404), the repository sets no homepage, and PyPI has no
 `project_urls` or `docs_url`. The documentation source is `docs/source/` (a Sphinx project with
 `index.rst`, `usage.rst` including installation instructions, `methods.rst`, `examples.rst`,
 `documentation.rst` and per-module API pages), built by `.readthedocs.yaml` on `ubuntu-24.04` with
 Python 3.11.
+
+The site still serves the build of 2025-08-11. The builds for 1.0.1 failed because `requirements.txt`
+now pins `scipy==1.18.1`, which needs Python 3.12 or later, while `.readthedocs.yaml` builds with
+Python 3.11. The documentation source did not change in 1.0.1, so the prose pages remain accurate;
+only the rendered source listings lag. Once `stable` builds, `latest` is still the
+project's default and the value to keep.
 
 ### 25. Funder (OPTIONAL)
 - **Organization:** National Aeronautics and Space Administration
@@ -903,11 +938,13 @@ Source: the acknowledgments of the reference publication (Brandt & Ridley 2024, 
 22(12), e2024SW004043), read directly and quoted verbatim: "Development of NEUVAC and the EUVpy
 package of which it is a part was partially supported by NASA Grant #80NSSC20K1581." The
 acknowledgment names EUVpy explicitly, which is why this is recorded as the software's funder rather
-than only the paper's, and it is the sole authority for the grant number recorded in Field 26.
+than only the paper's, and it is the authority for the grant number recorded in Field 26.
 
 Nothing in the repository itself states funding: there is no funding section in the README or the
-documentation, no `.github/FUNDING.yml`, and neither Crossref nor OpenAlex records a funder for the
-publication.
+documentation and no `.github/FUNDING.yml`. Crossref records no funder for the publication. OpenAlex
+(read 2026-12-23) ties it to NASA award `80NSSC20K1581`, which agrees with the acknowledgment, but its
+funder list also names three institutions that the acknowledgment does not name as funders, so the
+acknowledgment governs.
 
 Considered and rejected: the National Science Foundation. The `80NSSC` prefix identifies a NASA
 award, and the acknowledgment names only NASA. Independent records attribute this same grant number
@@ -1000,6 +1037,33 @@ Considered and not included, so a future refresh need not re-derive them:
   entries above: background support for an implementation choice is not a developer-prioritised
   citation nor a description of a model EUVpy implements.
 
+**Publications that cite or use the software.** Last searched 2026-12-23: ADS full text and
+acknowledgements for `EUVpy`, ADS full text for `NEUVAC`, and the citations of the reference
+publication in ADS, Semantic Scholar and OpenAlex, plus DataCite and Zenodo for `EUVpy`. No paper other
+than the reference publication names EUVpy. Weighed and not added:
+
+- https://doi.org/10.22541/essoar.15013267/v1 (Brandt, Thelen and Ridley, ESS Open Archive,
+  2026-12-03, "NEUVAC2: An Extended High-Resolution Semi-parametric Model of Solar EUV Irradiance for
+  Aeronomical Studies and Space Weather Operations") — the deposit is the abstract and the poster
+  itself (AGU 2026, SA33D-2729), an eligible type, and two of its authors are EUVpy authors. Its
+  subject, though, is NEUVAC2, a new two-stage model trained on FISM2 plus SDO/EVE, TIMED/SEE and
+  MinXSS data, and EUVpy 1.0.1 contains no such model: a search of the code for the name and for
+  shape-constrained models finds nothing. The poster treats NEUVAC as an earlier published model, and
+  no mention of EUVpy was found in its body or acknowledgments; its reference list was too small to
+  read in full. Decide again if a later EUVpy release ships NEUVAC2. The archive refuses automated
+  retrieval (HTTP 403), but the deposit opens in a browser.
+- https://doi.org/10.3389/fspas.2026.1797886 (Ashruf et al. 2026, on space-debris orbital decay) — plots
+  EUV flux from the NEUVAC model in one figure, but names only the model: it does not name EUVpy or
+  credit it in its acknowledgments or data statement.
+- https://doi.org/10.1029/2025SW004925 (Ridley et al. 2026, on GITM) — cites the reference publication
+  for GITM's 59 wavelength bins.
+- https://doi.org/10.1029/2025SW004837 (Laskar et al. 2026) and https://doi.org/10.1029/2025EA004854
+  (Kuester et al. 2026) — both cite the reference publication without using the software.
+- https://doi.org/10.1029/2024SW004060 (Brandt, Vega and Thelen 2025, on filling F10.7 gaps) — by
+  EUVpy's lead author, but it neither describes nor names EUVpy.
+- "A Novel Empirical EUV Model with Uncertainty Quantification" (Brandt, EGU 2024,
+  https://doi.org/10.5194/egusphere-egu24-10791) — a meeting abstract, which this field does not take.
+
 ### 28. Related Datasets (OPTIONAL)
 - https://doi.org/10.1029/2020SW002588
 - https://doi.org/10.1029/2004JA010765
@@ -1090,10 +1154,12 @@ Considered and rejected:
 ### 30. Interoperable Software (OPTIONAL)
 - https://github.com/aaronjridley/GITM
 - https://github.com/AetherModel/Aether
+- https://github.com/kylermurphy/mltdm
 
-Both are peer heliophysics models for which EUVpy
+GITM and Aether are peer heliophysics models for which EUVpy
 writes files in the other tool's own documented format - not dependencies. The two are not equally
-well evidenced, and the difference is spelled out immediately after the two entries.
+well evidenced, and the difference is spelled out after the entries. For mltdm the exchange runs the
+other way: that package imports EUVpy and consumes its output.
 
 - **GITM (Global Ionosphere/Thermosphere Model)** — `NEUVAC/neuvac.py:gitmNEUVAC()` writes a GITM
   EUV input file ("Write NEUVAC irradiances to a file for ingestion directly into the Global
@@ -1117,7 +1183,21 @@ well evidenced, and the difference is spelled out immediately after the two entr
   lands. `docs/source/index.rst` links Aether's documentation and credits Aaron Ridley, an author of
   this software, with the model. Recorded as the repository URL; Aether has no DOI.
 
-Evidence asymmetry between the two, worth knowing before either entry is re-examined: the GITM
+- **mltdm** (Kyle Murphy and Chris Bard) — machine-learning models of thermosphere density. Its
+  `mltdm/den_fx/fx_feat.py:25-27` (commit `1243c42`, 2026-12-10) imports EUVpy's `processIndices`,
+  `spectralAnalysis` and `neuvac`, and calls `neuvac.neuvacEUV(f107, f107b, bands='SOLOMON')` and
+  `spectralAnalysis.spectralFlux()`. The results stand in for the FISM2 bands its density model needs
+  when observed ones are not yet available. Its `pyproject.toml` requires `euvpy>=1.0.0`, and its
+  README describes the step: "NEUVAC estimates of the FISM2 bands computed from daily F10.7 with EUVpy".
+  One caveat: the README tells users to install a fork, `https://github.com/kylermurphy/EUVpy`,
+  "not the PyPI or upstream package", for its fixes to F10.7 downloading and because it does not force
+  the Qt5 backend. The entry still holds for EUVpy itself, because the modules and calls that make the
+  exchange are EUVpy's own, and the fork's added CelesTrak download is tried first and falls back to
+  EUVpy's `getCLSF107()`. The fork is not listed, since it is a patched copy and not another tool.
+  Recorded as the repository URL, which the page shows as readable link text; the concept DOI passed
+  over is `https://doi.org/10.5281/zenodo.15091330`.
+
+Evidence asymmetry between GITM and Aether, worth knowing before either entry is re-examined: the GITM
 exchange is covered by a real test and the Aether exchange is not. `tests/GITM/test_gitm.py`
 generates a GITM file and asserts its first data line against a hardcoded literal, so it verifies
 the written format. `tests/AETHER/test_aether.py` is an empty stub - its only function body is a
@@ -1293,10 +1373,13 @@ commit above rather than to `main`: a branch reference breaks silently on any up
 deletion. That file is the canonical source and is also what `docs/source/images/EUVpy_logo.png`
 duplicates for the documentation build.
 
+GitHub serves this file as `application/octet-stream` rather than `image/png`. The bytes are the PNG
+itself (identical to the tracked file, which is unchanged at 1.0.1), and Chrome displays it at its full
+2845 x 2475 pixels from an ordinary `<img>` tag, so the header is not a defect to fix.
+
 Alternative considered and not selected: `https://euvpy.readthedocs.io/en/latest/_images/EUVpy_logo.png`,
-which the PyHC registry records as EUVpy's logo. It serves the identical image and, unlike
-`raw.githubusercontent.com`, serves it with a `image/png` content type rather than
-`application/octet-stream`. The repository-root URL was preferred because it points at the
+which the PyHC registry records as EUVpy's logo. It serves a smaller recompressed copy of the same image
+as `image/png`. The repository-root URL was preferred because it points at the
 version-controlled source of the image, and can be pinned to an immutable commit, rather than at a
 Sphinx build artefact whose path depends on the documentation continuing to embed that figure.
 If HSSI ever has trouble rendering an `application/octet-stream` logo, the PyHC URL is the
@@ -1311,15 +1394,22 @@ ready-made substitute.
   `install_heuvac.sh`, `builddocs.bash`, `docs/source/*.rst`, `docs/source/conf.py`,
   `src/EUVpy/**`, `tests/**`, `examples/euvpy_examples.ipynb`, and the git history (63 commits,
   2024-08-29 to 2025-08-11; single tag `1.0-prealpha`).
+- Repository at the `v1.0.1` release commit `2e8e27c379599d013b4a4e20d8b1292ba61edcc3` (2026-12-21) and
+  its full difference from the revision above. It changes `.gitignore`, `requirements.txt`, `setup.py`
+  and five files under `src/EUVpy/`, and leaves the README, documentation source, tests and examples
+  untouched. Fields whose evidence it changed cite it by commit or as 1.0.1.
 - PyHC community package registry (`_data/projects.yml`) — EUVpy is a listed PyHC community package;
   its curated `docs`, `logo`, `description` and keywords, and its quality ratings, informed
   Fields 9, 16, 23, 24 and 33.
-- PyPI project `EUVpy` — release `1.0.0` (wheel and sdist, 2025-08-11), summary, classifiers.
+- PyPI project `EUVpy` — releases `1.0.0` (2025-08-11) and `1.0.1` (2026-12-21), summary, classifiers,
+  and the contents of the 1.0.0 wheel and of both 1.0.1 files.
 - Zenodo record 13685579 and concept record 13685578, and their DataCite registrations.
 - GitHub repository, releases, tags and contributors metadata for `DanBrandt/EUVpy`, and repository
   metadata for `aaronjridley/GITM`, `AetherModel/Aether`, `DanBrandt/HEUVAC`.
 - Read the Docs project `euvpy` and the published documentation at
   `https://euvpy.readthedocs.io/en/latest/`.
+- ADS, Semantic Scholar, OpenAlex and Crossref for publications citing or using EUVpy or NEUVAC, and
+  the `kylermurphy/mltdm` and `kylermurphy/EUVpy` repositories, for Fields 27 and 30.
 - Crossref records for DOIs 10.1029/2024SW004043, 10.1029/94JA00518, 10.1016/j.asr.2005.06.031,
   10.1029/2005JA011160, 10.1029/GL008i011p01147, 10.1029/2020SW002588, 10.1029/2004JA010765,
   10.1007/s11207-009-9487-6, 10.1029/2020JA028932.
