@@ -4,7 +4,7 @@
 **Repository:** https://github.com/hapi-server/client-python
 **Source Revision:** aafecdb33f528c45304d8f1a33f405893f6dc842
 **Extraction Date:** 2026-08-04
-**Validation Date:** 2026-10-29
+**Validation Date:** 2026-12-23
 **Validation Status:** PASS
 
 **Scope note.** `hapiclient` is a *protocol-generic* client: it implements the HAPI (Heliophysics
@@ -39,10 +39,10 @@ revision six releases had shipped, between 2026-05-02 and 2026-07-22.
 
 **Evidence.** This is the Zenodo *concept* DOI — the all-versions identifier. It is declared in the
 repository's own `.zenodo.json` (`related_identifiers`, `relation: isVersionOf`), is returned as
-`conceptdoi` by every Zenodo version record in the series, the 0.3.3 record included. A concept DOI
-presents the newest deposit, so what it shows moves with each release: on 2026-10-28 it resolved to
-the 0.3.3 version record (`10.5281/zenodo.21892809`) and DataCite's concept record gave `version`
-0.3.3, where at this dossier's extraction it presented 0.3.2.
+`conceptdoi` by every Zenodo version record in the series, the 0.3.4 record included. A concept DOI
+presents the newest deposit, so what it shows moves with each release: on 2026-12-23 it resolved to
+the 0.3.4 version record (`10.5281/zenodo.25500391`) and DataCite's concept record gave `version`
+0.3.4.
 
 **Why the concept DOI and not a version DOI.** Field 2 asks for the identifier of the software as a
 whole; the version-specific DOI belongs in Field 12 (Version PID), where it is recorded.
@@ -58,7 +58,7 @@ to resolve.
 
 ---
 
-### 4. Software Functionality (MANDATORY)
+### 4. Software Functionality (RECOMMENDED)
 
 **Values:**
 - **Data Processing and Analysis**
@@ -85,9 +85,10 @@ to resolve.
 
 - *Data Visualization* and any of its subcategories — **hapiclient plots nothing.** All plotting
   lives in the separate optional `hapiplot` package (https://github.com/hapi-server/plot-python).
-  `hapiclient/__init__.py` exports only `hapi`, `request2path`, `hapitime2datetime`,
-  `datetime2hapitime` and `HAPIError`; `matplotlib` is not a dependency in `pyproject.toml`. The
-  README's example imports `hapiplot` separately.
+  `hapiclient/__init__.py` exports `hapi`, `request2path`, `hapitime2datetime`, `datetime2hapitime`
+  and `HAPIError`, and since 0.3.4 also `log`, `info`, `capabilities` and the `get` module; none of
+  them plots. `matplotlib` is not a dependency in `pyproject.toml`. The README's example imports
+  `hapiplot` separately.
 - *Servers and Environments* (and *Data servers processing and handling*, *Distribution/Access*) —
   the closest tempting match, because the package's whole subject matter is data servers. Rejected:
   the parent category covers infrastructure, deployment and runtime-environment software (server
@@ -109,8 +110,8 @@ to resolve.
   are computed anywhere in the package.
 - *Data Processing and Analysis: Time Series Analysis* — **considered at length and rejected.** The
   case for it is real: `hapiclient/hapitime.py` is a 356-line module devoted entirely to HAPI time
-  handling, two of its functions (`hapitime2datetime`, `datetime2hapitime`) are among the five names
-  exported from `hapiclient/__init__.py` and so are user-facing rather than internal, and
+  handling, two of its functions (`hapitime2datetime`, `datetime2hapitime`) are exported from
+  `hapiclient/__init__.py` and so are user-facing rather than internal, and
   `hapiclient/data.py::_get_chunks` splits a request at cadence-derived hour/day/month/year
   boundaries, trims the first and last chunk to the requested range, and `np.concatenate`s the
   results into one time-ordered array. That is nonetheless **time-*format* conversion and
@@ -133,6 +134,20 @@ PR #107 removes a warning from the fallback to CSV when a server does not offer 
 how the package retrieves data, which *Data Access and Retrieval* already records; neither adds a
 capability that another category describes.
 
+**0.3.4 changes no value here either** (read at `9dc951a946cc38b8df10dc23a46e55bf35b1b1a5`, the
+tagged commit). Requests now carry an `Accept-Encoding` header, so a server may compress its response
+(`hapiclient/util.py::urlopen`); a new `keep_raw` option of `hapi()`, when set to `False`, deletes the downloaded CSV or
+binary file once it is parsed (`hapiclient/cache.py::data_cache_write`); and `info` and
+`capabilities` can be imported directly from `hapiclient`, though `hapi()` already returned what they
+fetch (the capabilities as `x_capabilities` in a data request's metadata). All three belong to
+retrieval.
+
+**Check at the next release: format conversion.** The unmerged branch
+`86-implement-hapidata2dataframe` (last commit `38da6a4`, 2026-12-22) adds a `hapiclient/reformat/`
+subpackage whose `np2df`, `df2np`, `np2csv` and `np2binary` functions it exports from
+`hapiclient/__init__.py`. None of it is in 0.3.4. If a release ships it, re-derive *File Format
+Conversion* here and Fields 18, 19 and 30, whose present reasoning assumes no such functions.
+
 **Parent-present invariant.** Both selected subcategories — *Data Access and Retrieval* and
 *Processing* — sit under `Data Processing and Analysis`, which is itself selected, so the
 invariant holds. (The subcategory names appearing in the rejected list above are not selected
@@ -140,7 +155,7 @@ values and impose no parent requirement.)
 
 ---
 
-### 5. Related Region (MANDATORY)
+### 5. Related Region (RECOMMENDED)
 
 **Values:**
 - **Earth Atmosphere**
@@ -365,39 +380,32 @@ submission form gives for a publisher with no ROR. Do not reintroduce the CERN R
 
 ### 12. Version (RECOMMENDED)
 
-- **Version Number:** 0.3.3
-- **Version Date:** 2026-08-11
-- **Version PID:** https://doi.org/10.5281/zenodo.21892809
-- **Version Description:**
-  - Don't warn if binary not available
-  - Cache catalog and capabilities
+- **Version Number:** 0.3.4
+- **Version Date:** 2026-12-21
+- **Version PID:** https://doi.org/10.5281/zenodo.25500391
+- **Version Description:** Set Accept-Encoding headers in request.
 
-**Previous values.** HSSI held 0.3.2 (released 2026-07-22, Version PID
-https://doi.org/10.5281/zenodo.21496990) until the 0.3.3 update, and v0.2.9 (released 2026-06-08)
-before that. Each was superseded by a newer release (Field 12 rule 3).
+**Previous values.** HSSI held 0.3.3 (released 2026-08-11, Version PID
+https://doi.org/10.5281/zenodo.21892809) until the 0.3.4 update, 0.3.2 (released 2026-07-22, Version
+PID https://doi.org/10.5281/zenodo.21496990) before that, and v0.2.9 (released 2026-06-08) before
+that. Each was superseded by a newer release (Field 12 rule 3).
 
-**Why 0.3.3** (read at `e990889180a80ecfb277271bff6cdb1e088521c0`, the head of `master`, and at the
-tagged commit `c40f02afb02cff6fdbf4c99ed0dcc8fd11ac578f`). The tags `v0.3.3` and `0.3.3` both point
-at `c40f02a` ("Last 0.3.3 commit", 2026-08-11), which lies on `master`'s own lineage:
-`git merge-base --is-ancestor 0.3.3 e990889` holds, and so does `0.3.2` → `0.3.3`. At that commit
-`hapiclient/__init__.py` sets `__version__ = '0.3.3'` and `pyproject.toml` sets `version = "0.3.3"`.
-The GitHub release `0.3.3` ("Release 0.3.3") is neither a draft nor marked as a pre-release, and
-PyPI's JSON API gives `0.3.3` as `info.version`, with a sdist that is not yanked. The remote's other
-branches are issue branches (`105-catch-json-error-response`, `94-cache-files-can-be-corrupted-…`
-and the like) and a Copilot branch; none is a release branch.
-
-**Nothing newer had been released on 2026-10-28.** PyPI's newest upload is `0.3.3`, and no later
-tag exists. The four commits after the tag (`3d164af` through `e990889`, 2026-08-11 to 2026-08-12)
-are unreleased: `pyproject.toml` and `__version__` still say `0.3.3` at `e990889`, while
-`CHANGES.txt` has opened a `v0.3.4b0` heading holding "Set Accept-Encoding headers in request." A
-later refresh should look for a 0.3.4 release.
+**Why 0.3.4** (read at `9dc951a946cc38b8df10dc23a46e55bf35b1b1a5`, which is both the tagged commit and
+the head of `master` on 2026-12-23). The tags `v0.3.4` and `0.3.4` both point at `9dc951a` ("Last
+0.3.4 commit", 2026-12-21), and `git merge-base --is-ancestor 0.3.3 0.3.4` holds. At that commit
+`hapiclient/__init__.py` sets `__version__ = '0.3.4'` and `pyproject.toml` sets `version = "0.3.4"`.
+The GitHub release `0.3.4` ("Release 0.3.4") is neither a draft nor marked as a pre-release, and
+PyPI's JSON API gives `0.3.4` as `info.version`, with a sdist that is not yanked. No later tag or
+PyPI upload existed on 2026-12-23. The remote's other branches are issue branches
+(`86-implement-hapidata2dataframe`, `105-catch-json-error-response` and the like) and a Copilot
+branch; none is a release branch.
 
 **`b` versions are pre-releases and are never recorded.** The project tags its betas and publishes
 them on GitHub and Zenodo, so they look like releases. `0.3.3b0` was the case in point: its GitHub
 release was published 2026-07-22T16:05:11Z, thirty seconds *before* the `0.3.2` release, with its
 `prerelease` flag set to false, and Zenodo minted a version DOI for it (`10.5281/zenodo.21496985`).
 The 0.3.3 release of 2026-08-11 superseded it, which settles that tag; the reasoning holds for every
-later `b` tag:
+later `b` version (0.3.4 had only a `v0.3.4b0` changelog heading, never a tag):
 
 1. **The project's own release process says `b` versions are not releases.** The `Makefile` header
    documents two separate procedures. Under "Beta versions" it states in the heading:
@@ -418,28 +426,29 @@ later `b` tag:
    rather than decides: a concept presents the most recently created deposit, and the 0.3.2 deposit
    was created thirty seconds later.
 
-**`0.3.3`, bare, is the exact version string.** It is `__version__` in `hapiclient/__init__.py` at
+**`0.3.4`, bare, is the exact version string.** It is `__version__` in `hapiclient/__init__.py` at
 the tagged commit, the PyPI release name, the GitHub release tag, and DataCite's `version`
-attribute for the Version PID, and it keeps the bare form the superseded `0.3.2` was stored in. The
+attribute for the Version PID, and it keeps the bare form the superseded `0.3.3` was stored in. The
 version is that number alone — never `v`-prefixed, and never combined with the software name.
 
 **Tag-naming inconsistency, for future reference.** Each release produces **two** git tags, because
 `make version-tag` runs `git tag -a v$(VERSION)` while `make gh-release` runs
-`gh release create $(VERSION)` with the bare number. Both `v0.3.2` and `0.3.2` therefore point at
-commit `ff91cda93e578bffa996ea827d781d6de4d86d7f`, and both `v0.3.3` (annotated) and `0.3.3`
-(lightweight) at `c40f02afb02cff6fdbf4c99ed0dcc8fd11ac578f`. Older releases (through `v0.3.0`) have
+`gh release create $(VERSION)` with the bare number. Both `v0.3.4` (annotated) and `0.3.4`
+(lightweight) therefore point at `9dc951a946cc38b8df10dc23a46e55bf35b1b1a5`, as both 0.3.3 tags point
+at `c40f02afb02cff6fdbf4c99ed0dcc8fd11ac578f` and both 0.3.2 tags at
+`ff91cda93e578bffa996ea827d781d6de4d86d7f`. Older releases (through `v0.3.0`) have
 only the `v`-prefixed tag because the GitHub releases for them were made by hand. Do not read the
 duplication as two different releases.
 
-**Version Date — 2026-08-11, the release event's UTC day.** The GitHub release `0.3.3` was published
-2026-08-11T18:01:01Z. The tagged commit `c40f02a` is dated 2026-08-11 14:00:58 -0400 (18:00:58 UTC),
-the annotated tag `v0.3.3` one second later; the Zenodo version record was created
-2026-08-11T18:01:06Z and the PyPI sdist was uploaded 2026-08-11T18:03:34Z. All fall on the same UTC
+**Version Date — 2026-12-21, the release event's UTC day.** The GitHub release `0.3.4` was published
+2026-12-21T17:37:22Z. The tagged commit `9dc951a` is dated 2026-12-21 12:37:17 -0500 (17:37:17 UTC),
+the annotated tag `v0.3.4` two seconds later; the Zenodo version record was created
+2026-12-21T17:37:29Z and the PyPI sdist was uploaded 2026-12-21T17:37:52Z. All fall on the same UTC
 day.
 
 **Version PID — verified, and Zenodo's own metadata for it is partly wrong.** The Zenodo version
-record 21892809 carries `version: "0.3.3"`, `conceptdoi: 10.5281/zenodo.5553155` and the file
-`hapi-server/client-python-0.3.3.zip`; DataCite gives the DOI `version` 0.3.3 and an `IsVersionOf`
+record 25500391 carries `version: "0.3.4"`, `conceptdoi: 10.5281/zenodo.5553155` and the file
+`hapi-server/client-python-0.3.4.zip`; DataCite gives the DOI `version` 0.3.4 and an `IsVersionOf`
 relation to the concept, and the concept's `HasVersion` list includes it. That fixes the mapping
 unambiguously. But the same record reports `publication_date: 2021-10-06` and `license:
 other-open`, and DataCite mirrors both (`publicationYear: 2021`, `dates: [{2021-10-06, Issued}]`,
@@ -450,38 +459,36 @@ in Field 15 are therefore derived from the repository and the release artifacts,
 DOI record. Anything auto-filled from this DOI must be re-checked against the repository.
 
 **Version Description — the release's own words.** The GitHub release's name and body are both the
-auto-generated "Release 0.3.3", and the Zenodo deposit's description is the package description
+auto-generated "Release 0.3.4", and the Zenodo deposit's description is the package description
 "Python client for HAPI", so neither carries release notes (Field 12 rule 16). The text therefore
 comes from `CHANGES.txt` at the tagged commit (rule 13), which ends:
 
 ```
-v0.3.3b0:
-	2026-07-22 -- Makefile and related updates
-	2026-08-10 -- Don't warn if binary not available
-v0.3.3:
-	2026-08-11 -- Cache catalog and capabilities https://github.com/hapi-server/client-python/pull/108
+v0.3.4b0:
+	2026-08-11 -- Set Accept-Encoding headers in request.
+	2026-12-21 -- https://github.com/hapi-server/client-python/tree/109-tone-down-diagnostic-messages-during-hapi-timestamp-conversion
+v0.3.4:
+	2026-12-21 -- b0 changes
 ```
 
-Both headings belong to 0.3.3. `v0.3.3b0` is the development heading that the `Makefile`'s release
-step 4 opens after each release; step 1 says to remove its "b" at release time, and for 0.3.3 the
-maintainer instead added a separate `v0.3.3` heading below it. The `0.3.3b0` tag (`944374b`) carries
-the heading empty, `fbcfe2f` reopened it empty after the 0.3.2 release, and both entries under it
-were committed inside the `0.3.2..0.3.3` range (`aafecdb`, 2026-07-22; `646a99e`, "do not warn
-(#107)", 2026-08-10). Filtered for the site user (rule 14):
+Both headings belong to 0.3.4. `v0.3.4b0` is the development heading that the `Makefile`'s release
+step 4 opens after each release; step 1 says to remove its "b" at release time, but the maintainer
+instead adds a separate heading for the release below it, as 0.3.3 also shows, and here its one entry
+points back to the `b0` list. All the entries were committed inside the `0.3.3..0.3.4` range. Filtered
+for the site user (rule 14):
 
-- "Makefile and related updates" is a build chore and is dropped.
-- "Don't warn if binary not available" is kept: when a server's `/capabilities` response does not
-  offer the binary transport format, the client now falls back to CSV without the warning it used to
-  print (`hapiclient/data.py::_get_format`, where the warning call is commented out).
-- "Cache catalog and capabilities" is kept: `/catalog` and `/capabilities` responses are now cached
-  as `/info` responses already were (PR #108).
+- "Set Accept-Encoding headers in request." is kept verbatim, without its date prefix (rule 15): the
+  client now tells servers it accepts compressed responses (`hapiclient/util.py::urlopen`, commit
+  `2bfae79`).
+- The second entry is a bare branch URL with no words of its own, and "b0 changes" only points at the
+  list above it; pointers are not release notes (rule 16). The branch reworded the log message printed
+  when the fast pandas time parser cannot be used (issue #109, PR #110).
 
-The two kept items are recorded verbatim, as markdown bullets in the changelog's order, without their
-date prefixes and with the #108 item's trailing pull-request link dropped (rule 15).
-
-**Superseded description, not repeated.** The 0.3.2 row's description was a summary composed from
-that release's `CHANGES.txt` line and the `0.3.1..0.3.2` source diff. A composed summary is never
-recorded (rule 15), and one release's description is never carried onto a newer number (rule 10).
+The release's other user-visible changes, the `keep_raw` option and the new names exported from
+`hapiclient/__init__.py` (Field 4), appear in none of its release texts. They are not added here,
+because a summary composed from the source diff is never recorded (rule 15). Nor is a description
+carried from one release onto a newer number (rule 10): the 0.3.3 text, "Don't warn if binary not
+available" and "Cache catalog and capabilities", belongs to 0.3.3 alone.
 
 ---
 
@@ -599,7 +606,7 @@ section to it. `python` — the package is pure Python (`pyproject.toml`, an all
 compiled extensions).
 
 **`pyhc package` is the PyHC package marker (Field 16 rule 15).** HAPI Client is listed in the PyHC
-registry's `_data/projects_core.yml` (read 2026-10-28), so the record carries `pyhc package`, written
+registry's `_data/projects_core.yml` (read 2026-12-23), so the record carries `pyhc package`, written
 exactly so, which lets a searcher find every PyHC package with `keyword:"pyhc package"`. It rests on
 that rule rather than on any term the project declares, and the rule overrides the keyword
 exclusions that would otherwise apply to it.
@@ -669,11 +676,11 @@ http://hapi-server.org/servers/.
 - **csv**
 - **Other**
 
-**Evidence** (read at `e990889`; `hapiclient/get.py` is unchanged since this dossier's source
-revision). With the default `cache=True`, a HAPI **data** response is written to disk and then
-parsed from that file, so CSV and binary are genuinely files the software reads, not only wire
-formats. Since 0.3.3 those files sit in a `data/` subdirectory of the server's cache directory
-(`cache.py::data_cache_paths`, which passes `endpoint='data'` to `request2path`).
+**Evidence** (read at `9dc951a`, the 0.3.4 release). With the default `cache=True`, a HAPI **data**
+response is written to disk and then parsed from that file, so CSV and binary are genuinely files
+the software reads, not only wire formats. Since 0.3.3 those files sit in a `data/` subdirectory of
+the server's cache directory (`cache.py::data_cache_paths`, which passes `endpoint='data'` to
+`request2path`).
 - `csv` — `hapiclient/get.py::get_csv` retrieves the response to `<root>.csv`
   (`data_cache_paths(...)['csv']`) and `_parse_csv` / `_parse_csv_missing_length` read it with
   `pandas.read_csv`, falling back to `np.genfromtxt`.
@@ -687,19 +694,19 @@ input file format of this package: JSON reaches it only as the bodies of HAPI `/
 and `/capabilities` responses, which `util.py::urlopen(..., parse_json=True)` decodes in memory with
 `json.loads`; the package has no `json.load` call, so it never reads a JSON file. The `.json` copies
 that `cache.py::meta_cache_write` saves are never read back — `meta_cache_read` opens only the
-`.pkl` copy, at this dossier's source revision as at `e990889` — so an earlier version of this
+`.pkl` copy, at this dossier's source revision as at `9dc951a` — so an earlier version of this
 section was wrong to rest `JSON` partly on them. Fetching data over a network API into memory is the
 shape Field 18 rule 9 names as having no input file format, and rule 5's evidence is a reader that
 opens the format, which this package has for CSV and binary files but not for JSON. The JSON the
 package *writes* is recorded in Field 19.
 
 **Cache files read back are not inputs either.** `Other` once also rested on the NumPy `.npy` and
-pickle `.pkl` cache files that `cache.py::data_cache_read_npy` and `meta_cache_read` read back when
-`usecache=True`. Those are the package reading its own saved files back, which Field 18 rule 4
-excludes; they are outputs (Field 19), not input formats. Rule 4 turns on the re-reading, not on
-the file: the `.npy` and `.pkl` files hold results the package already produced, whereas the `.csv`
-and `.bin` files are read because they hold the server's data response, parsed there for the first
-time. `Other` stands on the HAPI binary format alone.
+pickle `.pkl` cache files that `cache.py::data_cache_read_npy`, `data_cache_read_metax` and
+`meta_cache_read` read back when `usecache=True`. Those are the package reading its own saved files
+back, which Field 18 rule 4 excludes; they are outputs (Field 19), not input formats. Rule 4 turns
+on the re-reading, not on the file: the `.npy` and `.pkl` files hold results the package already
+produced, whereas the `.csv` and `.bin` files are read because they hold the server's data response,
+parsed there for the first time. `Other` stands on the HAPI binary format alone.
 
 **Why the previous "Not applicable" was wrong.** This field was once recorded as "Not applicable —
 data is retrieved from servers, not read from files". That holds only when caching is disabled
@@ -718,7 +725,7 @@ then they are read from the files they are saved to.
 - **JSON**
 - **Other**
 
-**Evidence** (read at `e990889`). Every generated file goes through
+**Evidence** (read at `9dc951a`, the 0.3.4 release). Every generated file goes through
 `hapiclient/util.py::write_atomic`, which dispatches on suffix and writes to a temporary path before
 `os.replace`. Since 0.3.3 the cache directory is laid out by endpoint (`cache.py::request2path`):
 data files under `<server>/data/`, `/info` metadata under `<server>/info/`, and — new in 0.3.3 (PR
@@ -732,6 +739,10 @@ data files under `<server>/data/`, `/info` metadata under `<server>/info/`, and 
   pickle `.pkl` metadata caches (`pickle.dump(..., protocol=2)`), and the raw `.bin` HAPI binary
   response, none of which has a more specific value in the format vocabulary.
 
+Since 0.3.4 a user can pass `keep_raw=False` to have the `.csv` or `.bin` response deleted once it is
+parsed and the `.npy` and `.pkl` files are written (`cache.py::data_cache_write`). The default is
+`True`, which keeps them, so `csv` stands.
+
 **Why saved responses are outputs here, not bookkeeping.** Every file above is written to the
 response cache, and Field 19 rule 3 excludes internal bookkeeping — files that are not a data
 product a user asks for. These are. The cache is a public, documented option: `hapi()`'s docstring
@@ -740,7 +751,8 @@ is the user's to set (by default a `hapi-data` directory under the system tempor
 `cache.py::cachedir`). The metadata `hapi()` returns names the saved files
 for the user: `cache.py::data_cache_write` adds `x_dataFile` (the `.csv` or `.bin` response),
 `x_dataFileParsed` (the `.npy` array), `x_metaFile` (the `.json` metadata) and `x_metaFileParsed`
-(the `.pkl` metadata) to it. Rule 6 therefore admits them, as writes to user-facing files. Field 18
+(the `.pkl` metadata; since 0.3.4 the `.metax.pkl` file beside the array, which holds the metadata of
+that one request) to it. Rule 6 therefore admits them, as writes to user-facing files. Field 18
 reaches the opposite verdict on the `.npy` and `.pkl` files only as *inputs*, where reading them
 back is the package reading its own cache (Field 18 rule 4).
 
@@ -809,22 +821,22 @@ outcomes as inconsistent, nor "correct" one to match the other.
 ### 23. Development Status (RECOMMENDED)
 - **Active**
 
-**Evidence from release and commit cadence** (read 2026-10-28). Seven releases between 2026-05-02
-and 2026-08-11 — v0.2.7 (2026-05-02), v0.2.8 (2026-06-04), v0.2.9 (2026-06-08), v0.3.0
-(2026-07-08), 0.3.1 (2026-07-09), 0.3.2 (2026-07-22), 0.3.3 (2026-08-11) — each with a
-corresponding PyPI upload and Zenodo deposit. The most recent commit on `master` is
-`e990889180a80ecfb277271bff6cdb1e088521c0`, dated 2026-08-12 (21:37:09 UTC). The repository is not
+**Evidence from release and commit cadence** (read 2026-12-23). Eight releases between 2026-05-02
+and 2026-12-21 — v0.2.7 (2026-05-02), v0.2.8 (2026-06-04), v0.2.9 (2026-06-08), v0.3.0
+(2026-07-08), 0.3.1 (2026-07-09), 0.3.2 (2026-07-22), 0.3.3 (2026-08-11), 0.3.4 (2026-12-21) — each
+with a corresponding PyPI upload and Zenodo deposit. The most recent commit on `master` is
+`9dc951a946cc38b8df10dc23a46e55bf35b1b1a5`, dated 2026-12-21 (17:37:17 UTC). The repository is not
 archived, and the README carries no repostatus badge or status statement. Substantive work in that
 window includes a packaging migration to `pyproject.toml`, a logging rework, atomic cache writes
 fixing corruption from interrupted downloads (issue #94), a NumPy fallback for failed pandas CSV
-reads (PR #98), caching of the `/catalog` and `/capabilities` responses (PR #108), and the addition
-of PyHC compliance workflows. The PyHC registry rates the project "Good" on all six axes (community,
-documentation, testing, software maturity, Python 3, license).
+reads (PR #98), caching of the `/catalog` and `/capabilities` responses (PR #108), requests for
+compressed responses, and the addition of PyHC compliance workflows. The PyHC registry rates the
+project "Good" on all six axes (community, documentation, testing, software maturity, Python 3,
+license).
 
 `Active` — "The project has reached a stable, usable state and is being actively developed." — is
-exactly right: with a
-last default-branch commit on 2026-08-12 and a last release on 2026-08-11, the project sits inside
-Field 23 rule 6's six-month window.
+exactly right: with a last default-branch commit and a last release both on 2026-12-21, the project
+sits inside Field 23 rule 6's six-month window.
 
 ---
 
@@ -871,23 +883,38 @@ research applies.
 ## Section 3: Additional Metadata
 
 ### 27. Related Publications (OPTIONAL)
-- **Value:** https://doi.org/10.1029/2024EA003937
+**Values:**
+- https://doi.org/10.1029/2024EA003937
+- https://doi.org/10.7488/era/7864
 
-**Included — a third-party paper that uses this package.** Majirský, A., Mackovjak, Š., Kostárová,
-S., and Amrich, S. (2025), *"Extreme Space Weather Events of the Past 30 Years: Preparation for Data
-From Mission Vigil"*, **Earth and Space Science**, February 2025 (10.1029/2024EA003937). None of its
-four authors is an author of this software. Describing a script the paper uses, it states: "It also
-utilizes the hapiclient Python package (B. Weigel, Vandegriff, et al., 2021)." The sentence before
-it credits HAPI itself, and the next one continues with what else the script employs. The paper also
-says that the data its pipeline obtained for the four most extreme events it identifies are
-published on Zenodo. Its reference list carries the `hapi-server/client-python` software beside the
-HAPI standard paper. That is a deliberate, cited statement, in a sentence of its own, that the
-paper's own software is built on this package, so Field 27 rule 5 includes it. The rule's condition
+Both are third-party works that use this package and say so (Field 27 rule 5). The rule's condition
 that such uses still be news holds: the works found that name the package are few, and each is
-recorded in this section. The quoted sentence was confirmed in Semantic Scholar's citation context
-for the paper; the surrounding text was read only in the ADS full-text index, which drops
-punctuation, because the publisher's site blocks automated reading, so the section that holds the
-passage was not seen there.
+recorded in this section.
+
+**The Vigil paper.** Majirský, A., Mackovjak, Š., Kostárová, S., and Amrich, S. (2025), *"Extreme
+Space Weather Events of the Past 30 Years: Preparation for Data From Mission Vigil"*, **Earth and
+Space Science**, February 2025 (10.1029/2024EA003937). None of its four authors is an author of this
+software. Describing a script the paper uses, it states: "It also utilizes the hapiclient Python
+package (B. Weigel, Vandegriff, et al., 2021)." The sentence before it credits HAPI itself, and the
+next one continues with what else the script employs. The paper also says that the data its pipeline
+obtained for the four most extreme events it identifies are published on Zenodo. Its reference list
+carries the `hapi-server/client-python` software beside the HAPI standard paper. That is a
+deliberate, cited statement, in a sentence of its own, that the paper's own software is built on
+this package, so rule 5 includes it. The quoted sentence was confirmed in Semantic Scholar's
+citation context for the paper; the surrounding text was read only in the ADS full-text index, which
+drops punctuation, because the publisher's site blocks automated reading, so the section that holds
+the passage was not seen there.
+
+**The Fielding thesis.** Fielding, S. A. (2026), *"Improving the forecasting of ground effects of
+space weather using machine learning and satellite data"*, doctoral thesis, University of Edinburgh,
+2026-10-14 (10.7488/era/7864; https://era.ed.ac.uk/handle/1842/45349). Its author is not an author of
+this software. Section 4.4, "Data" (printed page 156), says of the measurements that Chapter 4 trains
+its forecasting model on: "The ground-level observatory data consist of definitive 1998-2025
+INTERMAGNET data (Love & Chulliat, 2013), collected through the VirES server (Smith et al., 2022b,
+2025b) and using the Heliophysics API client (HAPIclient) (Weigel et al., 2021)." The citation is the
+HAPI standard paper of Field 14. A thesis is an eligible publication, and this is a methods statement
+naming the package for the specific data the chapter's results rest on, not a list of tools, so rule 5
+includes it. Read in the full text.
 
 **The developers' HAPI-platform publications are not added — a settled decision.** Field 27 rule 3
 admits, beside the developers' own publications about this software, "one by an author about the
@@ -896,14 +923,17 @@ Field 14 reference publication, the JGR paper describing the HAPI standard, whic
 of this field. The developers' other publications about HAPI are therefore not added; they belong to
 the HAPI standard rather than to this client, and a Python client's record listing them would put a
 platform's whole output in front of a searcher looking for the client. Weighed and excluded on that
-ground (found by a creator-keyed Zenodo search for Weigel, Vandegriff and Faden on 2026-10-28):
+ground (found by creator-keyed Zenodo searches for Weigel, Vandegriff and Faden, last run on
+2026-12-23):
 
 - Posters: 10.5281/zenodo.14270996 (2024, "The HAPI Protocol: A Standard Access Mechanism for Time
   Series Data"); 10.5281/zenodo.14527276 (2024, "Impacting Open Science via Interoperable Data Access
   with the Heliophysics Application Programmer's Interface (HAPI)"); 10.5281/zenodo.15042846 (2025,
   "Simplifying Access to Space Weather Data using the HAPI Data Access Standard");
   10.5281/zenodo.21245292 (2026, GEM, "Easy Access to Heliophysics Data with HAPI" — the one that
-  shows this package itself, in an example prompt asking for a script that uses `hapiclient`).
+  shows this package itself, in an example prompt asking for a script that uses `hapiclient`);
+  10.5281/zenodo.24875258 (AGU, December 2026, "Enabling More Science with Easier Data Access using
+  HAPI", which mentions a Python client only in a list of the languages HAPI clients exist for).
 - The ESSOAr preprint 10.1002/essoar.10501378.1 (Vandegriff, Weigel, Faden et al., posted
   2019-12-12, "Interoperability for Heliophysics and Planetary Time Series Data via HAPI"), which
   also appears among Jon Vandegriff's ORCID works.
@@ -917,10 +947,12 @@ ground (found by a creator-keyed Zenodo search for Weigel, Vandegriff and Faden 
   to Metadata and Metadata Standards Identified while Developing the HAPI Specification and Using
   HAPI Data"), 10.5281/zenodo.21793481 (COSPAR 2026, "Efficient Space Weather Data Access Using
   HAPI"), 10.5281/zenodo.23088029 (2026, "Making Ground Data Discoverable: Mapping from HAPI to
-  SPASE 2") and 10.5281/zenodo.23144432 (DASH 2026, "Future Directions for the HAPI
-  Specification").
+  SPASE 2"), 10.5281/zenodo.23097213 (2026, "IHDEA Data Access Working Group Update '26"),
+  10.5281/zenodo.23144432 (DASH 2026, "Future Directions for the HAPI
+  Specification") and 10.5281/zenodo.23889215 (a 2023 DASH deck deposited 2026-11-02, "Heliophysics
+  Data API (HAPI)").
 
-The same search found deposits that mention HAPI but are about other subjects, so they are neither
+The same searches found deposits that mention HAPI but are about other subjects, so they are neither
 about this software nor about its platform: 10.5281/zenodo.15632921 and 10.5281/zenodo.17457042
 ("A Standard for Units in Heliophysics", a units recommendation drawn up by the HAPI, SPASE and ISTP
 metadata groups) and 10.5281/zenodo.18749828 ("HDRL Show and Tell: Community Connections and
@@ -951,21 +983,31 @@ on the platform ground above instead.
   outlook", *Advances in Space Research* (10.1016/j.asr.2022.10.006). An ecosystem review whose
   reference list cites the v0.2.1 software deposit; none of its authors is an author of this
   software, and it reports no results built with the package (rule 6).
+- The slide deck "CNES / CDPP Highlights" (Boucon, IHDEA 2026, 10.5281/zenodo.23106854). One bullet
+  says that a new HAPI server's compliance was "verified using hapiclient, the reference Python client
+  for HAPI". The deck reports on an archive's activities and presents no result built with the
+  package, so this is a mention (rule 6), and whether the deck could stand alone as a document does
+  not arise.
+- Weigel, R. S., et al. (2026), "Coordinate Systems and Transforms in Space Physics: Terms,
+  Definitions, Implementations, and Recommendations for Reproducibility", *JGR: Space Physics*
+  (10.1029/2026JA035196; arXiv 2601.07605). By this software's lead author but on another subject;
+  the arXiv text never mentions HAPI.
+- The EGU 2026 abstract "ESA's VirES for Swarm service in 2026" (10.5194/egusphere-egu26-13435), a
+  meeting abstract (rule 1).
 - The COSPAR 2026 meeting abstract "Efficient Space Weather Data Access Using HAPI" (ADS
   2026cosp...46.3461V). A meeting abstract is never an eligible publication (rule 1); its talk deck is
   the 10.5281/zenodo.21793481 entry above.
 
-**Search recorded (2026-10-28).** ADS full-text searches for `hapiclient`, for `"HAPI client"`, and
-for `client-python` with `hapi`, restricted to records entered since 2026-08-04, returned nothing;
-the controls `sunpy` and `pyspedas` over the same window returned hits, and a nonsense token
-returned none. Over all records, the `hapiclient` full-text search returned the Vigil and PySPEDAS
-papers, and an acknowledgements search for `hapiclient` and a full-text search for the concept DOI
-returned nothing. An OpenAlex full-text search (`fulltext.search:hapiclient`, 2026-10-29) returned
-four works: the Vigil, PySPEDAS, Aurorasaurus and VirES papers; the controls `sunpy` and `pyspedas`
-returned hits the same day, and a nonsense token returned none. The PyHC review was found through
-its citation of the v0.2.1 deposit. DataCite reports no citations of the concept DOI. The repository
-cites no publications, and the JGR HAPI standard paper is recorded in Field 14, not here. This field
-was recorded as empty before the 0.3.3 update.
+**Search recorded (2026-12-23).** Over all records, the ADS full-text search for `hapiclient` returns
+the Vigil, PySPEDAS and Aurorasaurus papers, and an acknowledgements search for `hapiclient` and a
+full-text search for the concept DOI return nothing. Restricted to records entered since 2026-08-04,
+`"HAPI client"` returns nothing and `client-python` with `hapi` returns only the EGU abstract above.
+An OpenAlex full-text search (`fulltext.search:hapiclient`) returns those three papers, the VirES
+paper, the Fielding thesis and the CNES deck. In both services the control `pyspedas` returned hits
+and a nonsense token returned none. The PyHC review was found through its citation of the v0.2.1
+deposit. DataCite reports no citations of the concept DOI. The repository cites no publications, and
+the JGR HAPI standard paper is recorded in Field 14, not here. HSSI held this field empty until the
+0.3.3 update and the Vigil paper alone until the 0.3.4 update.
 
 ---
 
