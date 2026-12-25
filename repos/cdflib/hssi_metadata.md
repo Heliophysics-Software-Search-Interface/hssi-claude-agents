@@ -4,7 +4,7 @@
 **Repository:** https://github.com/lasp/cdflib
 **Source Revision:** a5362441980ad8d740c647a77527b05c41195eed
 **Extraction Date:** 2026-07-29
-**Validation Date:** 2026-10-29
+**Validation Date:** 2026-12-24
 **Validation Status:** PASS
 
 ---
@@ -26,12 +26,13 @@ DataCite's own `versionCount` reads 10) plus one `IsSupplementTo` link to the 0.
 Zenodo reports `conceptrecid = 1481144`. It is the correct value for this field.*
 
 *Note (upstream, not an HSSI error): the GitHub-Zenodo archiving hook stopped producing deposits
-after version 0.4.7 (2022-08-19), so on 2026-10-28 the concept DOI's record still showed title
-`MAVENSDC/cdflib:` and version 0.4.7, and `https://zenodo.org/badge/latestdoi/102912691` still
-resolved to `10.5281/zenodo.7011489` (0.4.7). Consequently no version-specific DOI exists for any
-1.x release, 1.3.16 included — see Field 12. Worth reporting to the maintainers; nothing to fix in HSSI.*
+after version 0.4.7 (2022-08-19), so on 2026-12-24 the concept DOI's record still showed title
+`MAVENSDC/cdflib:` and version 0.4.7, and the concept DOI resolved to the 0.4.7 deposit,
+`10.5281/zenodo.7011489`. Consequently no version-specific DOI exists for any
+1.x release, 1.3.17 included — see Field 12. The README's DOI badge links to
+`https://zenodo.org/badge/latestdoi/102912691`, which answered 404 on 2026-12-24; the DOI itself is unaffected.*
 
-*Not to be proposed: the "Archive" link at the top of `docs/index.md` (at `cf7553f`) points to
+*Not to be proposed: the "Archive" link at the top of `docs/index.md` (at `37ff0ca`) points to
 `https://zenodo.org/record/4746617`, which DataCite identifies as the version deposit for 0.3.20
 (`10.5281/zenodo.4746617`, `IsVersionOf` this concept DOI). It is neither this field's value nor a
 Version PID for any 1.x release.*
@@ -251,7 +252,8 @@ creating a second record for the same person.
 
 *Git contributors not treated as authors:* `git shortlog -sne` and the GitHub
 contributors list include Mykhaylo Shumko, David Turner, Brad Trantham, Stuart Mumford, Warrick Ball,
-Ben Greiner, Maxine Hartnett, Eric Grimes, and several handle-only accounts who are not on the Zenodo
+Ben Greiner, Maxine Hartnett, Eric Grimes, Nathan Chandrasekar (GitHub `vera-rubin`) and JP
+Hastings-Edrei (GitHub `jphastings`), who each contributed one pull request to 1.3.17, and several handle-only accounts who are not on the Zenodo
 creator list and are not declared authors anywhere in the repository. `pyproject.toml` declares only
 `Bryan Harter <harter@lasp.colorado.edu>`. Contributing is not authorship; the Zenodo creator list is
 the project's own author statement — as a statement about *this dossier's* author list. It is not a rule
@@ -312,42 +314,42 @@ reading of the form's "Date of first broadcast/publication.")*
 GitHub-Zenodo workflow. Zenodo has no ROR, so the service URL is the appropriate identifier.*
 
 ### 12. Version (RECOMMENDED)
-- **Version Number:** 1.3.16
-- **Version Date:** 2026-10-21
-- **Version Description:** Handle TT2000 leap seconds and adjust unixtime mapping
+- **Version Number:** 1.3.17
+- **Version Date:** 2026-12-24
+- **Version Description:**
+  - Preserve complex values in nonsparse EPOCH16 writes
+  - Allow cdf_to_xarray to accept CDF instances, as well as filenames
+  - Allow LABLAXIS to satisfy the LABL_PTR_1 ISTP requirement
+  - ``to_datetime`` now returns ``NaT`` for every date in the year 9999, not only for the exact ISTP fill value
+  - ``to_datetime`` now returns ``NaT`` and logs a warning for any other date that does not fit in ``datetime64[ns]`` (1677-09-21 to 2262-04-11). Before, numpy 2.5 raised an ``OverflowError`` and older versions returned a wrong date
 - **Version PID:** Not found
 
-*Evidence for `1.3.16`, read at `cf7553fe93c0684ae461fffb1df0a0b9daa23219` (the tagged commit, and the
-head of the default branch `main`): the tags `1.3.13` (`cbb14d0`), `1.3.14` (`3f1342e`), `1.3.15`
-(`e40784a`) and `1.3.16` (`cf7553f`) all lie on `main`'s own lineage (`git merge-base --is-ancestor`
-holds for each against `cf7553f`); each has a GitHub release that is neither a draft nor a pre-release;
-and PyPI lists each with a `py3-none-any` wheel and an sdist, with `info.version = 1.3.16`. No newer tag,
-release or upload existed on 2026-10-28. The remote's other branches are `gh-pages` (the built documentation) and a
-feature branch for issue 327; neither is a release branch. The number is written bare, as the tag, the
-release name and PyPI write it and as the superseded numbers were stored. HSSI held `1.3.12` (released
-2026-06-01) until the 1.3.16 refresh, and `1.3.6` before an earlier refresh replaced it. The view API renders
+*Evidence for `1.3.17`, read at `37ff0ca36d980a3e72fbcf4b60cffa76e7040524` (the tagged commit, and the
+head of the default branch `main` on 2026-12-24): GitHub's comparison puts the tag six commits ahead of
+`1.3.16` (`cf7553f`) and none behind, so it lies on `main`'s own lineage; its GitHub release is neither a
+draft nor a pre-release; and PyPI lists it with a `py3-none-any` wheel and an sdist, neither yanked, with
+`info.version = 1.3.17`. The number is written bare, as the tag, the release name and PyPI write it and
+as the superseded numbers were stored. HSSI held `1.3.16` (released 2026-10-21) until the 1.3.17 release update,
+`1.3.12` (released 2026-06-01) before the 1.3.16 refresh, and `1.3.6` before that. The view API renders
 the number as `CDFlib - <number>`; that prefix is a display transform, not part of the stored value.*
 
-*Version Date: the GitHub release `1.3.16` was published 2026-10-21T17:47:30Z; the tagged commit is
-dated 2026-10-21T17:46:52Z (11:46:52-06:00), and PyPI's wheel was uploaded 2026-10-21T17:50:08Z — all
-the same UTC day.*
+*Version Date: the GitHub release `1.3.17` was published 2026-12-24T00:43:38Z, and PyPI's wheel was
+uploaded 2026-12-24T00:44:06Z. The tagged commit is dated 2026-12-24T00:41:45Z. In US time zones the
+release fell on 2026-12-23; the UTC day is the recorded one (rule 7).*
 
 *Version Description: the release name is the bare tag, so the text comes from the release body, whose
-only item is "Handle TT2000 leap seconds and adjust unixtime mapping by @bryan-harter in
-https://github.com/lasp/cdflib/pull/350", under a "What's Changed" heading. The heading, the item's
-trailing contributor-and-pull-request credit and the body's "Full Changelog" compare link are dropped;
-the item's own words are kept verbatim. The change it describes (`cf7553f`, PR #350) makes `CDFepoch.breakdown_tt2000` return a leap second as second 60
-(`23:59:60`) instead of rolling it into the minute, and makes `unixtime()` map that second to `:59` plus
-one second. `docs/changelog.md` has no entry for 1.3.14, 1.3.15 or 1.3.16; its newest heading,
-`1.3.13`, carries the non-existent-path fix (#328) that the release notes and the tag place in 1.3.14
-(`3f1342e`), so the changelog is not a source for this field. The superseded `1.3.12` row's description
-was a summary composed from that release's commit diff, because its release body was only a compare
-link; a composed summary is not recorded for any release.*
+five items stand under a "What's Changed" heading; `docs/changelog.md` carries the same five under
+`1.3.17`. All five change behaviour a user can meet and are kept in their own words. The heading, the
+contributor-and-pull-request credits that end the first three items, and the issue reference "(#353)" that
+ends the fourth are dropped; the reference has the same trailing form as a credit and would show as an
+unlinked number on the page. Two user-visible fixes of the release are in neither text, both in `xarray_to_cdf` (`2823e10`, PR #356):
+it wrote `NaT` times as 0 and now writes the ISTP fill value of the time type, and it dropped the fraction
+of a second from CDF_EPOCH16 times, which it now keeps. They are recorded here and not in the value, because a description is never composed from commits (rule 15).*
 
 *Version PID is genuinely absent, not merely unfound: the concept DOI's newest version deposit is
 `10.5281/zenodo.7011489` (version 0.4.7, 2022-08-19), so no version DOI has been minted for any 1.x
 release. A Zenodo free-text search for `"lasp/cdflib"` returns no deposit (the control
-`"MAVENSDC/cdflib"` returns one), and DataCite has no `cdflib`-titled record with version `1.3.16` (the
+`"MAVENSDC/cdflib"` returns one), and DataCite has no `cdflib`-titled record with version `1.3.17` (the
 control, version `0.4.7`, returns the concept and its 0.4.7 version). See the Field 2 note.*
 
 ### 13. Programming Language (RECOMMENDED)
@@ -381,7 +383,7 @@ Burrell (author 3) and David Stansby (author 12). Rule 6 still does not fire. It
 developers that names the software in its title or presents its code in a dedicated section, and to
 which the project's documentation or its authors point. This paper is a survey of some thirty
 community packages by different teams, not a paper about cdflib and its sibling tools, and nothing at
-`cf7553f` points to it: a sweep of the pinned tree for `burrell`, `snakes on a spaceship`,
+`37ff0ca` points to it: a sweep of the pinned tree for `burrell`, `snakes on a spaceship`,
 `2018JA025877`, `1901.00143`, `doi.org` and `arxiv` finds only example dataset DOIs in the
 ISTP-compliance notes under `.github/skills/` and a binary CDF test fixture, which also serve as the
 sweep's positive control. The ADS/SciX search recorded under Field 27 found no other peer-reviewed
@@ -410,6 +412,7 @@ PyPI metadata carries the same MIT text.*
 - lasp
 - pds
 - gsfc
+- tt2000
 - pyhc package
 
 *Before the first refresh of this record HSSI held `cdf` alone, in lower case (the view API renders
@@ -427,11 +430,19 @@ documents the conventions. `xarray` and `netcdf` reflect the public converter AP
 netCDF-to-CDF workflow (Fields 18/19, 30).*
 
 *`pyhc package` is the PyHC package marker (Field 16 rule 15). CDFlib is listed in the PyHC
-registry's `_data/projects.yml` (entry `name: CDFlib`, read 2026-10-28 with the file as of `7bc0bef`,
+registry's `_data/projects.yml` (entry `name: CDFlib`, read 2026-12-24 with the file as of `793891a`,
 its latest change), so the entry carries the exact lower-case row `pyhc package`; it rests on that rule
 alone, since no project source lists it. The registry's own tags for this entry — `magnetosphere`,
 `ionosphere_thermosphere_mesosphere` and `specific` — are excluded: `specific` is a scope tag (rule 2),
 and the two domain tags fail the domain test for the reasons given under Field 5 (rule 3).*
+
+*`tt2000` is a domain term (rule 10): CDF_TIME_TT2000 is the leap-second-aware CDF time type, and
+converting it is one of the things a searcher comes to cdflib for. `cdflib/epochs.py` computes, breaks
+down, encodes and parses it (`compute_tt2000`, `breakdown_tt2000`, `encode_tt2000`), and
+`docs/cdfepoch.md` lists it as "CDF_TIME_TT2000 (TT2000 as short)". The keyword row `tt2000` already
+exists and also serves PyCDFpp, so one search returns both libraries. The other two time types are not
+added: `cdf_epoch` and `cdf_epoch16` have no row, and minting one per CDF data type would grow the shared
+vocabulary for little gain (rule 12).*
 
 *Declined: `python` (redundant with Field 13), `heliophysics`, `data access`, `file format` — too
 generic to aid discovery.*
@@ -453,7 +464,9 @@ first-class documented parameter, not an internal detail:*
   `read`/`seek`/`tell`; and `boto3`/`botocore` support unsigned anonymous access
   (`Config(signature_version=UNSIGNED)`). `docs/changelog.md` records "Updated cdfread to allow anon
   access from AWS S3" (1.3.2), and `.github/copilot-instructions.md` states the library "Supports
-  reading from local files, URLs, and S3 buckets".*
+  reading from local files, URLs, and S3 buckets". Since 1.3.17 `cdf_to_xarray` also takes an already
+  open `CDF`, "e.g. one reading from S3 or a URL" (its docstring), so the read strategy chosen when the
+  file is opened also serves the xarray conversion.*
 
 *Declined: `CDAWeb`, `Observatory/Mission-specific` and the other archive-specific rows. cdflib
 implements no archive client and no search/query API; it reads a URL or key you already have. CDAWeb
@@ -475,8 +488,9 @@ appears only as background prose in `.github/skills/istp-compliance/`, and the L
   `_determine_dimension_names`, `_convert_fillvals_to_nan`), and `docs/xarray.md` states the
   converters "attempt to determine any ISTP Compliance" (link markup omitted).*
 *`netCDF3/4` was considered and excluded because cdflib does not read
-netCDF. The public converter signatures fix the boundary: `cdf_to_xarray(filename: str) -> xr.Dataset`
-takes a **CDF** path and returns an in-memory Dataset, and
+netCDF. The public converter signatures fix the boundary (at `37ff0ca`, optional arguments omitted):
+`cdf_to_xarray(filename: Union[str, Path, CDF]) -> xr.Dataset`
+takes a **CDF** path or an open `CDF` object and returns an in-memory Dataset, and
 `xarray_to_cdf(xarray_dataset: xr.Dataset, file_name: str) -> None` takes an in-memory Dataset and
 writes a **CDF** file. No cdflib function accepts a `.nc` path. Within the `cdflib` package itself, a
 search for `load_dataset`, `open_dataset` and `to_netcdf` returns **no executable call at all** — the
@@ -503,8 +517,9 @@ is accurate: keyword `netcdf` (Field 16) and `xarray` as interoperable software 
 - *`ISTP-Compliant` — `xarray_to_cdf(..., istp=True)` is the default and actively produces ISTP
   metadata rather than just checking it: it injects missing `DEPEND_N` attributes
   (`_add_depend_variables_to_dataset`), enforces required global and variable attributes, validates
-  `LABLAXIS`/`LABL_PTR` dimensions, checks monotonically increasing epochs, and converts
-  `epoch`/`epoch_N` variables to CDF_TT2000. Non-compliance surfaces as warnings or `ISTPError`.*
+  `LABLAXIS`/`LABL_PTR` dimensions, checks monotonically increasing epochs, converts
+  `epoch`/`epoch_N` variables to CDF_TT2000, and since 1.3.17 writes `NaT` times as the ISTP fill value of
+  their time type. Non-compliance surfaces as warnings or `ISTPError`.*
 
 *`netCDF3/4` is deliberately NOT listed as an output: cdflib writes only CDF. Writing a Dataset to
 netCDF would be `xarray`'s `to_netcdf`, which cdflib never calls. This matches the symmetric decision
@@ -523,8 +538,10 @@ wheel.*
 *`Linux`, `Mac` and `Windows` are backed by
 `.github/workflows/ci.yml`, whose test matrix is
 `os: [ubuntu-latest, windows-latest, macos-latest]` x `python-version: ["3.10", "3.11", "3.12", "3.13"]`
-— all three platforms are actually exercised on every push and pull request, so the claim is tested,
-not merely asserted.*
+— all three platforms are exercised on pushes to `main` and on pull requests, so the claim is tested, not
+merely asserted. On the 1.3.17 release commit (`37ff0ca`) every Ubuntu and Windows job passed, as did
+macOS on Python 3.10 and 3.11; GitHub marks that run as failed only because its macOS 3.12 and 3.13 jobs
+were never assigned a runner, which says nothing about the software. All jobs passed at `cf7553f`.*
 
 ### 21. CPU Architecture (RECOMMENDED)
 CPU Independent
@@ -547,34 +564,39 @@ in the repository, and inferring phenomena from the science content of test fixt
 Active
 
 *HSSI held no Development Status before the first refresh of this record. Evidence, read at
-`cf7553fe93c0684ae461fffb1df0a0b9daa23219`: `README.md` and `docs/index.md` carry no successor pointer,
+`37ff0ca36d980a3e72fbcf4b60cffa76e7040524`: `README.md` and `docs/index.md` carry no successor pointer,
 no repostatus.org badge and no status statement (rules 1, 3 and 4), and the GitHub API reported
-`archived = false` on 2026-10-28 (rule 2). The software reached a stable, usable state long ago — PyPI releases run from 0.1.0 (2017-09-11) to 1.3.16, and the
-classifier `Development Status :: 5 - Production/Stable` corroborates only that releases exist. Rule 6
-therefore decides on the last commit on the default branch `main`: `cf7553f`, committed
-2026-10-21T17:46:52Z, which is also the newest release (1.3.16, published 2026-10-21). Releases
+`archived = false` on 2026-12-24 (rule 2). The software reached a stable, usable state long ago — PyPI
+releases run from 0.1.0 (2017-09-11) to 1.3.17, and the classifier
+`Development Status :: 5 - Production/Stable` corroborates only that releases exist. Rule 6
+therefore decides on the last commit on the default branch `main`: `37ff0ca`, committed
+2026-12-24T00:41:45Z, which is also the newest release (1.3.17, published 2026-12-24). Releases
 published in 2026: 1.3.8 (2026-01-09), 1.3.9 (2026-04-09), 1.3.10 (2026-04-29), 1.3.11 (2026-05-21),
-1.3.12 (2026-06-01), 1.3.13 and 1.3.14 (both 2026-09-25), 1.3.15 (2026-10-20) and 1.3.16 (2026-10-21).
-CI runs a 12-cell matrix on every push and pull request, and `.github/workflows/remote-tests.yaml` runs
-a scheduled weekly remote-data job.*
+1.3.12 (2026-06-01), 1.3.13 and 1.3.14 (both 2026-09-25), 1.3.15 (2026-10-20), 1.3.16 (2026-10-21) and
+1.3.17 (2026-12-24). CI runs a 12-cell matrix on pushes to `main` and on pull requests.
+`.github/workflows/remote-tests.yaml` defines a weekly remote-data job, but on 2026-12-24 GitHub listed
+that workflow as disabled for inactivity, so it is not evidence of current activity.*
 
 ### 24. Documentation (RECOMMENDED)
 https://lasp.github.io/cdflib/
 
 *HSSI formerly held `https://cdflib.readthedocs.io/en/latest/`. Evidence that the documentation moved:*
-- *`README.md` states "The full documentation can be found here" and links only
-  `https://lasp.github.io/cdflib/`.*
+- *`README.md` states "The full documentation can be found here" and links
+  `https://lasp.github.io/cdflib/` under it. The README still carries a Read the Docs status badge that
+  links to `https://cdflib.readthedocs.io/en/latest/`, a leftover of the old site and not a pointer to
+  the current documentation.*
 - *The repository has no `.readthedocs.yml`/`.readthedocs.yaml` and no `docs/conf.py`. Both were
   deleted in commit `6d3f966` "Adding Mkdocs and Simplifying Github Actions (#318)" (2025-11-21),
   which introduced `mkdocs.yml` and `.github/workflows/docs.yml`.*
 - *`.github/workflows/docs.yml` runs `mkdocs gh-deploy --force` on every push to `main`, publishing to
   GitHub Pages at `https://lasp.github.io/cdflib/`. That site serves the MkDocs Material build; on
-  2026-10-28 the Read the Docs site still served a Sphinx build, which this repository no longer
+  2026-12-24 the Read the Docs site still served a Sphinx build, which this repository no longer
   contains the configuration to produce.*
-- *On 2026-10-28 the Read the Docs project record still pointed at the pre-move
+- *On 2026-12-24 the Read the Docs project record still pointed at the pre-move
   `https://github.com/MAVENSDC/cdflib`; at extraction it also declared `documentation_type: sphinx`.*
 
-*On 2026-10-28 both URLs resolved. The Read the Docs URL is not dead — it is unmaintained and served from
+*On 2026-12-24 both URLs resolved, and the GitHub Pages changelog already carried 1.3.17. The Read the
+Docs URL is not dead — it is unmaintained and served from
 build configuration the project deleted, which is why it should be replaced rather than kept as an
 alternative. (The PyHC registry also still lists the Read the Docs URL; PyHC's entry predates the
 move and is stale in the same way, as is its `code:` URL — see Field 3.)*
@@ -598,7 +620,7 @@ The name is ROR's display name for `https://ror.org/027ka1x80` (rules 9–10), a
 recorded award appears here (rule 11): NASA is the funder of both awards in Field 26.*
 
 *Where the evidence is, and is not. The repository contains no funding, grant, award or sponsor
-statement at `cf7553f`, the DataCite record has an empty `fundingReferences` array, and the Zenodo
+statement at `37ff0ca`, the DataCite record has an empty `fundingReferences` array, and the Zenodo
 record has no grants. The funding was found through the literature search recorded under Field 27 and confirmed in
 the federal award record (Field 26), not in the project's own files.*
 
@@ -642,7 +664,7 @@ exists.*
 inferred from the ADS NASA-proposal collection. On 2026-10-28 that collection held only a subset of the
 HTM-24 call's proposals, with gaps in their numbering, consistent with NASA's published abstracts of
 selected proposals, and this project's HDEE-20 record in the same collection corresponds to the grant
-above. No grant number was public on 2026-10-28: USAspending held no award whose
+above. No grant number was public on 2026-12-24: USAspending held no award whose
 description carries `24-HTM24-0022`, `HTM24`, the title or its opening sentence, although other
 ROSES-2024 awards open their descriptions with their proposal IDs (controls: `80NSSC25K7933`, opening
 with `24-OSTFL24-0057`, and `80NSSC25K7754`, opening with `24-HSR24_2-0148`), and none of the NASA awards
@@ -726,19 +748,27 @@ a deliberate credit; a name in an enumeration of packages, an AAS "Software:" li
   poster of either would fail rule 6 as well.*
 - *The two NASA proposal abstracts (`2020hdee.prop...14H`, `2024htm..prop...22H`): award records,
   carried by Fields 25–26, not publications.*
-- *Three Zenodo records that name cdflib in passing: the data and code deposited for a substorm study
+- *Four Zenodo records that name cdflib in passing: the data and code deposited for a substorm study
   (https://doi.org/10.5281/zenodo.18493818), whose scripts "rely on standard scientific libraries"
   including cdflib; a reproducibility package for a study of financial multifractal cascades
   (https://doi.org/10.5281/zenodo.20006731), which lists cdflib among its dependencies "for the
-  solar-wind CDF reader"; and "Space Atlas: Phase I scaffold and cislunar benchmark for the Nervous
+  solar-wind CDF reader"; "Space Atlas: Phase I scaffold and cislunar benchmark for the Nervous
   Machine causal-learning framework" (https://doi.org/10.5281/zenodo.20563338), whose data-access notes
-  say "cdflib parser used (pure-Python, pip-installable)". Zenodo types them as other material, a
-  dataset and a project deliverable; none is an article, a preprint or a technical report.*
+  say "cdflib parser used (pure-Python, pip-installable)"; and the data for "The Martian Argon Exosphere:
+  Thermal and Suprathermal variability from MAVEN/NGIMS" (https://doi.org/10.5281/zenodo.25297170), whose
+  two scripts list cdflib among their requirements. Zenodo types them as other material, two
+  datasets and a project deliverable; none is an article, a preprint or a technical report. On 2026-12-24
+  ADS held the Mars argon study only as a conference abstract; its article is a rule 5 candidate only if
+  it credits cdflib by name.*
 - *Zenodo software deposits that name cdflib are software, not publications: solo-epd-loader,
   mag-noise/crm and pysatNASA (ADS `full:"cdflib"`), kylermurphy/gmag
   (https://doi.org/10.5281/zenodo.10472150, "kylermurphy/gmag: Updates for Pandas 2.0.2 and cdflib
-  1.0.4", found through the DataCite query `query=cdflib`), and a coincidence detector for decametric
-  radio networks (https://doi.org/10.5281/zenodo.22949729, Zenodo free-text `cdflib`).*
+  1.0.4", found through the DataCite query `query=cdflib`), a coincidence detector for decametric
+  radio networks (https://doi.org/10.5281/zenodo.22949729, Zenodo free-text `cdflib`), and the analysis
+  code for "Are Electron and Proton Suprathermal Tails Coupled in the Young Solar Wind?"
+  (https://doi.org/10.5281/zenodo.22046601), which requires cdflib. The deposit describes its paper as
+  submitted to the Journal of Geophysical Research: Space Physics; ADS had no record of it on
+  2026-12-24.*
 
 *A section on cdflib in a paper about something broader (rule 3):*
 - *Burrell et al. 2018, "Snakes on a Spaceship—An Overview of Python in Heliophysics"
@@ -756,8 +786,14 @@ a deliberate credit; a name in an enumeration of packages, an AAS "Software:" li
 - *Agarwal et al. 2026, Space Weather (https://doi.org/10.1029/2025SW004911): "All plots in this study
   are produced using open-source Python 3.9.18 packages, including NumPy, Matplotlib, cdflib, and
   datetime." (read in the arXiv version, arXiv:2604.08842).*
-- *Jebaraj et al. 2026, arXiv:2610.08034 (https://doi.org/10.48550/arXiv.2610.08034): a software list
-  beside numpy, scipy, matplotlib and PyWavelets.*
+- *Jebaraj et al. 2026, ApJL 1012, L10 (https://doi.org/10.3847/2041-8213/aeb92d; preprint
+  arXiv:2610.08034): an AAS "Software:" list beside numpy, scipy, matplotlib and PyWavelets (read in the
+  arXiv version).*
+- *Raptis et al. 2026, arXiv:2611.18314 (https://doi.org/10.48550/arXiv.2611.18314): "Software: Python
+  3.12, NumPy, SciPy, pandas, Matplotlib, cdflib, and PySPEDAS."*
+- *Huang et al. 2026, arXiv:2612.25543 (https://doi.org/10.48550/arXiv.2612.25543): "The analysis uses the
+  open-source Python packages NumPy, SciPy, pandas, Matplotlib, cdflib, pycwt, Astropy, SunPy and
+  sunkit-magex."*
 - *Salemi et al. 2025, arXiv:2510.01285: cdflib appears in a list of per-format file loaders.*
 - *Martinez, Hartnett & Barnum 2025, "Strengthening Open Source Practices in Heliophysics"
   (https://doi.org/10.5281/zenodo.17370636), a deposited poster, an eligible type, on open-source
@@ -775,12 +811,13 @@ a deliberate credit; a name in an enumeration of packages, an AAS "Software:" li
   learning, ecology and hydrology; SciPy 1.0 bundles that library; and a GWAS paper
   (`2015trus....3...46L`) was not read.*
 
-*Search record (ADS/SciX API, 2026-10-28, all years): `full:"cdflib"`, `abs:"cdflib" OR
-title:"cdflib"`, `ack:"cdflib"` (the two Bendt papers) and `body:"cdflib"`; controls:
-`full:"xyzzyqwertcdf"` returns 0, and `full:"pyspedas"` returns hits. Records entered since
-2026-07-29: only Jebaraj et al. DataCite reports no citations of the concept DOI. Zenodo (2026-10-29):
-free-text `cdflib` (control: `xyzzyqwertcdf` returns 0), the creator-keyed searches, and the title
-searches for the 2019 presentation recorded above.*
+*Search record (ADS/SciX API, 2026-12-24, all years): `full:"cdflib"`, `abs:"cdflib" OR
+title:"cdflib"`, `ack:"cdflib"` (the two Bendt papers and Jebaraj et al.) and `body:"cdflib"`; controls:
+`full:"xyzzyqwertcdf"` returns 0, and `full:"pyspedas"` returns hits. Entered since the search of
+2026-10-28: Raptis et al., Huang et al. and the published version of Jebaraj et al. DataCite reports no
+citations of the concept DOI. Zenodo (2026-12-24): free-text `cdflib` (control: `xyzzyqwertcdf` returns
+0) and the creator-keyed searches for Bryan Harter and Julie Barnum, which found no new deposit about
+cdflib; the title searches for the 2019 presentation were last run in full on 2026-10-29.*
 
 ### 28. Related Datasets (OPTIONAL)
 Not found
@@ -791,8 +828,9 @@ datasets the software is built to support, and none carries a dataset DOI or an 
 
 ### 29. Related Software (OPTIONAL)
 - https://cdf.gsfc.nasa.gov/ — NASA CDF library (the reference C library and toolset for the CDF format)
-- https://doi.org/10.5281/zenodo.3252523 — SpacePy (its `spacepy.pycdf` module reads and writes CDF by wrapping the NASA CDF C library)
-- https://github.com/SciQLop/CDFpp — pycdfpp (a header-only C++ CDF library with Python bindings)
+- https://github.com/spacepy/spacepy — SpacePy (its `spacepy.pycdf` module reads and writes CDF by wrapping the NASA CDF C library)
+- https://github.com/SciQLop/CDFpp — PyCDFpp (a header-only C++ CDF library with Python bindings, imported as `pycdfpp`)
+- https://github.com/pysat/pysatCDF — pysatCDF (a Python CDF reader that builds and wraps the NASA CDF library)
 
 *`NASA CDF library` — this is the software cdflib exists to replace, and it is named as such in the
 repository's own framing, which makes it genuinely distinguishing. `README.md` — "read/write CDF ...
@@ -802,22 +840,32 @@ users do not need to install the [CDF NASA libraries](https://cdf.gsfc.nasa.gov/
 `.github/copilot-instructions.md` — "It does not rely on the NASA CDF C library". No DOI exists for
 the NASA CDF library, so the project URL is used, as Field 29 permits.*
 
-*`SpacePy` and `pycdfpp` are included as same-purpose peers. Field 29 covers "[s]oftware that
-performs similar tasks but does not necessarily link together", and names "a package performing
-similar tasks" as its first qualifying category; unlike Field 30 it does not
-require a demonstrated exchange, so the absence of an in-repo reference is not disqualifying. Both are
-heliophysics/scientific CDF libraries, so neither is generic infrastructure. The distinguishing
-information in each case is architectural: `spacepy.pycdf` is a Python interface **over** the NASA CDF
-C library and `pycdfpp` is a C++ implementation with Python bindings, whereas cdflib's defining design
-choice is a pure-Python implementation that needs no compiled CDF library at all — the contrast a
-reader choosing among them most needs.*
+*`SpacePy` and `pysatCDF` are the other Python CDF packages that two cdflib authors, Angeline Burrell
+(author 3) and David Stansby (author 12), set beside it in Burrell et al. 2018
+(https://doi.org/10.1029/2018JA025877): "there are three different packages that load NASA common data
+format (CDF) files". The paper says SpacePy "provides full CDF library support (reading and writing)",
+pysatCDF "was developed as a stand-alone python CDF reader", and CDFlib "contains a pure Python CDF reader
+and writer (as opposed to a Python wrapper for the NASA CDF C library)". Two of cdflib's authors are among the paper's ten, and this
+is read as their statement that the three perform the same task (rules 4 and 9). No file at `37ff0ca` names either
+package. pysatCDF is listed although its last release is old: its repository is not archived, and its
+own HSSI entry already lists CDFlib as related software.*
 
-*Resolution notes. SpacePy is recorded as its Zenodo **concept (all-versions) DOI**
-`10.5281/zenodo.3252523`, which satisfies Field 29's preference for a DOI and is also the persistent
-identifier on SpacePy's own HSSI record, so the entry cross-links two existing HSSI resources rather
-than pointing outside the registry. pycdfpp has no DOI located, so its repository URL is used per
-Field 29's documented fallback; note the PyPI distribution is `pycdfpp` while the repository is named
-`CDFpp`. Its author, Alexis Jeandet, is also a listed CDFlib author (entry 7).*
+*`PyCDFpp` is named by the project itself. `benchmarks/bench_vs_pycdfpp.py`, new in 1.3.17, is a "Benchmark:
+cdflib vs pycdfpp reading the same CDF file end to end", with reference timings of 110 ms for CDFpp
+against 620 ms for cdflib 1.3.14 on one MMS file. It is a development tool, not part of the installed
+package. PyCDFpp also has a separate Field 30 relation, its cdflib compatibility layer (Field 30 rule 9).*
+
+*The distinguishing point for a reader choosing among them is architectural: `spacepy.pycdf` and pysatCDF
+are interfaces **over** the NASA CDF C library and PyCDFpp is a C++ implementation with Python bindings,
+whereas cdflib is pure Python and needs no compiled CDF library at all.*
+
+*URL form (rules 11 and 13). SpacePy, PyCDFpp and pysatCDF are in the HSSI catalogue, so each is recorded
+as its entry's stored code repository URL. HSSI held SpacePy as its concept DOI,
+`https://doi.org/10.5281/zenodo.3252523`, until the 1.3.17 release update; the same target is now recorded in the
+form that is legible on the page, where related items show their raw URL, and that other entries already
+use. The concept DOIs passed over are `https://doi.org/10.5281/zenodo.3252523` (SpacePy),
+`https://doi.org/10.5281/zenodo.6391115` (PyCDFpp) and `https://doi.org/10.5281/zenodo.1217180`
+(pysatCDF). PyCDFpp's lead author, Alexis Jeandet, is also a listed CDFlib author (entry 7).*
 
 *Considered and rejected:*
 - *`numpy` — Tier A generic infrastructure. Excluded even though it is the sole runtime dependency;
@@ -830,9 +878,12 @@ Field 29's documented fallback; note the PyPI distribution is `pycdfpp` while th
 ### 30. Interoperable Software (OPTIONAL)
 - https://github.com/pydata/xarray — xarray
 - https://github.com/astropy/astropy — astropy
+- https://github.com/SciQLop/CDFpp — PyCDFpp
+- https://github.com/ESA-VirES/VirES-Python-Client — viresclient
+- https://github.com/heliocloud-data/cloudcatalog — CloudCatalog
 
-*Both are Tier B packages admitted on specific cited evidence of a demonstrated exchange, not on
-dependency presence (neither is even a runtime dependency — both are optional extras).*
+*xarray and astropy are Tier B packages admitted on specific cited evidence of a demonstrated exchange, not
+on dependency presence (neither is even a runtime dependency — both are optional extras).*
 
 - ***xarray*** *— cdflib ships a dedicated adapter subpackage. `cdflib/xarray/cdf_to_xarray.py`
   exposes `cdf_to_xarray(filename, ...) -> xr.Dataset` and `cdflib/xarray/xarray_to_cdf.py` exposes
@@ -849,7 +900,52 @@ dependency presence (neither is even a runtime dependency — both are optional 
   first-class astropy quantities. Covered by `tests/test_astropy_epochs.py`; `astropy` is a declared
   test extra. This extends astropy's own type system rather than merely calling it.*
 
-*Considered and excluded:*
+*In the other three the evidence is in the partner's repository, which rule 7 accepts (read 2026-12-24 at
+the revisions given). cdflib is itself a named Tier B package, so each must also show a documented,
+package-specific exchange (rule 4), not just use cdflib:*
+
+- ***PyCDFpp*** *(`935856d`) — its `pycdfpp.cdflib` layer, released in v0.20.0 (2026-11-03), "offers the
+  API of cdflib 1.3.16 on top of pycdfpp" (`docs/cdflib.rst`, markup omitted): code written for cdflib
+  runs on it by changing the import, and `pycdfpp.cdflib.install()` switches other libraries too. It
+  reuses cdflib's leap-second table and data classes, "so the objects you get are cdflib's", and its
+  `[cdflib]` extra requires `cdflib>=1.3.16,<2`. The layer mirrors 1.3.16, so the behaviour cdflib changed
+  in 1.3.17 may differ there.*
+- ***viresclient*** *(`c818a41`) — the public method `ReturnedDataFile.open_cdf()` "Returns the opened file
+  as cdflib.CDF" (`src/viresclient/_data_handling.py`), so a cdflib object is handed to the user. Its HSSI
+  entry lists cdflib as interoperable.*
+- ***CloudCatalog*** *(`a3c2509`) — a worked example: its demonstration notebook,
+  `docs/CloudCatalog-Demo.ipynb`, opens the S3 URIs that `stream_uri()` hands to its callback with
+  `cdflib.CDF(s3_uri)`. Its HSSI entry lists cdflib as interoperable.*
+
+*URL form (Field 29 rules 11–13). astropy, PyCDFpp, viresclient and CloudCatalog are in the HSSI catalogue
+and take their entries' stored code repository URLs; xarray had no entry on 2026-12-24 and takes its
+upstream repository root. Concept DOIs passed over because the page shows the raw URL (each prefixed
+`https://doi.org/10.5281/zenodo.`): xarray `598201`, astropy `4670728`, PyCDFpp `6391115`, viresclient
+`2554162`. The CloudCatalog entry records no DOI.*
+
+*Considered and excluded — packages that use cdflib as their CDF reader or writer. All of them import it,
+but rule 4 excludes internal use and a file format handled through the library: what reaches their users
+is their own data structure, such as a dictionary, a
+DataFrame or an `xarray.Dataset`, not a cdflib object. The ground is not that this
+repository does not name them, since rule 7 accepts evidence from either side. The dossiers of SunPy,
+PySPEDAS, GeospaceLAB, THEMISasi, MavenPy and PyTplot leave cdflib out of their own Field 30 as well.
+Reopen one only if it documents an exchange of the kind listed above (read 2026-12-24):*
+- *SunPy (`f652a3a`) — `read_cdf()` in `sunpy/io/_cdf.py`, a module "for internal use", returns SunPy
+  TimeSeries. Its gallery says loading such files "requires an installation of the cdflib Python library
+  to read the CDF file".*
+- *PySPEDAS (`38eb6ef`) and PyTplot — `cdf_to_tplot()` builds tplot variables from CDF files. The proposal
+  behind award 80NSSC21K0306 calls cdflib "the CDF file reader in the PySPEDAS and Heliopy libraries".*
+- *MavenPy (`fb05d52`) and pysatNASA (`a75df9a`) — cdflib is a selectable reading backend, through
+  `read_cdf(..., lib='cdflib')` and the `use_cdflib` keyword; the option selects which library reads the
+  file.*
+- *solo-epd-loader (`957fea2`), GeospaceLAB (`9038764`) and THEMISasi (`397b950`) — their loaders open
+  mission CDF files with `cdflib.CDF` and convert the times.*
+- *imap_processing (`5c12034`) — the closest case. `load_cdf()` and `write_cdf()` wrap cdflib's
+  `cdf_to_xarray` and `xarray_to_cdf`, and a developer page, `docs/source/development/tools/xarray-to-cdf.rst`,
+  explains `xarray_to_cdf` for IMAP processing. It documents how the mission pipeline writes its own
+  files; the object exchanged is an `xarray.Dataset`, which the xarray entry covers.*
+
+*Also considered and excluded:*
 - *`numpy` — Tier A, no exceptions.*
 - *`netCDF4` / `h5netcdf` — Tier B, but the documented exchange is with xarray: the netCDF-to-CDF
   workflow reads through `xarray.load_dataset` and these are only the engines xarray selects. cdflib
@@ -857,10 +953,12 @@ dependency presence (neither is even a runtime dependency — both are optional 
   recorded in Field 18.)*
 - *`boto3` / `botocore`, `pooch`, `pytest`, `pytest-remotedata`, `hypothesis`, `matplotlib`,
   `mkdocs*`, `ipython`, `pre-commit` — generic infrastructure and tooling.*
-- *Blanket ecosystem claims — cdflib is widely used downstream (PySPEDAS, pytplot, sunpy, pysat and
-  others read CDFs through it), but "part of the standard scientific Python ecosystem" and "a PyHC member,
-  so it interoperates with PyHC packages" are never sufficient, and none of those packages is
-  referenced from this repository. Not listed.*
+- *Kamodo and aidapy — each declares cdflib as a dependency, but no Python module in either repository
+  imports it. HelioML imports it only in the material of one book chapter.*
+- *Blanket ecosystem claims — "part of the standard scientific Python ecosystem" and "a PyHC member, so it
+  interoperates with PyHC packages" are never sufficient (rule 3).*
+- *Dependents outside the HSSI catalogue were not systematically surveyed; an absence here says
+  nothing about them.*
 
 ### 31. Related Instruments (OPTIONAL)
 Not found
@@ -907,7 +1005,7 @@ Not found
 
 *Candidate considered and declined: the PyHC community registry lists
 `logo: https://avatars3.githubusercontent.com/u/22352442?s=460&v=4` for CDFlib, which served a PNG
-on 2026-10-28. Declined on three grounds — it is the **GitHub organization avatar of MAVENSDC**, the
+on 2026-12-24. Declined on three grounds — it is the **GitHub organization avatar of MAVENSDC**, the
 organization the project has since moved away from (Field 3), not a logo for cdflib itself; a GitHub
 avatar URL carrying `?s=460&v=4` sizing parameters on the legacy `avatars3.` shard host is not the
 "permanent place" Field 33 requires; and PyHC's entry for this project is demonstrably stale in its
@@ -927,3 +1025,11 @@ other URLs too.*
   attributes. They added or removed no capability, format, data source, dependency, platform or
   language, and left `pyproject.toml`, `README.md`, `mkdocs.yml`, `LICENSE` and `.github/` unchanged, so
   the repository evidence the other sections cite from the Source Revision reads the same at `cf7553f`.
+- Release 1.3.17 (`cf7553f..37ff0ca`) again changed existing paths only: nonsparse CDF_EPOCH16 writes,
+  `cdf_to_xarray` accepting an open `CDF`, the `LABLAXIS`/`LABL_PTR_1` check, `to_datetime` for dates
+  outside `datetime64[ns]`, `NaT` written as the fill value, and CDF_EPOCH16
+  fractions of a second kept by `xarray_to_cdf`. No functionality, format, data source,
+  dependency, platform or language was added or removed, so Fields 4, 8, 13 and 17–21 keep their values.
+  `pyproject.toml`, `README.md`, `mkdocs.yml`, `LICENSE` and `docs/index.md` are unchanged; in `.github/`
+  only the runner version of `python-lint.yml` changed. The new `benchmarks/` directory holds one
+  developer script (Field 29).
